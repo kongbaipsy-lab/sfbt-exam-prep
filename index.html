@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SFBT 一站式胜任力评估 · 咨询实务14题标准模拟答案与复习系统</title>
+<style>
+  :root {
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --primary: #265347;
+    --primary-light: #EAF2EF;
+    --accent: #B87344;
+    --accent-light: #FDF4ED;
+    --warn: #A84438;
+    --warn-light: #FCEEEE;
+    --text: #252A2E;
+    --muted: #5F6A72;
+    --border: #E2E0D8;
+    --shadow: 0 2px 10px rgba(38, 83, 71, 0.06);
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1E443A 0%, #2B5E50 100%);
+    color: #fff;
+    padding: 26px 28px;
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
+  .subtitle { font-size: 13.5px; opacity: 0.9; margin-bottom: 14px; }
+  .exam-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .exam-badge {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12.5px;
+  }
+  .exam-badge.danger { background: rgba(168, 68, 56, 0.85); border-color: rgba(255,255,255,0.3); font-weight: 600; }
+
+  /* Progress & Cheat Sheet */
+  .top-panels { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    box-shadow: var(--shadow);
+  }
+  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .progress-bar-wrap { flex: 1; min-width: 200px; height: 10px; background: #EAE8E0; border-radius: 999px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
+  .progress-stats { font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .cheat-toggle {
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700; color: var(--primary); user-select: none; font-size: 14.5px;
+  }
+  .cheat-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+  }
+  .cheat-box { background: var(--bg); padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+  .cheat-box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--primary); }
+  .cheat-box ul { margin: 0; padding-left: 16px; }
+  .cheat-box li { margin-bottom: 3px; }
+  .hidden { display: none !important; }
+
+  /* Sticky Toolbar */
+  .toolbar {
+    position: sticky; top: 8px; z-index: 50;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button, .search-input {
+    font-family: inherit; font-size: 13px; border-radius: 7px; border: 1px solid var(--border);
+    padding: 6px 11px; background: #fff; color: var(--text); cursor: pointer; transition: all 0.15s;
+  }
+  button:hover { border-color: var(--primary); color: var(--primary); }
+  button.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
+  button.accent { background: var(--accent-light); border-color: #E5C5AE; color: #8A4E27; font-weight: 600; }
+  button.accent.active, button.accent:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .search-input { cursor: text; min-width: 210px; flex: 1; max-width: 300px; }
+  .search-input:focus { outline: none; border-color: var(--primary); }
+
+  /* Mock Exam Banner */
+  .mock-banner {
+    background: var(--accent-light); border: 1px solid #E5C5AE; border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .timer-display { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary); }
+  .timer-display.urgent { color: var(--warn); }
+
+  /* Main Layout */
+  .layout { display: grid; grid-template-columns: 245px 1fr; gap: 18px; align-items: start; }
+  .sidebar {
+    position: sticky; top: 118px; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); max-height: calc(100vh - 135px); overflow-y: auto;
+  }
+  .sidebar-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px 4px; }
+  .nav-item {
+    display: flex; align-items: center; gap: 7px; padding: 6px 8px; border-radius: 6px;
+    font-size: 12.8px; color: var(--text); text-decoration: none; cursor: pointer; margin-bottom: 2px;
+  }
+  .nav-item:hover { background: var(--bg); }
+  .nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: #D2D0C8; }
+  .nav-dot.mastered { background: var(--primary); }
+  .nav-dot.review { background: var(--accent); }
+  .nav-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Question Cards */
+  .cards { display: flex; flex-direction: column; gap: 16px; }
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px 22px; box-shadow: var(--shadow); scroll-margin-top: 120px;
+  }
+  .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .q-num { background: var(--primary); color: #fff; font-weight: 700; font-size: 12.5px; padding: 2px 9px; border-radius: 6px; }
+  .q-cat { background: var(--primary-light); color: var(--primary); font-size: 12px; padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .q-time { font-size: 12px; color: var(--muted); }
+  .status-pills { display: flex; gap: 4px; }
+  .status-btn { font-size: 11.5px; padding: 3px 8px; border-radius: 999px; }
+  .status-btn.s-mastered.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .status-btn.s-review.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .status-btn.s-todo.active { background: #6B7280; border-color: #6B7280; color: #fff; }
+
+  .q-title { font-size: 16.5px; font-weight: 700; color: #1A2024; margin: 0 0 14px; line-height: 1.55; }
+  .q-note { font-size: 12.5px; font-weight: 400; color: var(--muted); }
+
+  /* Sections inside card */
+  .sec-skeleton {
+    background: var(--primary-light); border-left: 4px solid var(--primary);
+    padding: 11px 14px; border-radius: 0 8px 8px 0; margin-bottom: 12px;
+  }
+  .sec-label { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+  .skeleton-steps { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13.5px; font-weight: 600; }
+  .sk-step { background: #fff; border: 1px solid #C8DDD6; padding: 3px 9px; border-radius: 6px; }
+
+  .toggle-detail-btn {
+    width: 100%; text-align: center; background: var(--bg); font-weight: 600;
+    color: var(--primary); padding: 8px; margin-bottom: 10px;
+  }
+  .detail-body { display: flex; flex-direction: column; gap: 12px; }
+  .sec-block { border-top: 1px solid #EFECE4; padding-top: 11px; }
+  .sec-block h4 { margin: 0 0 7px; font-size: 14px; color: var(--primary); }
+  .sec-block ol, .sec-block ul { margin: 0; padding-left: 20px; }
+  .sec-block li { margin-bottom: 5px; }
+  .speech-box {
+    background: #FBF9F4; border: 1px solid #E8DFCE; border-left: 4px solid var(--accent);
+    padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 14.2px; color: #2C2723;
+  }
+  .theory-box { background: #F4F7F6; padding: 11px 14px; border-radius: 8px; font-size: 13.8px; }
+  .pitfall-box {
+    background: var(--warn-light); border: 1px solid #F0D0CD; border-left: 4px solid var(--warn);
+    padding: 11px 14px; border-radius: 0 8px 8px 0; font-size: 13.5px;
+  }
+  .pitfall-box h4 { color: var(--warn) !important; }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); background: var(--card); border-radius: var(--radius); border: 1px dashed var(--border); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .toolbar { position: static; }
+  }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .toolbar, .sidebar, .mock-banner, .status-pills, .toggle-detail-btn, .top-panels .panel:first-child { display: none !important; }
+    .detail-body, .cheat-grid { display: flex !important; }
+    .cheat-grid { display: grid !important; }
+    .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; margin-bottom: 14px; padding: 14px; }
+    header { background: #265347 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>焦点解决取向心理咨询师（5.0）胜任力评估 · 咨询实务14题精讲手册</h1>
+    <div class="subtitle">严格依据《中国心理学会临床与咨询心理学工作伦理守则（第二版）》及《一站式焦点解决心理咨询师培养课程 SFBT》课程体系编纂</div>
+    <div class="exam-badges">
+      <span class="exam-badge">腾讯会议视频 · 总长 30 分钟</span>
+      <span class="exam-badge">自我介绍 3-5 分钟</span>
+      <span class="exam-badge">实务问答随机抽 2 题 · 共 10 分钟</span>
+      <span class="exam-badge">模拟首次咨询 15-20 分钟</span>
+      <span class="exam-badge danger">严禁读稿 · 严禁 AI 咨询记录（判 0 分）</span>
+    </div>
+  </header>
+
+  <div class="top-panels">
+    <div class="panel">
+      <div class="progress-row">
+        <strong style="font-size:14px;color:var(--primary);">复习掌握进度</strong>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <div class="progress-stats">
+          <span id="progressText">已掌握 0 / 14 题</span>
+          <button onclick="resetProgress()" style="font-size:12px;padding:3px 8px;">重置进度</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="cheat-toggle" onclick="toggleCheat()">
+        <span>📌 考前万能底牌速查（点击展开/收起：伦理五总则 · 隐私三把锁 · SFBT金句 · 耗竭原型）</span>
+        <span id="cheatArrow">▼</span>
+      </div>
+      <div class="cheat-grid hidden" id="cheatGrid">
+        <div class="cheat-box">
+          <h4>1. 伦理守则（2018第二版）五总则</h4>
+          <ul>
+            <li><strong>善行：</strong>来访者利益最大化、伤害最小化</li>
+            <li><strong>责任：</strong>守住专业胜任力边界、必要时转介</li>
+            <li><strong>诚信：</strong>真诚坦荡、不欺瞒、记录真实</li>
+            <li><strong>公正：</strong>无歧视、平等对待、警惕偏见与私利</li>
+            <li><strong>尊重：</strong>尊重自主权、知情同意、隐私保护</li>
+            <li><em>课程比喻：技术是油门，伦理是刹车。</em></li>
+          </ul>
+        </div>
+        <div class="cheat-box">
+          <h4>2. 隐私“三把锁”与保密例外</h4>
+          <ul>
+            <li><strong>心锁：</strong>来访主观上不愿公开</li>
+            <li><strong>口锁：</strong>仅对咨询师一人诉说</li>
+            <li><strong>门锁：</strong>一对一私密空间（含网络空间）</li>
+            <li><strong>保密例外：</strong>自杀/自伤/伤人等生命安全或法律问题，突破前尽量尊重来访意愿沟通告知对象。</li>
+          </ul>
+        </div>
+        <div class="cheat-box">
+          <h4>3. SFBT 核心态度与操作原则</h4>
+          <ul>
+            <li><strong>Not knowing：</strong>不预设、延迟结论、持续核实，把决定权还给来访者（警惕“假knowing”）</li>
+            <li><strong>阻抗重构：</strong>没有阻抗的来访，只有尚未找到合作方法的咨询师</li>
+            <li><strong>一次咨询精神：</strong>以终为始，希望在来访生活中边缘化</li>
+            <li><strong>专业用语：</strong>慎用“聊”，改用“谈/交流”；结束用“对比刚来现在有何不同”。</li>
+          </ul>
+        </div>
+        <div class="cheat-box">
+          <h4>4. 评估禁忌、督导与耗竭原型</h4>
+          <ul>
+            <li><strong>单次咨询禁忌：</strong>精神分裂、重度抑郁、复杂创伤、严重成瘾严禁单次咨询</li>
+            <li><strong>严禁私联：</strong>咨询关系存续期间严禁加私人微信</li>
+            <li><strong>拯救者型耗竭：</strong>超时、降价/打折、过度负责（背后常是控制欲）</li>
+            <li><strong>新手守则：</strong>一案一督；常备两个朋友（精神科医生、律师）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <div class="btn-group" id="catFilters">
+        <button class="active" data-cat="all">全部 14 题</button>
+        <button data-cat="setting">设置与环境 (1-3)</button>
+        <button data-cat="boundary">关系与边界 (4,7,9-11)</button>
+        <button data-cat="clinical">评估与特殊情境 (5,8,13)</button>
+        <button data-cat="contract">预约、收费与闭环 (6,12,14)</button>
+      </div>
+      <input type="search" class="search-input" id="searchInput" placeholder="搜索题干或考点（如：微信、抑郁、收费、录音）...">
+    </div>
+    <div class="toolbar-row">
+      <div class="btn-group">
+        <button id="modeRead" class="active" onclick="setMode('read')">📖 精读模式</button>
+        <button id="modeTest" onclick="setMode('test')">🧠 脱稿自测（仅显骨架）</button>
+        <button id="modeMock" class="accent" onclick="drawMockTwo()">🎲 随机抽考 2 题</button>
+      </div>
+      <div class="btn-group">
+        <button onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mock-banner hidden" id="mockBanner">
+    <div>
+      <strong>🎯 模拟考场进行中：</strong>已随机抽取 <span id="mockIdsText"></span> 题（真实考试共10分钟答2题，建议每题 4-5 分钟，<strong>严禁读稿</strong>）
+    </div>
+    <div class="btn-group">
+      <span class="timer-display" id="timerDisplay">10:00</span>
+      <button onclick="toggleTimer()" id="timerBtn">开始计时</button>
+      <button onclick="resetTimer(600)">10分钟</button>
+      <button onclick="resetTimer(300)">5分钟/题</button>
+      <button onclick="drawMockTwo()">换两题</button>
+      <button onclick="setMode('read')">退出抽考</button>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">实务题快速导航（14题）</div>
+      <div id="sidebarList"></div>
+    </aside>
+    <main class="cards" id="cardsContainer"></main>
+  </div>
+</div>
+
+<script>
+const DATA = [
+  {
+    id: 1,
+    cat: "setting",
+    catName: "设置与环境",
+    title: "1、假如腾讯会议视频咨询过程中，来访的环境非常嘈杂，并且时不时有人出现在画面中打扰来访者。这时你会如何应对？请谈谈理由。",
+    skeleton: ["① 温和暂停话题，表达关心", "② 坦诚说明隐私与安全隐患", "③ 合作协商：换私密环境或改期", "④ 事后复盘首咨设置告知"],
+    steps: [
+      "<strong>立即温和暂停深层探索：</strong>保持平静、非指责的态度，第一时间关注来访者当下的安全感与专注度，避免在他人随时可能听见的状态下继续暴露隐私内容。",
+      "<strong>清晰说明“门锁”与安全设置：</strong>向来访者说明嘈杂与他人在场会破坏咨询的私密性与保密边界，也会分散双方注意力，影响咨询效果与来访者福祉。",
+      "<strong>以合作态度协商即时解决方案：</strong>询问来访者此刻能否立即更换到安静、锁门、无人打扰的独立房间，或佩戴耳机并确保他人不在场；若短时间内（如5-10分钟内）无法解决，协商暂停本次会谈并重新预约安静时段。",
+      "<strong>妥善收尾并强化后续设置：</strong>如确定改期，先做简要情绪安顿（避免来访者因被打断而产生挫败感），并在后续工作或下一次咨询前，再次温和确认网络咨询的环境要求（独立空间、安静、网络稳定、不录音录像）。"
+    ],
+    speech: "“老师注意到你那边现在声音比较大，而且刚才好像有人走过，我有点担心你接下来在讲一些比较私密、重要的感受时会不会不太方便、不太有安全感。心理咨询需要一个一对一、完全属于你的安全空间，这样你才能放心地表达，我们也能更专注地一起工作。你看看现在方便换到一个安静、可以关上门的独立房间吗？如果今天客观条件确实不太允许，我们也可以先安顿一下此刻的感受，另外约一个你完全不被打扰的时间再继续，你觉得哪种安排更适合你？”",
+    theory: [
+      "<strong>隐私“三把锁”之“门锁”原则：</strong>课程中李辉律师指出，无论是线下还是网络视频咨询，都必须具备“一对一的私密空间”这道门锁。有人入镜或旁听等于“门锁”失效，直接威胁来访者隐私。",
+      "<strong>《伦理守则》尊重与善行原则：</strong>咨询师有责任主动保护来访者的保密权益与心理安全（善行：伤害最小化；尊重：保护隐私），不能为了“完成咨询时长”而放任隐私泄露。",
+      "<strong>SFBT 平等合作立场：</strong>不居高临下指责或强行命令，而是将情况如实呈现，把“如何调整或是否改期”的决定权与来访者共同协商。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：因不好意思打断来访者而“硬着头皮继续谈”，导致来访者隐私暴露或不敢深谈，违背保密与善行伦理。",
+      "❌ 避坑2：用指责或说教的语气批评来访者“你怎么不找个安静地方”，破坏平等合作的咨访关系。"
+    ]
+  },
+  {
+    id: 2,
+    cat: "setting",
+    catName: "设置与环境",
+    title: "2、视频咨询时间已到，来访者打开视频说“老师您好，我们开始咨询吧”，但你看到他正在露天公园里/在楼道/在阳台/在咖啡馆，你接下来会如何应对？为什么？",
+    skeleton: ["① 礼貌问候，先接住对方准时上线", "② 明确叫停：公共场所不启动正式咨询", "③ 解释原因（隐私+情绪容器+防中断）", "④ 引导移步私密空间或协商改期"],
+    steps: [
+      "<strong>先礼貌回应并给予积极反馈：</strong>微笑问候，肯定来访者准时上线的意愿，避免让对方感到被冷落或被责备。",
+      "<strong>温和而坚定地暂缓进入正式会谈：</strong>在咨询尚未展开实质议题前守住设置底线，不在公园、楼道、阳台、咖啡馆等公共或半公共空间开启正式咨询。",
+      "<strong>简明解释核心原因：</strong>说明公共环境无法保证保密性与“门锁”安全，且咨询中可能触及深层情绪，一旦在公共场合情绪波动或被路人/邻居打断，来访者会失去安全容器。",
+      "<strong>提供两个可行选项由其决定：</strong>① 询问其能否在几分钟内回到家中独立房间、停稳的私家车内（确保非驾驶状态）等私密安静场所后再开始；② 若确实无法转移，按机构规定协商改约时间，并在下次预约确认时提前书面/口头重申网络咨询环境设置。"
+    ],
+    speech: "“你好，很高兴准时见到你！不过我注意到你现在好像在户外（或咖啡馆/楼道），周围可能随时会有人经过或听到我们的对话。为了保护你的隐私，也为了让你在等会儿谈到敏感或情绪比较大的话题时有一个安全、不受打扰的空间，咱们一般不在公共场所直接开始正式咨询。你看你现在方便回到一个独立、安静的室内空间吗？如果离家比较远、短时间内不太方便调整，我们也可以先简单沟通一下改约到你方便的时间，你觉得怎么样？”",
+    theory: [
+      "<strong>为什么（三重核心理由）：</strong><br>1）<strong>保密与隐私保护（伦理核心）：</strong>公共场合随时有旁人听见、看见或入镜风险，直接破坏课程强调的隐私“门锁”，咨询师必须守住“刹车”。<br>2）<strong>情绪安全容器与“善行”原则：</strong>心理咨询可能激发哭泣、愤怒或脆弱情绪，在楼道、咖啡馆等场所不仅无法安全承载情绪，还可能因路人注视或突然打断对来访者造成二次暴露伤害。<br>3）<strong>工作专注度与设置严肃性：</strong>课程强调心理咨询是高度专注的工作，区别于日常“闲聊”（慎用“聊”字），规范的空间设置有助于建立稳定的工作联盟。",
+      "<strong>SFBT 视角：</strong>开场阶段明确边界但不制造对抗，用生活化、尊重的语言将环境选择交给来访者。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：认为“来访者自己都不介意，我何必介意”而勉强开始——隐私权保护也是咨询师的专业责任，不能仅凭对方一时方便放弃设置。",
+      "❌ 避坑2：直接以生硬语气拒绝“你这样我没法做，挂了吧”，未做好解释与改期安顿。"
+    ]
+  },
+  {
+    id: 3,
+    cat: "setting",
+    catName: "设置与环境",
+    title: "3、咨询时间已到，你已经在腾讯会议室等待 5 分钟了，但来访还没有出现，你会怎么做？",
+    skeleton: ["① 保持稳定，不预设归因（Not knowing）", "② 先自查网络与会议室链接", "③ 通过官方渠道温和提醒（严禁私联）", "④ 区分迟到接入与爽约的规范处理"],
+    steps: [
+      "<strong>保持平静与中立，不做负面预设：</strong>切忌在等待时产生焦虑、愤怒或主观臆断（如“他是不是不想来了/有阻抗”），秉持“Not knowing”态度，先客观排查技术问题。",
+      "<strong>第一时间核对自身与技术状态：</strong>检查会议号/密码是否正确、网络是否畅通、设备音视频是否正常，确认自己处于正确的等候房间。",
+      "<strong>通过平台/机构官方渠道温和提醒：</strong>等待约5分钟仍未上线时，通过机构客服、平台系统消息或预约端发送简短温和的提示（<strong>严禁</strong>使用个人微信/私人手机号私下添加联系），确认是否遇到网络问题或时间误记。",
+      "<strong>按机构设置继续留守并在两种结果下规范处置：</strong><br>• <em>若来访者在约定等待时限内（如15分钟内）上线：</em>真诚接纳、先共情赶线/迟到的焦急，不指责，然后<strong>温和明确本次仍按原定时间准时结束（不顺延超时）</strong>，高效聚焦核心目标开展工作。<br>• <em>若超过约定等待时间仍未出现（爽约）：</em>按机构/平台规则结束本次会议并留存客观出勤记录；通过官方渠道礼貌告知已完成本次等候，表达关心并协助其按规则重新预约或评估后续安排。"
+    ],
+    speech: "【官方消息提醒话术】“你好，我是咨询师XX。现在已经到我们原定的咨询时间了，我已在腾讯会议室里等候你，请问你是遇到网络问题还是时间上有所变动呢？如果方便上线，我会在会议室继续等你；如果今天有突发情况需要调整，也可以及时在这里告诉我。”<br><br>【迟到上线后开场话术】“你来了太好了，看你好像有点着急，先喝口水喘口气。虽然今天开始晚了十几分钟，按照我们的咨询设置咱们还是会在原定的X点X分准时结束，但接下来剩下的这30多分钟完全属于你。今天最需要我们聚焦讨论什么，会让你觉得这段时间依然是有价值的？”",
+    theory: [
+      "<strong>《伦理守则》专业设置与公正原则：</strong>准时守约、按原定结束时间收尾，既是对后续来访者时间的公正保障，也是咨询框架稳定性的体现。",
+      "<strong>边界规范（课程重点）：</strong>课程明确要求“咨询关系存续期间不可私下联系”，因此必须走平台/机构官方渠道联系，绝不因对方迟到而破例交换私人联系方式。",
+      "<strong>SFBT 态度：</strong>延迟对“迟到=阻抗”的武断归因；即使时间缩短，仍可运用“结果问句”和“单次闭环”思维最大化利用剩余时间。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：等待5分钟见人没来就直接退出会议室，或者在群里/私人微信发消息抱怨。",
+      "❌ 避坑2：来访者迟到20分钟上线后，咨询师出于“愧疚感或补偿心理”自动顺延20分钟，破坏时间边界。"
+    ]
+  },
+  {
+    id: 4,
+    cat: "boundary",
+    catName: "关系与边界",
+    title: "4、腾讯会议视频咨询进行到 40 分钟的时候，你的来访说：“我感觉你一点都[不]专业，不能理解我，我不想咨询了。”你准备如何回答？请谈谈你的应对思路。",
+    skeleton: ["① 稳住自身情绪：不辩解、不反击", "② 深度共情：承接委屈，感谢坦诚", "③ 阻抗重构 + 即时化 + Not knowing核实", "④ 尊重自主决定权 + 事后督导复盘"],
+    steps: [
+      "<strong>稳住自身情绪，守住专业位置：</strong>遇到来访者当面否定“不专业”，新手极易感到羞耻、委屈或急于自证清白。此时必须先做自我觉察与“抽离”，做到不防御、不辩解、不说教。",
+      "<strong>真诚承接与深度共情：</strong>先肯定来访者愿意当面说出真实感受的勇气（这本身是信任与真实的表达），并共情其“讲了40分钟却感觉没被懂”的失望、委屈与挫败感。",
+      "<strong>运用 SFBT“阻抗重构”与即时化好奇核实：</strong>把这句话看作宝贵的“合作调整信号”，用 Not knowing 态度温和询问具体是刚才哪一句话、哪一个反应让他觉得不被理解；如果是咨询师节奏太快、误判了重点或忽略了感受，坦诚承认并及时调整方向。",
+      "<strong>尊重来访者的完全自主权并善始善终：</strong>如果来访者调整后愿意继续，哪怕最后10分钟只做一件事——倾听他真正想被理解的部分；如果来访者仍然决定终止，给予充分尊重，不强留、不道德绑架，做好当下情绪安顿，并可按机构规则温和告知可选择更换更契合的咨询师。咨询结束后立即记录复盘并提交督导。"
+    ],
+    speech: "“听到你这么直接地说出来，首先我特别感谢你愿意告诉我真实的感受。聊了快40分钟，你却觉得自己没有被真正理解，还感到很不舒服，那种失望和窝火的感觉一定特别不好受，这确实是我的工作还没有做到让你觉得贴心和到位。如果可以的话，我很想听听，刚才是不是我问得太快了，或者忽略了你最想让我看到的那部分？接下来这最后10分钟，决定权完全在你——如果你愿意告诉我怎样谈能让你觉得被听懂一点，我非常愿意调整；如果你今天实在不想继续了，我也完全尊重你的决定，我们可以先把此刻的情绪安顿一下，或者由平台协助你匹配更适合你的咨询师。”",
+    theory: [
+      "<strong>SFBT 阻抗重构（课程核心引用）：</strong>Insoo Kim Berg：“从来就没有阻抗的来访者，只有不知变通的咨询师”；Heather Fiske：“阻抗意味着尚未找到合作方法”。来访者的否定不是攻击，而是“此路不通、请换个方式懂我”的沟通信号。",
+      "<strong>Not knowing（不知情）与核实技术：</strong>课程强调“不是放弃理解，而是延迟结论并不断核实”。咨询师犯错或没跟上时，坦诚核实恰恰体现了平等与真实。",
+      "<strong>课程“五个基本角度”与自尊尊重：</strong>《伦理守则》尊重来访者自主退出或更换咨询师的权利；“两个专家”合作关系中，来访者对“什么样的对话对他有用”拥有最终裁判权。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：陷入自证辩解（“我都是按焦点解决标准流程问的呀，是你自己没配合”）或贴标签（“你这是阻抗/移情”）。",
+      "❌ 避坑2：过度玻璃心、当场自我崩溃或不停道歉求原谅，反而让来访者反过来要照顾咨询师的情绪。"
+    ]
+  },
+  {
+    id: 5,
+    cat: "clinical",
+    catName: "评估与特殊情境",
+    title: "5、约定的咨询时间已经到了，你已经延长了 15 分钟，但来访还没有要结束的想法，还很投入地在表达。你会如何处理呢？你的想法是什么？",
+    skeleton: ["① 立即温和而坚定地介入收口（止损）", "② 认可投入与价值，坦诚承担时间把控责任", "③ 做好情绪安顿，将未尽话题存留至下次", "④ 深入反思超时15分钟背后的“拯救者”风险"],
+    steps: [
+      "<strong>及时温和打断并坚定“收口”：</strong>不再继续被动延长，找一个自然的语义停顿点，以温和、稳定且明确的语气介入，提醒当前时间已超出原定咨询时长15分钟，必须进入结束环节。",
+      "<strong>先认可表达的价值，并由咨询师承担时间管理责任：</strong>肯定来访者此刻非常投入、讲述了很多重要内容，同时坦诚说明是咨询师没有在正点及时提醒时间，避免让来访者感到突兀或被指责“占用了时间”。",
+      "<strong>结构化完成简短“收尾”（情绪安顿 + 延续感）：</strong>用1-2分钟做简要反馈，把未说完的重点清晰记录并明确“先暂存到这里，下一次我们可以从这里继续”，确认其当下情绪平稳后再结束会议。",
+      "<strong>咨询师的深层思考与改进机制（回应“你的想法是什么”）：</strong><br>• <em>自我觉察：</em>为何会已经超时15分钟？课程中明确指出，频繁超时往往源自新手咨询师的<strong>“拯救者型”耗竭原型</strong>或隐秘的控制欲（总觉得“他还没倒完、我还没帮到他”，难以承受结束时的不完美）。<br>• <em>设置反思：</em>时间边界本身就是安全容器；超时既损害咨询师自身精力（导致耗竭和后续工作受损），也剥夺了来访者在结束前进行消化整合的空间。<br>• <em>后续行动：</em>建立规范的时间提醒机制（如结束前10分钟/5分钟温和提示“我们还有大概5分钟，一起来看看今天最想带走什么”），并在督导中检视自己对“结束/拒绝”的焦虑。"
+    ],
+    speech: "“抱歉先轻轻打断你一下。我能感受到你现在非常投入，今天你分享的这些经历和感受都特别重要。不过刚才因为我时间把控得不够及时，其实现在已经比我们原定结束时间多出了15分钟。为了保证我们双方之后的工作和生活安排，也给你留出一点时间消化今天谈到的内容，咱们今天必须先在这里停一下。刚才你提到的‘……’这一点特别关键，我已经认真记下来了，我们把它作为下一次一开场的重点继续往下谈，好吗？在咱们今天挂断视频前，你现在整体的情绪和状态感觉怎么样，回到接下来的生活里还好吗？”",
+    theory: [
+      "<strong>课程“拯救者型”耗竭与督导案例：</strong>课程第46讲与督导模块专门剖析过“EAP 50分钟咨询总延长到60-70分钟”的典型案例，指出背后常隐藏着咨询师的“控制欲”与“通过过度付出确认自我价值”，长期必然导致职业耗竭与伦理边界滑坡。",
+      "<strong>结束阶段“边框边搂重在收口”：</strong>课程强调结束阶段必须做结构化收尾与反馈；若一直放任倾诉直到强行断线，反而不利于咨询效果内化。",
+      "<strong>“Good enough”理念：</strong>一次咨询不需要也不可能解决所有问题，允许带着未完成感结束，正是对来访者自身消化能力的信任。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：因为“怕打断破坏关系”而一路拖到超时30-40分钟，或者找借口“我后面正好没安排，再听你说完”。",
+      "❌ 避坑2：回答“你的想法是什么”时只谈“下次要定闹钟”，没有深入反思背后的拯救者情结、边界意识与双方保护。"
+    ]
+  },
+  {
+    id: 6,
+    cat: "contract",
+    catName: "预约、收费与闭环",
+    title: "6、咨询结束了，来访对你说：“老师，你觉得我需要继续预约下一次咨询吗？”，你会如何回答？请谈谈你的想法。",
+    skeleton: ["① 不替来访做决定，也不推销或推诿", "② 借 SFBT 结束反馈+量尺共评进展", "③ 客观给出专业参考建议（含间隔建议）", "④ 将最终选择权交还来访者"],
+    steps: [
+      "<strong>明确立场：既不代为包办，也不回避专业判断：</strong>不直接说“你必须继续约”（避免利益冲突与制造依赖），也不敷衍说“看你自己吧，我也不知道”（缺乏专业支持感），而是邀请对方一起回顾本次收获与现实需求。",
+      "<strong>运用 SFBT 结束阶段技术进行双向评估：</strong>询问来访者对比刚来时的状态现在有什么不同、对目标推进的信心打几分（1-10分），以此帮助他看见自己的资源与当前所处的位置。",
+      "<strong>客观分享咨询师的专业观察与参考方案：</strong>基于本次会谈情况（如议题是否已足够清晰、是否需要一个周期在现实生活中实践观察、或是否存在需持续关注的情绪风险），客观说明“继续咨询能帮他巩固什么”以及“不马上约、先回去实践观察”分别意味着什么，并提供SFBT常用的灵活间隔建议（如1-2周后，而非捆绑式高频消费）。",
+      "<strong>将预约决定权彻底交还来访者：</strong>说明无论是今天预约、还是回去体验一周后再决定，咨询师都充分支持；严守《伦理守则》，绝不强迫签订多次咨询合约。同时注意：若评估存在严重危机或明显精神症状则另当别论（需明确建议持续医疗/危机随访，不盲目鼓励中断）。"
+    ],
+    speech: "“这个问题特别好，说明你也在认真评估咨询对自己的帮助。在焦点的视角里，你才是自己生活真正的专家，是否继续、以及什么时候继续，最终的决定权都在你手里。我们可以先一起看看：对比刚上线的时候，你觉得刚才这50分钟让你在目标方向上有什么不一样？如果1到10分，你现在自己去尝试应对接下来的这一周，信心大概有几分？<br>从我专业观察的角度来看，今天我们已经理清了核心目标，你本身也具备很强的行动资源；接下来很重要的是把今天讨论的小步带回真实生活里去试一试、观察一下。如果你希望在一两周实践后回来复盘巩固、看看哪些有效，我们可以约1-2周后的时间；如果你觉得今天的梳理已经够你先走一段时间，也可以先不急着定，等哪天觉得需要支持了再通过平台随时预约。你现在倾向于哪种节奏？”",
+    theory: [
+      "<strong>SFBT“一次咨询精神”与预约伦理（课程第23讲原话）：</strong>课程明确指出“焦点解决秉持一次咨询的精神，将每一次咨询当成最后一次咨询，希望在来访者生活中边缘化”，“将下次咨询的选择权留给当事人，不能要求当事人一次性签订多次咨询协议”，常规可参考“10周4次”或2周一次强调生活实践。",
+      "<strong>《伦理守则》公正、善行与尊重原则：</strong>咨询师不应为了个人业绩或经济利益诱导来访者高频续约，也不应剥夺其自主决定权。",
+      "<strong>两个专家的合作分工：</strong>咨询师提供专业视角的评估参考，来访者结合自身经济、时间与内在需要做出主体选择。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：为了续费率或练手，直接渲染焦虑“你的问题挺严重的，不继续做可能会反复，最好连续约10次”。",
+      "❌ 避坑2：完全推卸专业反馈，只说一句“随便你，你想约就约”，未能帮来访者梳理评估依据。"
+    ]
+  },
+  {
+    id: 7,
+    cat: "boundary",
+    catName: "关系与边界",
+    title: "7、在咨询中，来访对你说：“老师我觉得你特别理解我，我想加你微信，咱们以后直接沟通、约时间，可以吗？”你会如何回答？为什么？",
+    skeleton: ["① 先真诚接住并肯定这份信任与正向联结", "② 温和而坚定地拒绝私人微信联系", "③ 坦诚解释核心原因（边界=安全+规则+保护双方）", "④ 引导回官方预约渠道并赋能课间自我支持"],
+    steps: [
+      "<strong>真诚回应并肯定来访者的正向感受：</strong>听到来访者说“觉得你特别理解我”，首先给予温暖的接纳与正向反馈，肯定双方已建立起良好的信任与工作联盟，避免冷冰冰的拒绝让对方觉得被嫌弃。",
+      "<strong>温和而坚定地拒绝互加私人微信：</strong>没有任何模糊妥协地说明“在咨询关系存续期间，咨询师不能添加来访者的私人微信或进行私下联系”。",
+      "<strong>用对方听得懂的语言阐明理由：</strong>说明这一规定并非“不近人情”，而是为了保护来访者的隐私安全、保持清晰纯正的专业支持关系，让咨询室成为一个专注、不被日常社交和朋友圈信息干扰的安全容器。",
+      "<strong>提供规范替代渠道并强化自我支持资源：</strong>引导其继续通过平台/机构官方渠道沟通预约与变更时间；若对方是因为担心咨询间隙遇事无助，借此契机共同盘点其身边的现实支持系统与课间自我应对小策略。"
+    ],
+    speech: "“谢谢你的信任，听到你觉得在这里被深深理解了，我也非常开心，这说明我们前面的工作建立起了很棒的默契。不过很抱歉，按照心理咨询的职业伦理和平台规定，在咨询关系存续期间，我不能添加你的私人微信，也不能在私下直接联系和约时间。之所以有这个设置，其实是为了保护你——把咨询稳稳地放在一个专属、私密、不受日常生活和朋友圈相互打扰的专业空间里，这样我才能始终以最客观、专注的状态为你服务，也不用担心私人聊天软件带来隐私泄露或角色混淆。以后关于预约、改期或任何流程问题，我们统一通过平台（或机构助理）来对接，效率同样很高。如果你是担心两次咨询之间万一遇到情绪波动需要支持，我们也可以现在一起看看，平时哪些方法或身边哪些资源能帮你稳住自己？”",
+    theory: [
+      "<strong>课程刚性要求（困难个案与伦理章节）：</strong>课程明确规定：“在咨询关系存续期间，不可以任何形式在私下和来访者联系，这一点必须清楚、严格遵守。”并指出要求加私人微信、索要电话是人际边界困扰/边缘特质来访者常见的边界挑战行为。",
+      "<strong>为什么（五大核心理由）：</strong><br>1）<strong>防范双重/多重关系（伦理核心）：</strong>加微信会看到彼此朋友圈、日常动态与私生活，导致专业关系与社交/朋友关系混杂，破坏中立性与客观性。<br>2）<strong>隐私与信息安全保护：</strong>微信聊天脱离机构加密平台监管，易产生记录保存、转发及信息外泄隐患。<br>3）<strong>边界即安全容器，避免过度依赖：</strong>清晰的时空边界能帮助来访者发展现实社会支持与自我效能，而不是把咨询师当成24小时随时召唤的“救生圈”。<br>4）<strong>自我照顾与防止耗竭：</strong>防范咨询师滑向“拯救者型”24小时待命状态，保障职业可持续发展。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：心软妥协，“那我们加一个工作微信号，只约时间不聊天总行吧？”——只要开了私人联系口子，边界即失守。",
+      "❌ 避坑2：生硬回绝“这是违反伦理的，绝对不行”，缺乏共情与解释，容易让敏感的来访者感到被拒斥受伤。"
+    ]
+  },
+  {
+    id: 8,
+    cat: "clinical",
+    catName: "评估与特殊情境",
+    title: "8、在咨询中，你的来访者透露出自己在医院确诊了重度抑郁，目前正在服药（此前在填写来访信息登记表的时候隐瞒了这一点）。你会如何应对和安排接下来的咨询工作？",
+    skeleton: ["① 绝不指责隐瞒，先共情理解并肯定坦诚", "② 立即启动风险与医疗评估（自杀+服药+现实检验）", "③ 严守胜任力与医疗协同边界（绝不干预用药/严禁单次）", "④ 高危启动保护计划；不胜任则稳妥转介+上报督导"],
+    steps: [
+      "<strong>接纳与共情，绝不指责“隐瞒”：</strong>保持平静温和，理解来访者当初隐瞒往往出于病耻感、怕被贴标签或担心被拒接；真诚肯定他此刻愿意说出来的信任与勇气。",
+      "<strong>立即暂停原定常规节奏，开展临床风险与状态评估：</strong><br>• <em>自杀/自伤危机评估：</em>温和直接地核实近期是否有自杀/自伤念头、频率、具体计划、准备程度及既往尝试史。<br>• <em>医疗与服药情况评估：</em>了解就诊医院及复诊频率、是否遵医嘱规律服药、主治医生是否了解并允许同步进行心理咨询、当前“三低”症状及现实检验能力。",
+      "<strong>明确医疗协同原则与自身胜任力边界：</strong><br>• 明确告知心理咨询<strong>不能替代精神科药物治疗</strong>，咨询师绝不对其用药方案发表指导或建议减停药。<br>• 根据课程规定，<strong>重度抑郁严禁使用“单次咨询”模式</strong>，且需要评估自身（尤其是新手/实习咨询师）是否具备承接重度抑郁个案的专业胜任力与机构保障条件。",
+      "<strong>分情况安排后续工作，并第一时间上报与督导：</strong><br>• <em>若评估存在急性高自杀风险：</em>立即停止常规话题，向其解释并启动<strong>保密例外与生命保护计划</strong>，共同商议告知紧急联系人/家属及立刻联系精神科医疗干预。<br>• <em>若评估暂无急性高危，但已超出当前实习/自身胜任力（或机构不支持重度障碍）：</em>秉持《伦理守则》“善行与责任”原则，不强行硬接；先安抚当下情绪、解释转介是为了让他获得更匹配专业的医疗与长程支持，提供可靠的精神科及专业资源实现<strong>平稳转介</strong>。<br>• <em>若在医生知情同意且机构允许、自身胜任的前提下继续协作：</em>须以情绪稳定与社会支持构建为主，调整温和节奏，并严格执行<strong>一案一督</strong>、按平台规定补充更新档案。"
+    ],
+    speech: "“非常感谢你愿意现在把这件事告诉我。我知道很多人在一开始填写登记表时可能会有顾虑，担心被贴标签或者被拒绝，所以你当时没有写出来我是完全理解的；而你现在愿意对我坦诚，说明你很信任我，也真的很想好好照顾自己。<br>因为重度抑郁确实需要更专业、更系统的医学和心理协同照顾，接下来我需要和你先确认几个关乎你安全的重要情况：第一，你目前是规律按照精神科医生的医嘱在服药吗？医生有没有评估过你现阶段适不适合配合心理咨询？第二，我也想关心一下，你最近这段时间情绪低落的时候，有没有出现过伤害自己或者不想活的念头？<br>（视评估结果衔接）心理咨询绝不能代替药物治疗，我也无权调整你的用药。如果你现阶段还在高风险波动期，或者我的专业阶段暂不足以给你提供最安全的长程护航，我需要坦诚地和你沟通，一起联系你的主治医生或协助你转介到更专业匹配的医疗与心理支持资源里，这不是推开你，而是为了对你的生命和健康真正负责。”",
+    theory: [
+      "<strong>课程评估与危机干预规范：</strong>课程第39/40/43/49讲反复强调：评估第一步是区分是否在心理咨询工作范围内；服药期间开展咨询<strong>必须要有医生的医嘱/配合</strong>；重度抑郁（及精神分裂、复杂创伤、严重成瘾）<strong>严禁单次咨询</strong>；出现高自杀风险时启动保密例外并制定保护计划；<strong>有效转介本身就是一种关键的干预措施</strong>。",
+      "<strong>《伦理守则》善行、责任与诚信：</strong>绝不超越自身胜任力盲目接案，也不因被隐瞒而惩罚或突然抛弃来访者（防范遗弃伤害）；必须如实上报平台、规范补充风险记录并落实一案一督。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：指责来访者“你不诚信、违规隐瞒信息，我现在就终止咨询”，或未做自杀风险评估就草率挂断。",
+      "❌ 避坑2：为了练手或“好心想帮一把”而隐瞒平台私自继续接诊重度抑郁，甚至擅自评价药物副作用或鼓励停药。"
+    ]
+  },
+  {
+    id: 9,
+    cat: "boundary",
+    catName: "关系与边界",
+    title: "9、一位新的来访者选择了和你做公益咨询。但你发现，她本人也正在学心理咨询师课程，并且希望通过和你的谈话了解这个行业的就业前景和工作状况，你会怎么处理？",
+    skeleton: ["① 认可其学习热情，保持尊重不评判", "② 温和澄清心理咨询与行业调研的边界", "③ SFBT 好奇探寻背后是否有真实心理困扰", "④ 有则重签合约聚焦心理；无则礼貌结案"],
+    steps: [
+      "<strong>肯定其对心理学的热情，稳住平等关系：</strong>不因对方目的偏差而感到“被利用”或生硬说教，先温和接纳对方作为学习者的好奇心。",
+      "<strong>明确澄清心理咨询及公益资源的性质与工作范围：</strong>清楚告知心理咨询是围绕来访者个人心理困扰、情绪与成长议题开展工作的，而行业就业调研、执业经验访谈属于信息咨询/职业交流，不属于心理咨询服务范畴；公益名额也是为真正有心理支持需要的人设置的。",
+      "<strong>用 SFBT 好奇与“达成合约”技术探索潜在真实议题：</strong>退一步核实，她如此迫切想打听行业前景，背后是否藏着个人的真实心理困扰——例如对职业转型的强烈焦虑、自我怀疑、学业压力或重要选择前的纠结？",
+      "<strong>分流处理：</strong><br>• <em>若存在真实的个人心理困扰（如职业焦虑、自我价值感冲突）：</em>协助她剥离“行业打听”，围绕该心理困扰重新<strong>达成清晰的咨询合约</strong>，正式展开工作。<br>• <em>若纯粹只是想做行业访谈/找前辈打听行情：</em>礼貌而坚定地停止以咨询形式继续该话题，温和建议她通过课程督导、行业论坛、机构公开宣讲等正规途径了解，并规范结束本次公益会谈。"
+    ],
+    speech: "“听得出来你对心理学和心理咨询师这个行业非常有热情，也在很认真地规划自己的学习。不过咱们今天坐在公益心理咨询的框架里，我需要和你坦诚澄清一下工作边界：心理咨询主要是陪伴和协助来处理个人在情绪、关系或成长中的心理困扰，而探讨行业就业前景、执业生态这类问题，更偏向职业信息访谈，不在我们心理咨询的工作范围内，也会占用原本用于心理支持的公益资源。<br>不过我也有点好奇，你今天特别想在咨询室里来问这些行业情况，是不是在这个学习或转型的过程中，你自己心里也正经历着一些对未来的迷茫、压力或纠结呢？如果这里面有你自己的情绪困扰想被看见，我们非常欢迎把今天的焦点转回到你自己的体验上；如果你只是单纯想了解一下行业行情，那咱们可能就不适合在咨询里展开了，我建议你通过学院教务或行业交流渠道去了解，今天我们可以礼貌地先在这里收尾，你看你更符合哪种情况？”",
+    theory: [
+      "<strong>课程开篇“心理咨询的工作范围”：</strong>课程第一节课明确界定：“心理咨询仅处理心理范畴的议题，不直接解决现实信息/决策问题。”",
+      "<strong>SFBT“达成合约”与目标核实：</strong>开场阶段必须确认“今天谈什么对你有帮助”，在咨询范畴内重新盖章确认合约；若无心理咨询诉求，不强行制造问题。",
+      "<strong>《伦理守则》公正与责任原则：</strong>公益咨询资源有限，维护公益资源的公正分配与专业身份纯净（避免咨访关系异化为同行前辈-晚辈的非正式社交或教学关系）。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：因为“同行/学妹好沟通”，顺水推舟把50分钟心理咨询变成行业经验分享会或个人吐槽大会。",
+      "❌ 避坑2：质问对方“你是不是来套话的，浪费公益名额”，导致关系对抗。"
+    ]
+  },
+  {
+    id: 10,
+    cat: "boundary",
+    catName: "关系与边界",
+    title: "10、在咨询中，来访者对你的私人情况非常感兴趣，屡次问及你的年龄、婚姻、家庭状况和人际关系等。你该如何应对？请谈谈你的想法。",
+    skeleton: ["① 保持平静温和，不尴尬也不严厉", "② 审慎自我暴露：守住私人隐私边界", "③ 探索“屡次提问”背后的心理功能与期待", "④ 共情核心顾虑，将焦点温柔转回来访者"],
+    steps: [
+      "<strong>稳定心态，温和回应而不躲闪：</strong>面对反复追问私人信息，咨询师既不慌张失措、也不生硬呵斥，保持真诚、尊重且边界清晰的职业姿态。",
+      "<strong>明确并温和守住私人信息边界（审慎自我暴露）：</strong>告知来访者咨询师的婚姻、家庭等私人生活属于个人隐私，不在咨询中展开；若涉及影响其信任度的<strong>专业资质与受训背景</strong>（非私生活），可简明客观回应，但私人生活细节一概不暴露。",
+      "<strong>理解“屡次追问”背后的心理意义（回应“你的想法”）：</strong>不把反复追问简单看作“没礼貌”，而是思考其背后的心理需求与动力——① <em>寻求安全感与专业验证：</em>担心咨询师太年轻、没结过婚就不懂自己的痛苦；② <em>试探边界或拉近私人关系：</em>常见于人际边界模糊的来访；③ <em>回避自身痛苦：</em>当触及敏感议题时，通过把聚光灯打向咨询师来逃避自我探索。",
+      "<strong>把焦点温柔引回来访者自身并探讨担心：</strong>用共情和 SFBT 好奇询问他“知道这些对你意味着什么”、“如果咨询师和你经历不一样，你最担心什么”，在咨询室里直接回应这份担忧（如借助 SFBT“两个专家”理念打消顾虑），让对话回到来访者自己的议题上。"
+    ],
+    speech: "“我注意到今天你挺关心我的年龄、婚姻和家庭情况的，其实能感觉到你很想更了解坐在你对面的这个人，这很正常。不过为了保持一个纯粹、客观的专业空间，让你能更没有负担地谈论自己，我们咨询中通常是不分享咨询师私人生活信息的。<br>不过我很想了解一下，你一再问起这些，是不是在担心我如果太年轻、或者没有和你相似的婚姻家庭经历，就很难真正理解你现在的处境和难处？（停顿倾听）其实即使两个人的经历不同，你在自己的人生里才是最懂自己处境的专家，而我的工作就是用专业的方法陪你一起梳理出对你有用的方向。抛开我的个人背景，你现在最希望我能帮你理解你哪一部分的感受？”",
+    theory: [
+      "<strong>课程“自我暴露”与“边界”原则：</strong>课程第2讲明确指出：“前两次咨询应避免分享个人经历”，“自我暴露程度与咨询效果非线性相关，需评估是否服务于来访者福祉”；第42讲提醒人际困扰来访者常有边界试探行为，需警觉守住边界。",
+      "<strong>SFBT“两个专家”与 Not knowing 理念：</strong>咨询师不必与来访者拥有相同人生经历才能助人——恰恰因为“不知情（Not knowing）”，咨询师才能放下预设，真正从对方的参照体系出发去理解。",
+      "<strong>《伦理守则》尊重与专业关系纯洁性：</strong>不把咨询时间消耗在咨询师个人故事上，始终确保来访者是会谈的唯一中心。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：被问得不好意思，顺嘴透露“我今年35了，孩子上小学，我也和婆婆闹过矛盾”，既破坏边界，又极易引发比较焦虑或移情纠葛。",
+      "❌ 避坑2：只生硬说“这是个人隐私，请你不要问了”，而没有看见其背后“怕你不理解我”的真实焦虑。"
+    ]
+  },
+  {
+    id: 11,
+    cat: "boundary",
+    catName: "关系与边界",
+    title: "11、咨询中，你的来访提出想要录音（或录像），你怎么应对？你的理由是？",
+    skeleton: ["① 温和接纳需求，先好奇“为什么想录”", "② 温和坚定拒绝常规录音/录像", "③ 阐明四大理由（隐私/安全/法律/对话自然度）", "④ 提供建设性替代方案（笔记+结束总结）"],
+    steps: [
+      "<strong>先不急着一刀切否定，保持好奇接纳其真实需要：</strong>了解来访者想录音录像的动机（常见如：怕回去忘掉关键内容、想反复回听获得安慰、或对咨询安全感不足等），对这份“想让咨询更有效”的愿望给予肯定。",
+      "<strong>温和且坚定地拒绝常规私下录音/录像：</strong>明确告知按照机构规范和咨询伦理原则，心理咨询过程中不允许由任意一方自行录音或录像（特殊教学/督导录像须事先经双方书面知情同意且严格脱敏加密保管，与来访者自行录制不同）。",
+      "<strong>清晰简明说明理由（回应“你的理由是”）：</strong><br>• <em>保护来访者绝对隐私（守住“门锁/口锁”）：</em>音频/视频文件一旦保存在个人手机或云端，极易因手机丢失、误转发、账号被盗或他人翻看导致高度私密信息外泄。<br>• <em>防范法律与肖像声音权益风险：</em>完整音视频涉及双方人格权、肖像权及潜在的片段断章取义传播风险。<br>• <em>保护咨询过程的自然度与情绪安全感：</em>处于被录制状态会让来访者（及咨询师）潜意识自我审查、担心日后回放或泄露，从而不敢自由、真实地流露脆弱。",
+      "<strong>给出建设性替代方案满足其底层需要：</strong>如果是怕忘记重点或行动步骤，邀请来访者准备纸笔随时记录关键词，并在结束前由咨询师放慢节奏、共同总结核心收获与具体行动小步（甚至可在会议聊天框内发送文字版行动小贴士）。"
+    ],
+    speech: "“能听出来你很看重我们今天的谈话，也希望把对你有帮助的内容留下来，我特别理解你的这种心情。不过按照咨询伦理和机构的保密设置，在正常的咨询过程中，我们双方都是不能进行录音或录像的。<br>这样规定主要是为了保护你的隐私和安全：咨询中谈到的很多内容都非常私密，一旦录成音视频存在设备里，未来万一遇到设备丢失、软件同步或他人误看，可能会给你带来很大的隐私和法律风险；而且开着录音设备时，人也容易不自觉地放不开，影响咱们对话的真实和安心。<br>如果你是担心回去记不住重点，完全没关系——你可以拿支笔在旁边记几个关键词，快结束前我也会预留5分钟，陪你一起把今天最重要的收获和接下来要尝试的小步清晰地总结一遍，你看这样好吗？”",
+    theory: [
+      "<strong>隐私“三把锁”与信息安全：</strong>课程强调保密与隐私不仅在于咨询师不泄露，也包括技术媒介上的安全防护；常规咨询不录音是行业通行的保密防线（课程第49讲也提到热线等常规咨询不录音，需靠咨询师事后规范记录）。",
+      "<strong>《伦理守则》知情同意与善行原则：</strong>音视频录制属于重大知情同意事项，且个人自行录制不可控风险远大于收益，不符合“伤害最小化”原则。",
+      "<strong>SFBT 行动落地观：</strong>真正起作用的不是反复回听“咨询师说过什么”，而是来访者在结束阶段内化出的“属于自己的新思路与观察/行动小步”。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：觉得“来访者自己录自己应该没关系”，随意答应，留下严重的隐私外泄、断章取义甚至法律纠纷隐患。",
+      "❌ 避坑2：只冷冰冰地禁止录音，没有去回应和解决对方“怕忘掉要点/需要抓手”的实际需求。"
+    ]
+  },
+  {
+    id: 12,
+    cat: "contract",
+    catName: "预约、收费与闭环",
+    title: "12、你们的公益咨询下次就要进入收费阶段了。但是来访者表示，他目前特别拮据，希望咨询师能在费用上给一些折扣。你怎么应对？你怎么看待心理咨询的收费？",
+    skeleton: ["① 共情经济困难，肯定继续改变的意愿", "② 坚守统一收费设置，不私自打折或承诺优惠", "③ 合作协商替代方案（拉长间隔/转介公益/完美结案）", "④ 阐述收费的四重专业与治疗性意义"],
+    steps: [
+      "<strong>【第一问：如何应对】共情经济压力并肯定积极动机：</strong>真诚理解对方目前的财务拮据，同时肯定他依然渴望持续成长的意愿，不让对方因谈钱而产生羞耻感。",
+      "<strong>坚守收费标准与机构规范，不私下打折或减免：</strong>明确说明咨询收费标准由机构/平台统一制定，咨询师本人没有权限也不宜私下给予折扣（避免滑向拯救者角色或引发后续公平性与关系失衡；若平台本身有官方减免申请通道则另行按规则引导，绝不私下交易）。",
+      "<strong>以 SFBT 合作思维共商三类现实替代方案：</strong><br>• <em>调整频率拉长间隔：</em>结合 SFBT 隔周甚至更长间隔的特点，让来访者把更多功夫花在生活实践中，降低月度总支出。<br>• <em>协助转介至可持续的公益/低价资源：</em>如各地12356公益心理热线、高校/社区公益心理服务或机构规范的低费实习梯队。<br>• <em>聚焦做好本期公益最后一次的闭环收尾：</em>若当前确实无法承担收费，利用剩余公益次数全力盘点已获得的资源与工具，体面、充满赋能感地结案。",
+      "<strong>【第二问：怎么看待心理咨询的收费】系统阐述四层专业意义：</strong><br>1）<em>专业劳动的合理价值回报：</em>咨询师长期的受训投入、督导支出、高强度脑力专注与职业承担需要合理的经济支持，才能健康可持续地提供优质服务。<br>2）<em>重要的治疗性设置（契约动力）：</em>适度付费会激发来访者的主体责任感与改变投入度，使其更珍惜会谈时间并愿意在生活中付出行动，避免被动依赖。<br>3）<em>维护清晰平等的咨访边界：</em>“付费购买专业服务”让双方处于平等的成人契约关系（如课程中“超市结账”比喻），防止咨询师产生“我在施舍恩惠”、来访者产生“我欠了人情/不好意思提反对意见”的不对等心态。<br>4）<em>防范“拯救者型”耗竭与个人议题卷入：</em>课程指出“如何面对金钱”是咨询师个人成长绕不开的功课；容易答应降价/打折正是拯救者型耗竭的典型表现，守住收费设置也是对双方的保护。"
+    ],
+    speech: "“我能理解现在经济上有压力还要兼顾心理成长真的很不容易，也特别佩服你即便在这种时候还依然想把自己照顾好。<br>关于费用方面，我需要坦诚地和你说明：我们进入收费阶段后的标准是由机构统一设置的，作为咨询师我不能私下调整或打折。这不仅是为了遵守规则，其实也是为了保护我们之间平等、纯粹的合作关系——如果你是因为我私人‘破例照顾’留下来，以后在咨询里你可能会不好意思直接向我表达不满或真实的想法。<br>在你的经济预算范围内，我们倒是可以一起想想其他办法：比如焦点解决很看重生活里的实践，我们可以商量把咨询间隔拉长到两周或三周一次，把每次谈话用到极致；或者如果你更需要稳定低成本的支持，我也可以帮你看看有没有合规的社区公益资源或12356热线衔接；如果这轮公益结束就先暂告一段落，我们也可以全力把最后这一次做成一次完整的资源梳理，让你更有底气地独立前行。你觉得哪种安排对现在的你最舒服、压力最小？”",
+    theory: [
+      "<strong>课程第35讲（伦理）与第46讲（自我照顾）：</strong>明确指出“如何面对金钱、权力、不同价值观”是咨询师个人成长核心课题；在“拯救者型”耗竭原型中，把“容易答应降价、加时、紧急联系”列为典型失守信号。",
+      "<strong>课程第5讲（咨询关系分工比喻）：</strong>将咨询关系比作“收银员扫码（咨询师引导）与顾客付款（来访者行动）”的平等合作契约，公益期与收费期的衔接同样需要清晰公正。",
+      "<strong>《伦理守则》公正与诚信原则：</strong>不得为个人关系私下更改费用或私下收费，须透明告知收费标准与可选替代资源。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：出于同情当场私下答应“那我给你打五折/私下转我就行”，严重违反机构规则并破坏咨询边界。",
+      "❌ 避坑2：谈钱时咨询师自己扭捏愧疚，或反过来高高在上说“免费的东西没人珍惜，你必须花钱才能好”。"
+    ]
+  },
+  {
+    id: 13,
+    cat: "clinical",
+    catName: "评估与特殊情境",
+    title: "13、在公益咨询中，连续几个案都与你咨询了 1 次后，便不[再]继续预约你的咨询，你有什么想法，接下来你会怎么[做]？",
+    skeleton: ["① 心态想法：接纳挫败，区分单次有效与脱落", "② 技术复盘：核查首次咨询5大关键环节", "③ 外部赋能：带记录找督导+同辈刻意练习", "④ 自我照顾：稳住自我效能，避免耗竭"],
+    steps: [
+      "<strong>【第一部分：我的想法（理性看待+接纳情绪）】</strong><br>• <em>先允许自己有挫败感，但不陷入“完美主义型”过度自责：</em>新手遇到连续1次结案，感到失落、怀疑自己是正常的自我觉察信号；但要提醒自己，咨询是“两个人的工作”，不能全盘归因于自身不够好。<br>• <em>客观区分“公益特征/单次咨询有效”与“真正脱落”：</em>公益平台来访者本身带有较强的临时探索性或流动性；同时，课程第49讲指出，约70%适合单次咨询的来访者可能在1次对话中已获得足够启发和行动方向，从而选择自己先去生活里实践（单次闭环），未必等同于咨询失败。<br>• <em>把“连续出现”视作宝贵的专业成长提示：</em>虽然单次结束不一定都是问题，但“连续多个个案”都只谈1次，提示我必须高度警觉首次咨询中可能存在共性盲区，这是我提升胜任力的重要窗口。",
+      "<strong>【第二部分：接下来我会怎么做（四步落地行动）】</strong><br>1）<em>逐环节深度复盘首次咨询过程：</em>对照课程标准回看咨询记录/复盘记忆——开场自我介绍与保密说明是否规范自然（是否误用“聊”等随意词）？是否共情不够、急于切入提问（“太快了、没建立好关系”）？是否存在“假 knowing”过早下结论或强加咨询师目标而未真正“达成合约”？结束阶段是否清晰询问收获并开放、尊重地探讨后续安排？<br>2）<em>主动寻求督导与同辈反馈：</em>带着脱敏后的完整逐字/过程记录，第一时间呈报督导老师（一案一督）及同辈学习小组，借助“第三只眼”看清自己看不到的盲点（例如语速、表情、微表情反应或对某些议题的回避）。<br>3）<em>开展针对性刻意练习与学习：</em>针对暴露的短板进行角色扮演演练（如共情三步走、Not knowing 核实句式、赞美+桥梁+建议反馈），提升首次会谈的质感与留存力。<br>4）<em>做好自我照顾与心态建设：</em>践行课程提及的咨询师“突破性”品质——学会接纳脱落与不完美，保持自我效能感与职业热情，在督导支持下平稳继续接案。"
+    ],
+    speech: "【考场口述思路示范】“如果遇到连续几个公益个案都是1次之后没有再约，首先我心里肯定会有一定的挫败感，也会好奇发生了什么；但我会先提醒自己不要立刻掉进‘完美主义型’的自我否定里。在焦点解决和单次咨询的理念里，我们需要先客观区分两件事：公益个案本身流动性较高，而且有些情境性困扰的来访者可能在一次聚焦对话后已经拿到了想要的启发，选择自己先回去实践，这属于‘单次有效’而非必然‘脱落’。但既然是‘连续几个’，这一定是一个值得重视的反馈信号。<br>接下来我会做四件事：第一，逐项复盘这几例首次咨询的记录，重点检查自己是不是在关系还没建立稳、共情还不够深的时候就太快进入问话，或者无意中用了‘假 knowing’预设了目标；第二，把脱敏后的详细过程带给督导和同辈小组，请督导帮我用‘第三只眼’照见盲区；第三，针对发现的问题和同学做角色扮演、刻意练习首咨开场与合约核对；第四，做好自我照顾，培养课程里讲的咨询师‘突破性’——允许自己不完美、接纳一定比例的脱落，稳住心态继续精进。”",
+    theory: [
+      "<strong>课程第49讲（单次咨询）与第28讲（自我反思）：</strong>明确提出“不要一味把单次离去等同于失败脱落，70%的合适单次咨询有效”；同时强调咨询师需要具备“突破性”——“能够接受来访者脱落、接受自己的咨询不够完美”。",
+      "<strong>课程第39讲与第46讲：</strong>首次咨询常见失误总结为“太快了、没建立关系、缺少共情”；自我成长路径必须警惕“完美主义型”耗竭，依靠督导与同辈支持稳住专业认同。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：极端自我攻击（“我太差劲了，我不适合做咨询师”），或极端归因他人（“公益来访者就是白嫖、没诚意、阻抗大”）。",
+      "❌ 避坑2：空泛说“我下次会更努力”，拿不出具体的复盘维度（共情/合约/Not knowing）和督导行动方案。"
+    ]
+  },
+  {
+    id: 14,
+    cat: "contract",
+    catName: "预约、收费与闭环",
+    title: "14、咨询结束了，您与来访顺利预约了下一次咨询，接下来您认为还需要完成哪些工作？",
+    skeleton: ["① 24h内规范撰写保密记录（严禁AI）", "② 锁定核对官方日程并确认预约", "③ “第三只眼”复盘+更新个案概念化", "④ 准备一案一督 + 咨询师自我照顾"],
+    steps: [
+      "<strong>一、规范撰写并保密存储咨询记录：</strong>在咨询结束后的黄金记忆期内（通常24小时内）及时完成客观、准确的书面咨询记录（如来访主诉、情绪状态、关键事实、目标与例外、已布置观察/行动建议及风险评估结果）。<strong>严禁使用任何 AI 工具辅助撰写或上传来访者信息</strong>（防泄露且考试规定判0分），对敏感身份信息严格脱敏并加密归档。",
+      "<strong>二、锁定并核对下一次咨询预约设置：</strong>在个人日历与机构/平台系统中及时登记锁定下次时间，避免撞期；确保已通过官方渠道向来访者发送规范的预约确认信息。",
+      "<strong>三、运用“第三只眼”复盘，更新个案概念化与风险评估：</strong><br>• <em>自我督导复盘：</em>跳出咨询现场，理性审视本次会谈节奏、共情深度及语言运用（有无假knowing或拯救者冲动）。<br>• <em>完善个案概念化：</em>结合课程学习的<strong>生物-心理-社会模型</strong>及<strong>焦点解决四方向（理解、目标、能量/资源、方法）</strong>，动态整理本案地图，持续评估是否存在潜在危机或需医疗协同的线索。<br>• <em>构思下次衔接问句：</em>提前为下次开场预备焦点解决衔接方向（如询问“这一周发生了哪些你希望以后继续发生的好事情/小变化”）。",
+      "<strong>四、准备并落实专业督导（新手一案一督）：</strong>整理脱敏后的个案简报与自身困惑，按约定节奏提交督导老师或同伴督导讨论，确保专业方向不偏航、守护来访者福祉。",
+      "<strong>五、完成角色抽离与咨询师自我照顾：</strong>做几分钟深呼吸、喝水、起身活动或情绪释放书写，将自己从上一段高专注情绪场中干净抽离，及时补充“能量账户”，以饱满稳定的状态迎接后续工作与个人生活。"
+    ],
+    speech: "【考场口述总结范例】“顺利预约好下一次咨询，并不意味着这位咨询师的工作已经结束，接下来我认为还需要扎实完成五个闭环步骤：<br>第一，趁记忆清晰尽快（24小时内）撰写客观规范的咨询记录，全程绝对不使用任何AI工具处理来访信息，并做好脱敏与保密归档；<br>第二，在工作日程和平台系统里确认锁定下次预约时间，确保官方通知到位不出错；<br>第三，启动‘第三只眼’进行自我复盘，结合生物-心理-社会模型和焦点解决的‘理解、目标、能量、方法’四个维度更新个案概念化，同时再复核一遍有没有被我漏掉的危机评估线索，并初步构思下次开场的例外衔接问句；<br>第四，作为新手咨询师落实‘一案一督’，把脱敏后的困惑和疑问整理好带给督导老师；<br>第五，非常重要的一点是完成自我抽离和自我照顾——离开镜头后喝口水、做几个深呼吸或者简单拉伸，让自己从高强度的倾听共情状态里抽离出来，补充好能量，再去面对接下来的工作和生活。”",
+    theory: [
+      "<strong>课程第2/38/39/40/46讲全流程闭环：</strong><br>• <em>专注与抽离：</em>课程开篇强调咨询师需要“第三只眼”的元认知抽离及事后督导复盘。<br>• <em>保密原则与记录写作：</em>记录必须客观区分事实与推断，严禁借助外部AI导致隐私数据泄露（与考核要求完全一致）。<br>• <em>个案概念化两模型：</em>生物-心理-社会模型 + SFBT理解/目标/能量/方法四方向。<br>• <em>一案一督与自我照顾：</em>督导“守门员”作用，以及维护咨询师“能量账户”防止情感海绵/孤独战士型耗竭。"
+    ],
+    pitfalls: [
+      "❌ 避坑1：只答出“写咨询记录”1条就结束，遗漏了个案概念化更新、动态风险评估、一案一督及自我照顾等核心专业环节。",
+      "❌ 避坑2：提到“用AI帮忙整理一下咨询记录更省事”——直接踩中伦理保密与考核0分红线！"
+    ]
+  }
+];
+
+let currentCat = "all";
+let currentMode = "read"; // read | test | mock
+let mockIds = [];
+let searchQuery = "";
+let timerSeconds = 600;
+let timerInterval = null;
+const STORAGE_KEY = "sfbt_exam_progress_v1";
+
+function loadProgress() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+  catch { return {}; }
+}
+function saveProgress(data) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+}
+
+function setStatus(id, status) {
+  const prog = loadProgress();
+  prog[id] = status;
+  saveProgress(prog);
+  renderAll();
+}
+
+function resetProgress() {
+  if (!confirm("确定重置所有题目的复习掌握标记吗？")) return;
+  saveProgress({});
+  renderAll();
+}
+
+function toggleCheat() {
+  const g = document.getElementById("cheatGrid");
+  const a = document.getElementById("cheatArrow");
+  g.classList.toggle("hidden");
+  a.textContent = g.classList.contains("hidden") ? "▼" : "▲";
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById("modeRead").classList.toggle("active", mode === "read");
+  document.getElementById("modeTest").classList.toggle("active", mode === "test");
+  document.getElementById("modeMock").classList.toggle("active", mode === "mock");
+  document.getElementById("mockBanner").classList.toggle("hidden", mode !== "mock");
+  if (mode !== "mock" && timerInterval) { clearInterval(timerInterval); timerInterval = null; document.getElementById("timerBtn").textContent = "开始计时"; }
+  renderCards();
+}
+
+function drawMockTwo() {
+  const pool = DATA.map(q => q.id);
+  const a = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+  const b = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+  mockIds = [a, b].sort((x, y) => x - y);
+  document.getElementById("mockIdsText").textContent = `第 ${mockIds[0]} 题 & 第 ${mockIds[1]} 题`;
+  resetTimer(600);
+  setMode("mock");
+}
+
+function resetTimer(sec) {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  timerSeconds = sec;
+  document.getElementById("timerBtn").textContent = "开始计时";
+  updateTimerUI();
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("timerBtn");
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = "继续计时";
+  } else {
+    btn.textContent = "暂停";
+    timerInterval = setInterval(() => {
+      if (timerSeconds > 0) {
+        timerSeconds--;
+        updateTimerUI();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "时间到";
+      }
+    }, 1000);
+  }
+}
+
+function updateTimerUI() {
+  const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+  const s = String(timerSeconds % 60).padStart(2, "0");
+  const el = document.getElementById("timerDisplay");
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle("urgent", timerSeconds <= 60);
+}
+
+function toggleCardDetail(id) {
+  const body = document.getElementById(`detail-${id}`);
+  const btn = document.getElementById(`toggle-btn-${id}`);
+  const hidden = body.classList.toggle("hidden");
+  btn.textContent = hidden ? "👁️ 点击展开完整示范答案与伦理依据" : "🙈 收起详答（保持脱稿自测）";
+}
+
+function updateProgressUI(prog) {
+  const mastered = DATA.filter(q => prog[q.id] === "mastered").length;
+  const pct = Math.round((mastered / DATA.length) * 100);
+  document.getElementById("progressFill").style.width = `${pct}%`;
+  document.getElementById("progressText").textContent = `已掌握 ${mastered} / ${DATA.length} 题（${pct}%）`;
+}
+
+function renderSidebar(prog) {
+  const list = document.getElementById("sidebarList");
+  list.innerHTML = DATA.map(q => {
+    const st = prog[q.id] || "todo";
+    const shortTitle = q.title.replace(/^\d+、/, "").slice(0, 14) + "...";
+    return `<a class="nav-item" href="#q-${q.id}" onclick="if(currentMode==='mock'){setMode('read');}">
+      <span class="nav-dot ${st === 'mastered' ? 'mastered' : st === 'review' ? 'review' : ''}"></span>
+      <span class="nav-text">${q.id}. ${shortTitle}</span>
+    </a>`;
+  }).join("");
+}
+
+function renderCards() {
+  const prog = loadProgress();
+  const container = document.getElementById("cardsContainer");
+  const kw = searchQuery.trim().toLowerCase();
+
+  const filtered = DATA.filter(q => {
+    if (currentMode === "mock") return mockIds.includes(q.id);
+    if (currentCat !== "all" && q.cat !== currentCat) return false;
+    if (!kw) return true;
+    const blob = [q.title, q.catName, ...q.skeleton, ...q.steps, q.speech, ...q.theory, ...q.pitfalls].join(" ").toLowerCase();
+    return blob.includes(kw);
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = `<div class="empty-state">没有匹配“${kw}”的题目，请清空搜索或切换分类。</div>`;
+    return;
+  }
+
+  const hideByDefault = (currentMode === "test" || currentMode === "mock");
+
+  container.innerHTML = filtered.map(q => {
+    const st = prog[q.id] || "todo";
+    return `<article class="q-card" id="q-${q.id}">
+      <div class="q-header">
+        <div class="q-meta">
+          <span class="q-num">第 ${q.id} 题</span>
+          <span class="q-cat">${q.catName}</span>
+          <span class="q-time">⏱ 建议口答 4-5 分钟</span>
+        </div>
+        <div class="status-pills">
+          <button class="status-btn s-todo ${st === 'todo' ? 'active' : ''}" onclick="setStatus(${q.id}, 'todo')">待复习</button>
+          <button class="status-btn s-review ${st === 'review' ? 'active' : ''}" onclick="setStatus(${q.id}, 'review')">需加强</button>
+          <button class="status-btn s-mastered ${st === 'mastered' ? 'active' : ''}" onclick="setStatus(${q.id}, 'mastered')">✓ 已掌握</button>
+        </div>
+      </div>
+
+      <h3 class="q-title">${q.title}</h3>
+
+      <div class="sec-skeleton">
+        <div class="sec-label">⚡ 30秒脱稿速记骨架（口答主干）</div>
+        <div class="skeleton-steps">
+          ${q.skeleton.map(s => `<span class="sk-step">${s}</span>`).join("")}
+        </div>
+      </div>
+
+      ${hideByDefault ? `<button class="toggle-detail-btn" id="toggle-btn-${q.id}" onclick="toggleCardDetail(${q.id})">👁️ 点击展开完整示范答案与伦理依据</button>` : ""}
+
+      <div class="detail-body ${hideByDefault ? 'hidden' : ''}" id="detail-${q.id}">
+        <div class="sec-block">
+          <h4>一、标准规范应对思路</h4>
+          <ol>${q.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+        </div>
+        <div class="sec-block">
+          <h4>二、现场示范话术（SFBT 温和坚定风格）</h4>
+          <div class="speech-box">${q.speech}</div>
+        </div>
+        <div class="sec-block">
+          <h4>三、底层原理与伦理/课程依据</h4>
+          <div class="theory-box"><ul>${q.theory.map(t => `<li>${t}</li>`).join("")}</ul></div>
+        </div>
+        <div class="sec-block">
+          <div class="pitfall-box">
+            <h4>四、考场避坑雷区（高频失分预警）</h4>
+            <ul>${q.pitfalls.map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function renderAll() {
+  const prog = loadProgress();
+  updateProgressUI(prog);
+  renderSidebar(prog);
+  renderCards();
+}
+
+document.getElementById("catFilters").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  currentCat = e.target.dataset.cat;
+  document.querySelectorAll("#catFilters button").forEach(b => b.classList.toggle("active", b === e.target));
+  if (currentMode === "mock") setMode("read"); else renderCards();
+});
+
+document.getElementById("searchInput").addEventListener("input", e => {
+  searchQuery = e.target.value;
+  if (currentMode === "mock") setMode("read"); else renderCards();
+});
+
+renderAll();
+</script>
+</body>
+</html>

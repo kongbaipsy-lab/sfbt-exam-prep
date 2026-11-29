@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SFBT 一站式胜任力评估 · 咨询实务14题标准模拟答案与复习系统</title>
+<title>SFBT 一站式（5.0）胜任力评估 · 全流程通关备考系统</title>
 <style>
   :root {
     --bg: #F7F6F2;
@@ -29,44 +29,61 @@
     line-height: 1.7;
     font-size: 15px;
   }
-  .container { max-width: 1180px; margin: 0 auto; padding: 20px 18px 60px; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 20px 18px 64px; }
+
   /* Header */
   header {
     background: linear-gradient(135deg, #1E443A 0%, #2B5E50 100%);
     color: #fff;
-    padding: 26px 28px;
+    padding: 24px 26px;
     border-radius: var(--radius);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     box-shadow: var(--shadow);
   }
-  header h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
-  .subtitle { font-size: 13.5px; opacity: 0.9; margin-bottom: 14px; }
-  .exam-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  header h1 { margin: 0 0 6px; font-size: 21px; font-weight: 700; letter-spacing: 0.3px; }
+  .subtitle { font-size: 13.5px; opacity: 0.92; margin-bottom: 12px; }
+  .exam-badges { display: flex; flex-wrap: wrap; gap: 7px; }
   .exam-badge {
     background: rgba(255,255,255,0.14);
     border: 1px solid rgba(255,255,255,0.22);
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12.2px;
   }
-  .exam-badge.danger { background: rgba(168, 68, 56, 0.85); border-color: rgba(255,255,255,0.3); font-weight: 600; }
+  .exam-badge.danger { background: rgba(168, 68, 56, 0.88); border-color: rgba(255,255,255,0.3); font-weight: 600; }
 
-  /* Progress & Cheat Sheet */
-  .top-panels { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
-  .panel {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    box-shadow: var(--shadow);
+  /* Top Module Tab Bar */
+  .module-nav {
+    position: sticky; top: 8px; z-index: 60;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 8px 10px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
   }
-  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-  .progress-bar-wrap { flex: 1; min-width: 200px; height: 10px; background: #EAE8E0; border-radius: 999px; overflow: hidden; }
-  .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
-  .progress-stats { font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .module-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tab-btn {
+    font-family: inherit; font-size: 13.2px; font-weight: 600;
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: #fff; color: var(--text); cursor: pointer; transition: all 0.15s;
+  }
+  .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  /* Shared Panels & Cards */
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  .panel-title { margin: 0 0 10px; font-size: 16.5px; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hidden { display: none !important; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+
+  /* Cheat Sheet */
   .cheat-toggle {
     cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-    font-weight: 700; color: var(--primary); user-select: none; font-size: 14.5px;
+    font-weight: 700; color: var(--primary); user-select: none; font-size: 14.2px;
   }
   .cheat-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px;
@@ -76,43 +93,107 @@
   .cheat-box h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--primary); }
   .cheat-box ul { margin: 0; padding-left: 16px; }
   .cheat-box li { margin-bottom: 3px; }
-  .hidden { display: none !important; }
 
-  /* Sticky Toolbar */
-  .toolbar {
-    position: sticky; top: 8px; z-index: 50;
-    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 12px 14px; margin-bottom: 18px; box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-    display: flex; flex-direction: column; gap: 10px;
+  /* Progress & Buttons */
+  .progress-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .progress-bar-wrap { flex: 1; min-width: 180px; height: 10px; background: #EAE8E0; border-radius: 999px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.25s ease; }
+  .progress-stats { font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+
+  button, .search-input, input[type="text"], textarea {
+    font-family: inherit; font-size: 13.2px; border-radius: 7px; border: 1px solid var(--border);
+    padding: 6px 11px; background: #fff; color: var(--text); transition: all 0.15s;
   }
-  .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
-  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  button, .search-input {
-    font-family: inherit; font-size: 13px; border-radius: 7px; border: 1px solid var(--border);
-    padding: 6px 11px; background: #fff; color: var(--text); cursor: pointer; transition: all 0.15s;
-  }
+  button { cursor: pointer; }
   button:hover { border-color: var(--primary); color: var(--primary); }
   button.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
   button.accent { background: var(--accent-light); border-color: #E5C5AE; color: #8A4E27; font-weight: 600; }
   button.accent.active, button.accent:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .search-input { cursor: text; min-width: 210px; flex: 1; max-width: 300px; }
-  .search-input:focus { outline: none; border-color: var(--primary); }
+  .search-input, input[type="text"], textarea { cursor: text; }
+  .search-input { min-width: 210px; flex: 1; max-width: 300px; }
+  .search-input:focus, input[type="text"]:focus, textarea:focus { outline: none; border-color: var(--primary); }
 
-  /* Mock Exam Banner */
+  /* Overview Timeline & Checklist */
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 10px; }
+  .tl-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 13px 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .tl-card.danger-card { background: var(--warn-light); border-color: #E8C0BC; }
+  .tl-step { font-size: 12px; font-weight: 700; color: var(--primary); }
+  .tl-card.danger-card .tl-step { color: var(--warn); }
+  .tl-title { font-size: 15px; font-weight: 700; color: #1A2024; }
+  .tl-desc { font-size: 13.2px; color: var(--muted); line-height: 1.55; }
+  .checklist { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 8px; margin-top: 10px; }
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 9px; padding: 9px 11px;
+    border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; font-size: 13.5px;
+  }
+  .chk-item.done { background: var(--primary-light); border-color: #BFD8CF; }
+  .chk-item input { margin-top: 4px; accent-color: var(--primary); cursor: pointer; }
+  .rule-box { background: #F4F7F6; border-radius: 8px; padding: 12px 14px; font-size: 13.8px; }
+  .rule-box ul { margin: 6px 0 0; padding-left: 18px; }
+  .rule-box li { margin-bottom: 4px; }
+
+  /* Timer Bar */
+  .timer-bar {
+    background: var(--accent-light); border: 1px solid #E5C5AE; border-radius: var(--radius);
+    padding: 12px 16px; margin-bottom: 14px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .timer-display { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary); }
+  .timer-display.urgent { color: var(--warn); }
+  .stage-pill {
+    background: #fff; border: 1px solid #E5C5AE; color: #8A4E27;
+    padding: 4px 10px; border-radius: 999px; font-size: 12.8px; font-weight: 600;
+  }
+
+  /* Form Builder & Drafts */
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .field-wrap { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--primary); }
+  .field-wrap input, .field-wrap textarea { width: 100%; font-weight: 400; }
+  textarea { resize: vertical; min-height: 74px; line-height: 1.6; }
+  .gen-output {
+    background: #FBF9F4; border: 1px solid #E8DFCE; border-left: 4px solid var(--accent);
+    padding: 13px 15px; border-radius: 0 8px 8px 0; font-size: 14.2px; white-space: pre-wrap; margin-top: 10px;
+  }
+
+  /* SFBT 5-Step Cards */
+  .step-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--primary);
+    border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+  .step-card.active-stage {
+    border-color: var(--accent); border-left-color: var(--accent);
+    background: #FFFCF8; box-shadow: 0 4px 16px rgba(184, 115, 68, 0.16);
+  }
+  .step-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .step-badge { background: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; }
+  .step-card.active-stage .step-badge { background: var(--accent); color: #fff; }
+  .step-card h3 { margin: 0; font-size: 16px; color: #1A2024; }
+  .quote-pill {
+    background: #FBF9F4; border: 1px dashed #DFCBB2; border-radius: 7px;
+    padding: 8px 12px; font-size: 13.8px; margin: 7px 0; color: #2C2723;
+  }
+
+  /* QA Toolbar & Cards */
+  .toolbar {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 16px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .mock-banner {
     background: var(--accent-light); border: 1px solid #E5C5AE; border-radius: var(--radius);
     padding: 12px 16px; margin-bottom: 16px; display: flex; flex-wrap: wrap;
     align-items: center; justify-content: space-between; gap: 12px;
   }
-  .timer-display { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary); }
-  .timer-display.urgent { color: var(--warn); }
-
-  /* Main Layout */
   .layout { display: grid; grid-template-columns: 245px 1fr; gap: 18px; align-items: start; }
   .sidebar {
-    position: sticky; top: 118px; background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); max-height: calc(100vh - 135px); overflow-y: auto;
+    position: sticky; top: 72px; background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); max-height: calc(100vh - 90px); overflow-y: auto;
   }
   .sidebar-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0 0 8px 4px; }
   .nav-item {
@@ -125,11 +206,10 @@
   .nav-dot.review { background: var(--accent); }
   .nav-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  /* Question Cards */
   .cards { display: flex; flex-direction: column; gap: 16px; }
   .q-card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px 22px; box-shadow: var(--shadow); scroll-margin-top: 120px;
+    padding: 20px 22px; box-shadow: var(--shadow); scroll-margin-top: 76px;
   }
   .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
   .q-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
@@ -144,8 +224,6 @@
 
   .q-title { font-size: 16.5px; font-weight: 700; color: #1A2024; margin: 0 0 14px; line-height: 1.55; }
   .q-note { font-size: 12.5px; font-weight: 400; color: var(--muted); }
-
-  /* Sections inside card */
   .sec-skeleton {
     background: var(--primary-light); border-left: 4px solid var(--primary);
     padding: 11px 14px; border-radius: 0 8px 8px 0; margin-bottom: 12px;
@@ -178,14 +256,14 @@
   @media (max-width: 900px) {
     .layout { grid-template-columns: 1fr; }
     .sidebar { display: none; }
-    .toolbar { position: static; }
+    .module-nav { position: static; }
   }
   @media print {
     body { background: #fff; font-size: 12.5px; }
-    .toolbar, .sidebar, .mock-banner, .status-pills, .toggle-detail-btn, .top-panels .panel:first-child { display: none !important; }
+    .module-nav, .toolbar, .sidebar, .mock-banner, .timer-bar, .status-pills, .toggle-detail-btn { display: none !important; }
     .detail-body, .cheat-grid { display: flex !important; }
     .cheat-grid { display: grid !important; }
-    .q-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; margin-bottom: 14px; padding: 14px; }
+    .q-card, .panel, .step-card { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; margin-bottom: 12px; padding: 12px; }
     header { background: #265347 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -193,21 +271,256 @@
 <body>
 <div class="container">
   <header>
-    <h1>焦点解决取向心理咨询师（5.0）胜任力评估 · 咨询实务14题精讲手册</h1>
-    <div class="subtitle">严格依据《中国心理学会临床与咨询心理学工作伦理守则（第二版）》及《一站式焦点解决心理咨询师培养课程 SFBT》课程体系编纂</div>
+    <h1>焦点解决取向心理咨询师（5.0）胜任力评估 · 全流程通关备考系统</h1>
+    <div class="subtitle">严格依据官方《胜任力评估考核说明》《中国心理学会临床与咨询心理学工作伦理守则（第二版）》及《一站式 SFBT》课程笔记编纂</div>
     <div class="exam-badges">
-      <span class="exam-badge">腾讯会议视频 · 总长 30 分钟</span>
-      <span class="exam-badge">自我介绍 3-5 分钟</span>
-      <span class="exam-badge">实务问答随机抽 2 题 · 共 10 分钟</span>
-      <span class="exam-badge">模拟首次咨询 15-20 分钟</span>
-      <span class="exam-badge danger">严禁读稿 · 严禁 AI 咨询记录（判 0 分）</span>
+      <span class="exam-badge">腾讯会议视频 · 30分钟录像评审</span>
+      <span class="exam-badge">① 自我介绍 3-5分钟</span>
+      <span class="exam-badge">② 实务抽2题 10分钟</span>
+      <span class="exam-badge">③ 模拟首次咨询 15-20分钟</span>
+      <span class="exam-badge">理论&gt;60分准入 · 每轮1次</span>
+      <span class="exam-badge danger">严禁读稿 · 场外AI写咨询记录判0分</span>
     </div>
   </header>
 
-  <div class="top-panels">
+  <nav class="module-nav" aria-label="考核模块切换">
+    <div class="module-tabs" id="moduleTabs">
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">📋 考核总览与核对单</button>
+      <button class="tab-btn" data-tab="intro" onclick="switchTab('intro')">🎤 1. 自我介绍 (3-5m)</button>
+      <button class="tab-btn" data-tab="qa" onclick="switchTab('qa')">💬 2. 实务问答14题 (10m)</button>
+      <button class="tab-btn" data-tab="session" onclick="switchTab('session')">🛋️ 3. 模拟首次咨询 (15-20m)</button>
+      <button class="tab-btn" data-tab="record" onclick="switchTab('record')">📝 5. 考后咨询记录 (防AI零分)</button>
+    </div>
+    <button onclick="window.print()">🖨️ 打印当前页</button>
+  </nav>
+
+  <!-- Universal Cheat Sheet -->
+  <div class="panel">
+    <div class="cheat-toggle" onclick="toggleCheat()">
+      <span>📌 考前万能底牌速查（点击展开/收起：伦理五总则 · 隐私三把锁 · SFBT金句 · 耗竭与评估底线）</span>
+      <span id="cheatArrow">▼</span>
+    </div>
+    <div class="cheat-grid hidden" id="cheatGrid">
+      <div class="cheat-box">
+        <h4>1. 伦理守则（2018第二版）五总则</h4>
+        <ul>
+          <li><strong>善行：</strong>来访者利益最大化、伤害最小化</li>
+          <li><strong>责任：</strong>守住专业胜任力边界、必要时转介</li>
+          <li><strong>诚信：</strong>真诚坦荡、不欺瞒、记录真实</li>
+          <li><strong>公正：</strong>无歧视、平等对待、警惕偏见与私利</li>
+          <li><strong>尊重：</strong>尊重自主权、知情同意、隐私保护</li>
+          <li><em>课程比喻：技术是油门，伦理是刹车。</em></li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h4>2. 隐私“三把锁”与保密例外</h4>
+        <ul>
+          <li><strong>心锁：</strong>来访主观上不愿公开</li>
+          <li><strong>口锁：</strong>仅对咨询师一人诉说</li>
+          <li><strong>门锁：</strong>一对一私密空间（含网络空间）</li>
+          <li><strong>保密例外：</strong>涉及生命安全或法律问题需突破保密；突破前尽可能沟通告知。</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h4>3. SFBT 核心态度与专业表达</h4>
+        <ul>
+          <li><strong>Not knowing：</strong>不预设、延迟结论、在来访框架下工作</li>
+          <li><strong>阻抗重构：</strong>没有阻抗的来访，只有还没找到合作方式的咨询师</li>
+          <li><strong>一次咨询精神：</strong>以终为始，希望在来访生活中边缘化</li>
+          <li><strong>专业用语：</strong>慎用“聊”，改用“谈/交流”；结束用“对比刚来现在有何不同”。</li>
+        </ul>
+      </div>
+      <div class="cheat-box">
+        <h4>4. 评估禁忌、督导与耗竭原型</h4>
+        <ul>
+          <li><strong>单次咨询禁忌：</strong>精神分裂、重度抑郁、复杂创伤、严重成瘾严禁单次咨询</li>
+          <li><strong>严禁私联：</strong>咨询关系存续期间严禁加私人微信</li>
+          <li><strong>拯救者型耗竭：</strong>超时、降价/打折、过度负责（背后常是控制欲）</li>
+          <li><strong>新手守则：</strong>一案一督；常备两个朋友（精神科医生、律师）。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 1: OVERVIEW -->
+  <section id="tab-overview" class="tab-section">
+    <div class="panel">
+      <h2 class="panel-title">🗓️ 考核全流程 6 步作战地图（腾讯会议 · 全程 30 分钟）</h2>
+      <p style="margin:0 0 8px;color:var(--muted);font-size:13.8px;">点击各阶段按钮可直接进入对应备考训练模块。评审老师在场外根据<strong>现场录像</strong>与<strong>场外提交的咨询记录</strong>综合判定是否通过。</p>
+      <div class="timeline">
+        <div class="tl-card">
+          <div>
+            <div class="tl-step">STEP 1 · 3–5 分钟</div>
+            <div class="tl-title">🎤 简短自我介绍</div>
+            <div class="tl-desc">须含：姓名、所在地、职业、心理学相关受训背景、心理咨询相关工作经验、咨询时长等。建议控制在 3.5 分钟内，自然脱稿。</div>
+          </div>
+          <button onclick="switchTab('intro')">去准备自我介绍 →</button>
+        </div>
+        <div class="tl-card">
+          <div>
+            <div class="tl-step">STEP 2 · 10 分钟</div>
+            <div class="tl-title">💬 咨询实务问答（抽 2 题）</div>
+            <div class="tl-desc">题库共 14 题，现场随机抽 2 题作答，平均每题 4–5 分钟。<strong>严禁读稿</strong>，注重结合伦理原则与个人观点。</div>
+          </div>
+          <button onclick="switchTab('qa')">去刷 14 题与抽考 →</button>
+        </div>
+        <div class="tl-card">
+          <div>
+            <div class="tl-step">STEP 3 · 15–20 分钟</div>
+            <div class="tl-title">🛋️ 模拟首次咨询</div>
+            <div class="tl-desc">检验 SFBT 首次咨询实操：称呼与10秒保密例外、Not knowing 倾听、合约盖章、期待未来/量尺、赞美桥梁建议与准时结束。</div>
+          </div>
+          <button onclick="switchTab('session')">去演练首咨五步 →</button>
+        </div>
+        <div class="tl-card">
+          <div>
+            <div class="tl-step">STEP 4 · 准时退场</div>
+            <div class="tl-title">👋 礼貌离开考场</div>
+            <div class="tl-desc">总时长 30 分钟，严格遵守时间边界。结束时礼貌致谢考官与“来访者”，不拖延追问结果。</div>
+          </div>
+          <span style="font-size:12.5px;color:var(--muted);">考后 5 分钟内立刻手写记录要点</span>
+        </div>
+        <div class="tl-card danger-card">
+          <div>
+            <div class="tl-step">STEP 5 · 考后场外提交（一票否决红线）</div>
+            <div class="tl-title">📝 撰写并提交模拟咨询记录</div>
+            <div class="tl-desc"><strong>严禁使用 AI 撰写/润色咨询记录（AI 咨询记录将直接判定为 0 分）！</strong>必须纯手打，还原真实对话原话与概念化。</div>
+          </div>
+          <button class="accent" onclick="switchTab('record')">查看记录模板与防0分攻略 →</button>
+        </div>
+        <div class="tl-card">
+          <div>
+            <div class="tl-step">STEP 6 · 录像评审与后续</div>
+            <div class="tl-title">🏆 评审打分与实习入驻资料</div>
+            <div class="tl-desc">未通过会收到评审打分及建议，下一轮再申请；通过后需提交<strong>照片、个人信息、受教育及培训背景</strong>用于公开咨询师展示页。</div>
+          </div>
+          <span style="font-size:12.5px;color:var(--muted);">提前准备好证件/形象照与个人履历</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h2 class="panel-title">📌 官方硬性准入与隐形评分项</h2>
+        <div class="rule-box">
+          <strong>1. 准入与时间规则</strong>
+          <ul>
+            <li><strong>面试资格：</strong>需先参加理论考试且成绩<strong>超过 60 分</strong>；每轮胜任力考核中仅能申请<strong>一次面试</strong>。</li>
+            <li><strong>场次安排：</strong>第一次 10 月 31 日早 8:00；第二次拟定于 <strong>12 月的一个周六</strong>（具体关注学员群消息）。<strong>两次都不能参加将错失实习机会</strong>。</li>
+          </ul>
+        </div>
+        <div class="rule-box" style="margin-top:10px;">
+          <strong>2. 易被忽略的隐形加减分项（考核说明四-2）</strong>
+          <ul>
+            <li><strong>仪容仪表：</strong>着装端庄温和、光线照亮面部、摄像头平视、半身入镜、背景整洁无杂物。</li>
+            <li><strong>对待考核的态度：</strong>守时进入候考、真诚不防御、尊重考官设置、绝不读稿作假。</li>
+            <li><strong>语言表达水平：</strong>声音清晰、语速适中、去“聊”改“谈/交流”、少用口头禅。</li>
+            <li><strong>网络环境与时间设置：</strong>稳定 Wi-Fi/热点备用、独立反锁房间（隐私门锁）、提前关闭电脑微信/弹窗。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="progress-row" style="margin-bottom:8px;">
+          <h2 class="panel-title" style="margin:0;">✅ 考前 12 项自检核对清单</h2>
+          <div class="progress-stats">
+            <span id="chkCountText">已完成 0 / 12 项</span>
+            <button onclick="resetChecklist()" style="font-size:12px;padding:3px 8px;">清空勾选</button>
+          </div>
+        </div>
+        <div class="checklist" id="overviewChecklist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SELF INTRO -->
+  <section id="tab-intro" class="tab-section hidden">
+    <div class="timer-bar">
+      <div>
+        <strong>🎤 自我介绍脱稿计时器：</strong>官方规定 <strong>3–5 分钟</strong>（黄金目标 <strong>3 分 30 秒</strong>，留足余量给后两关）
+      </div>
+      <div class="btn-group">
+        <span class="timer-display" id="introTimerDisplay">04:00</span>
+        <button onclick="toggleModuleTimer('intro')" id="introTimerBtn">开始计时</button>
+        <button onclick="resetModuleTimer('intro', 180)">3分钟</button>
+        <button onclick="resetModuleTimer('intro', 240)">4分钟(推荐)</button>
+        <button onclick="resetModuleTimer('intro', 300)">5分钟</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">📐 必含 6 要素与 3 分 30 秒四段式结构</h2>
+      <div class="grid-2">
+        <div class="rule-box">
+          <strong>官方建议包含要素（缺一不可）</strong>
+          <ul>
+            <li>① <strong>姓名</strong>、② <strong>所在地</strong>、③ <strong>当前职业</strong></li>
+            <li>④ <strong>心理学相关受训背景</strong>（含一站式 SFBT 5.0 系统培训）</li>
+            <li>⑤ <strong>心理咨询相关工作经验</strong>（如热线、学校辅导、课程对练、助人工作）</li>
+            <li>⑥ <strong>累计咨询时长</strong>（如实说明，零个案绝不虚报）</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <strong>黄金时间分配（约 500–650 字自然语速）</strong>
+          <ul>
+            <li><strong>0:00–0:30（身份）：</strong>问候考官 + 姓名、城市、职业及与助人工作的渊源。</li>
+            <li><strong>0:30–1:45（受训）：</strong>系统学习 SFBT 5.0 的核心收获（伦理刹车、Not-knowing、资源视角）。</li>
+            <li><strong>1:45–2:45（经验与时长）：</strong>实事求是汇报个案/热线/对练小时数及受督导频率。</li>
+            <li><strong>2:45–3:30（边界与期待）：</strong>明确新手胜任力边界（重度/危机协同转介、坚持一案一督）与实习期盼。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h2 class="panel-title">💬 示范模板 A：新手转型 / 零个案真诚版</h2>
+        <div class="speech-box">
+          各位评审老师好，我是【姓名】，目前在【城市】从事【职业】工作。之所以走近心理咨询，是因为日常工作中经常需要倾听和陪伴他人，我希望用更专业、有边界的方式去真正帮到有需要的人。<br><br>
+          在受训背景方面，我系统参加了焦点解决取向心理咨询师（5.0）一站式培养课程，完成了理论学习与理论考核，同时也认真学习了伦理守则、个案概念化与危机评估等模块。学习 SFBT 让我最深的一点触动是“技术是油门，伦理是刹车”，以及秉持 Not-knowing 的态度——不是急着给建议、做“拯救者”，而是在来访者的框架下，通过双重聆听去看见他的资源与微小例外。<br><br>
+          在实务经验与时长方面，目前我还没有正式独立接商业个案，累计咨询小时数为【如：0小时独立个案 / 课程同伴对练 XX 小时、旁听观摩团督 XX 小时】，同时在原有职业中积累了约【X年】的人际沟通与情绪支持经验，这部分经验让我对人的复杂性有更多敬畏。<br><br>
+          面对即将开始的实习，我非常清楚自己作为新手的胜任力边界：我会严格守住首次设置与保密例外，遇到重度抑郁或危机个案绝不硬接单次，并且坚持“一案一督”，借助督导老师的守门员支持稳步成长。以上是我的自我介绍，请各位老师指正。
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">💬 示范模板 B：有热线 / 辅导 / 接案基础版</h2>
+        <div class="speech-box">
+          各位老师好，我是【姓名】，来自【城市】，目前职业是【职业】，平时主要接触【人群/场景】。<br><br>
+          心理学受训方面，我早期曾学习过【如：基础心理学/精神分析/CBT等，如无则略】，近期系统完成了 SFBT 5.0 一站式培养课程的全部模块。从过去偏“找问题原因”的视角转向焦点解决后，我更懂得先保护好来访者的“隐私三把锁”，用正向目标和量尺帮来访者把背景里的资源拉到前景，在尊重对方自主权的前提下开展合作。<br><br>
+          在咨询经验与时长上，我目前累计有【如：心理热线/公益个案/学校心理辅导 XX 小时】，接受过【个体/团体督导 XX 小时】。在过往实践中，我深刻体会到“没有阻抗的来访，只有还没找到合作方式的咨询师”，也更警惕助人者容易出现的超时、过度负责等“拯救者型耗竭”倾向。<br><br>
+          如果本次能够顺利通过胜任力评估进入实习，我希望能将 SFBT 的“一次咨询精神”与严谨的生物-心理-社会评估结合起来，严格遵守一案一督、真实手写咨询记录与转介规范，在督导护航下扎实地服务好每一位来访者。谢谢老师！
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">🛠️ 专属自我介绍提纲生成器（纯本地保存 · 仅供整理脱稿骨架，考场严禁读稿）</h2>
+      <div class="form-grid">
+        <label class="field-wrap">姓名<input type="text" id="in_name" placeholder="例如：王某某" oninput="saveAndGenIntro()"></label>
+        <label class="field-wrap">所在地<input type="text" id="in_city" placeholder="例如：杭州" oninput="saveAndGenIntro()"></label>
+        <label class="field-wrap">当前职业<input type="text" id="in_job" placeholder="例如：中学老师 / HR / 医护" oninput="saveAndGenIntro()"></label>
+        <label class="field-wrap">受训背景<input type="text" id="in_train" placeholder="例如：SFBT 5.0 一站式培养课程（理论已过）" oninput="saveAndGenIntro()"></label>
+        <label class="field-wrap">相关经验与时长<input type="text" id="in_hours" placeholder="例如：课程对练20小时，公益倾听15小时，独立个案0小时" oninput="saveAndGenIntro()"></label>
+        <label class="field-wrap">最深的一句体悟<input type="text" id="in_insight" placeholder="例如：保持Not-knowing，守住伦理刹车与一案一督" oninput="saveAndGenIntro()"></label>
+      </div>
+      <div class="gen-output" id="introGeneratedBox"></div>
+      <div class="pitfall-box" style="margin-top:12px;">
+        <h4>⚠️ 自我介绍高危雷区</h4>
+        <ul>
+          <li><strong>严禁读稿：</strong>考核明确“严禁读稿”，盯屏幕照念哪怕流畅也会大幅扣分；务必把上方生成文字压缩成<strong>4个关键词（身份→受训→时长→一案一督）</strong>看镜头自然说。</li>
+          <li><strong>严禁虚报时长：</strong>没有独立个案就如实说“0 小时正式个案，课程对练 XX 小时”，诚信是伦理五原则核心。</li>
+          <li><strong>避免超时或诉苦：</strong>超过 5 分钟会挤压后面核心的模拟咨询；不要大篇幅讲自己过去的创伤经历。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 14 QA -->
+  <section id="tab-qa" class="tab-section hidden">
     <div class="panel">
       <div class="progress-row">
-        <strong style="font-size:14px;color:var(--primary);">复习掌握进度</strong>
+        <strong style="font-size:14px;color:var(--primary);">14 道实务题复习掌握进度</strong>
         <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
         <div class="progress-stats">
           <span id="progressText">已掌握 0 / 14 题</span>
@@ -216,98 +529,246 @@
       </div>
     </div>
 
+    <div class="toolbar">
+      <div class="toolbar-row">
+        <div class="btn-group" id="catFilters">
+          <button class="active" data-cat="all">全部 14 题</button>
+          <button data-cat="setting">设置与环境 (1-3)</button>
+          <button data-cat="boundary">关系与边界 (4,7,9-11)</button>
+          <button data-cat="clinical">评估与特殊情境 (5,8,13)</button>
+          <button data-cat="contract">预约、收费与闭环 (6,12,14)</button>
+        </div>
+        <input type="search" class="search-input" id="searchInput" placeholder="搜索题干或考点（如：微信、抑郁、收费、录音）...">
+      </div>
+      <div class="toolbar-row">
+        <div class="btn-group">
+          <button id="modeRead" class="active" onclick="setMode('read')">📖 精读模式</button>
+          <button id="modeTest" onclick="setMode('test')">🧠 脱稿自测（仅显骨架）</button>
+          <button id="modeMock" class="accent" onclick="drawMockTwo()">🎲 随机抽考 2 题</button>
+        </div>
+        <span style="font-size:12.5px;color:var(--muted);">提示：考前多用“脱稿自测”仅看骨架开口练</span>
+      </div>
+    </div>
+
+    <div class="mock-banner hidden" id="mockBanner">
+      <div>
+        <strong>🎯 模拟考场进行中：</strong>已随机抽取 <span id="mockIdsText"></span> 题（真实考试共10分钟答2题，建议每题 4-5 分钟，<strong>严禁读稿</strong>）
+      </div>
+      <div class="btn-group">
+        <span class="timer-display" id="timerDisplay">10:00</span>
+        <button onclick="toggleTimer()" id="timerBtn">开始计时</button>
+        <button onclick="resetTimer(600)">10分钟</button>
+        <button onclick="resetTimer(300)">5分钟/题</button>
+        <button onclick="drawMockTwo()">换两题</button>
+        <button onclick="setMode('read')">退出抽考</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-title">实务题快速导航（14题）</div>
+        <div id="sidebarList"></div>
+      </aside>
+      <main class="cards" id="cardsContainer"></main>
+    </div>
+  </section>
+
+  <!-- TAB 4: MOCK FIRST SESSION -->
+  <section id="tab-session" class="tab-section hidden">
+    <div class="timer-bar">
+      <div>
+        <strong>🛋️ 模拟首次咨询分段计时器：</strong>官方规定 <strong>15–20 分钟</strong>
+        <span class="stage-pill" id="sessionStagePill">当前建议阶段：准备开始</span>
+      </div>
+      <div class="btn-group">
+        <span class="timer-display" id="sessionTimerDisplay">18:00</span>
+        <button onclick="toggleModuleTimer('session')" id="sessionTimerBtn">开始演练</button>
+        <button onclick="resetModuleTimer('session', 900)">15分钟</button>
+        <button onclick="resetModuleTimer('session', 1080)">18分钟(推荐)</button>
+        <button onclick="resetModuleTimer('session', 1200)">20分钟</button>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:12px 18px;">
+      <strong>🎯 模拟首次咨询核心法则（第 2 课 + 第 26 课总复习）：</strong>
+      15–20 分钟不可能解决全部人生问题，考官看的是<strong>① 首咨设置与保密规范 ② Not-knowing 与来访者框架 ③ 目标“盖章”确认 ④ 未来/例外/量尺技术运用 ⑤ 反馈与准时收尾</strong>。计时开启后，下方对应阶段卡片会自动高亮提醒！
+    </div>
+
+    <div class="step-card" id="stage-1">
+      <div class="step-head">
+        <h3>第一步：建立关系 + 首咨必做两步 + 隐蔽安全初筛</h3>
+        <span class="step-badge">0:00 – 3:00（约 3 分钟）</span>
+      </div>
+      <ul>
+        <li><strong>必做动作① 自我介绍与称呼协商：</strong>核对对方姓名，确认偏好称呼。<strong>慎用“聊”，改用“谈/交流”</strong>。</li>
+        <li><strong>必做动作② 10 秒保密及保密例外说明：</strong>放在首咨最前期，语言自然简短（约10–15秒），不过度展开吓到来访者。</li>
+        <li><strong>必做动作③ Not-knowing 倾听 + 会谈前改变 + 暗中初评：</strong>关注来访者预约后到现在有没有微小的变化；同时暗中观察<strong>现实检验能力、知情意一致性、自杀自伤风险、是否在精神科就诊/服药</strong>。</li>
+      </ul>
+      <div class="quote-pill"><strong>示范话术：</strong>“你好，我是咨询师【姓名】，你可以叫我【XX老师】，请问我可以怎么称呼你？……在开始今天的交流前，向你说明一下：我们的谈话内容是严格保密的，除非涉及您或他人的生命安全问题，以及法律法规规定必须报告的情形，会有突破保密的例外，在此之前我们也会尽可能先告知您。……今天是什么让你决定来预约这次谈话的？从预约到今天，有没有什么稍微不一样的地方？”</div>
+    </div>
+
+    <div class="step-card" id="stage-2">
+      <div class="step-head">
+        <h3>第二步：达成合约（目标建构 + “盖章”确认）</h3>
+        <span class="step-badge">3:00 – 6:00（约 3 分钟）</span>
+      </div>
+      <ul>
+        <li><strong>结果问句：</strong>问清“今天谈完，发生什么你会觉得有收获？”</li>
+        <li><strong>正向化重构（墨汁与清水）：</strong>若来访说“我不想焦虑/不想和家人吵架”，温和把“不想要”翻成正向的“想要什么”。</li>
+        <li><strong>必须“盖章”：</strong>一定要复述确认并等到对方明确回答“是 / 可以”，才进入下一步；若谈话偏离随时核对目标。</li>
+      </ul>
+      <div class="quote-pill"><strong>示范话术：</strong>“听到你刚才讲了这么多不容易，如果今天这十几分钟的谈话结束时，发生了一点什么，会让你觉得今天来对了、确实有帮助？……（正向转化）如果不那么焦虑了，你希望自己变成什么状态？……那我们今天就先重点围绕【来访原话目标】来谈，这是你最想先探讨的方向吗？（等对方说“是”完成盖章）”</div>
+    </div>
+
+    <div class="step-card" id="stage-3">
+      <div class="step-head">
+        <h3>第三步：期待的未来（5 大特征 + 奇迹/假如问句套餐）</h3>
+        <span class="step-badge">6:00 – 11:00（约 5 分钟）</span>
+      </div>
+      <ul>
+        <li><strong>期待未来的 5 特征：</strong>① 正向表达 ② 可观察行动 ③ 情境具体（何时何地何人）④ 关系视角（重要他人五感）⑤ 互动改变。</li>
+        <li><strong>绝不替来访者描述未来：</strong>咨询师一帮他描述，就掉进了咨询师自己的框架。</li>
+        <li><strong>套餐顺序：</strong>用“假如”或“奇迹”引发 → 五感差异（看到/听到/做到什么） → 多次追问（“还有呢？然后呢？”） → 关系问句（“谁会最先注意到？TA会看到你怎么做？”）。</li>
+      </ul>
+      <div class="quote-pill"><strong>示范话术：</strong>“假如今晚睡一觉醒来，你想要的那个改变已经悄悄发生了，明天早上醒来，你最先会看到自己做什么不一样的事？……周围的人，比如【重要他人】看到你这样，TA 会看到什么、听到什么？TA 又会怎么回应你？……还有呢？”</div>
+    </div>
+
+    <div class="step-card" id="stage-4">
+      <div class="step-head">
+        <h3>第四步：进步方案（例外应对 + 1–10 分量尺三连问）</h3>
+        <span class="step-badge">11:00 – 15:00（约 4 分钟）</span>
+      </div>
+      <ul>
+        <li><strong>太极图放大“白”（例外 + 应对）：</strong>在来访的困境中听出哪怕 1% 的资源，毫不吝啬地问出“当时是怎么做到的”。</li>
+        <li><strong>量尺问句必问“为什么不是 1 分”：</strong>先定位当前分，再向后看资源（核心赋能），最后才向前看“+1分或+0.5分”的微小一步。</li>
+      </ul>
+      <div class="quote-pill"><strong>示范话术：</strong>“其实最近这么难，我很好奇，过去有没有哪怕一小段时间，事情稍微没那么糟，或者你短暂应对过去了？当时你是怎么撑过来的？……如果用 1 到 10 分打分，10 分是你刚才描述的最理想状态，1 分是相反最糟的时候，你觉得自己现在在几分？……（非常关键）是什么让你已经做到了【X分】，而没有掉到 1 分呢？……那如果接下来能往前走半步，到【X.5/X+1分】，你会做哪一件很小、很具体的事情？”</div>
+    </div>
+
+    <div class="step-card" id="stage-5">
+      <div class="step-head">
+        <h3>第五步：反馈评估（结束核对 + 暂停思考 + 赞美/桥梁/建议 + 准时收尾）</h3>
+        <span class="step-badge">15:00 – 18:00/20:00（最后 3–4 分钟）</span>
+      </div>
+      <ul>
+        <li><strong>① 结束前核对：</strong>留出最后几分钟，确认没有遗漏重要安全或核心诉求。</li>
+        <li><strong>② 暂停思考（效果评估）：</strong>问“对比刚进来时，今天的交流有哪些不同/收获？”并追问“还有呢？”。</li>
+        <li><strong>③ 反馈三步框架（赞美 + 桥梁 + 建议）：</strong>赞美必须符合来访价值观、伦理与健康；桥梁承接其努力与目标；建议只给方向（观察或做点微小的不一样），具体怎么选还给来访者。</li>
+        <li><strong>④ 准时收尾：</strong>到点礼貌结束，若遇到严重危机或重度症状，不做单次结案，明确建议医学评估/持续支持。</li>
+      </ul>
+      <div class="quote-pill"><strong>示范话术：</strong>“我们的时间还有最后 3 分钟，在结束前，还有什么是你觉得我该问还没问、或者你一定要告诉我的吗？……对比刚坐下来时，今天这十几分钟的谈话对你最有帮助的地方是什么？你对自己有什么新的发现？……（赞美）我非常佩服你在这么大压力下依然【具体赞美来访原话里的努力与资源】；（桥梁）这些已经做到的部分，其实正连接着你想达到的【X+1分目标】；（建议）接下来这一周，你可以继续多留意自己什么时候又出现了这种好的状态，或者按你刚才说的试试【来访自己提出的一小步】。今天我们的首次咨询就到这里，谢谢你的信任！”</div>
+    </div>
+
     <div class="panel">
-      <div class="cheat-toggle" onclick="toggleCheat()">
-        <span>📌 考前万能底牌速查（点击展开/收起：伦理五总则 · 隐私三把锁 · SFBT金句 · 耗竭原型）</span>
-        <span id="cheatArrow">▼</span>
-      </div>
-      <div class="cheat-grid hidden" id="cheatGrid">
-        <div class="cheat-box">
-          <h4>1. 伦理守则（2018第二版）五总则</h4>
-          <ul>
-            <li><strong>善行：</strong>来访者利益最大化、伤害最小化</li>
-            <li><strong>责任：</strong>守住专业胜任力边界、必要时转介</li>
-            <li><strong>诚信：</strong>真诚坦荡、不欺瞒、记录真实</li>
-            <li><strong>公正：</strong>无歧视、平等对待、警惕偏见与私利</li>
-            <li><strong>尊重：</strong>尊重自主权、知情同意、隐私保护</li>
-            <li><em>课程比喻：技术是油门，伦理是刹车。</em></li>
-          </ul>
-        </div>
-        <div class="cheat-box">
-          <h4>2. 隐私“三把锁”与保密例外</h4>
-          <ul>
-            <li><strong>心锁：</strong>来访主观上不愿公开</li>
-            <li><strong>口锁：</strong>仅对咨询师一人诉说</li>
-            <li><strong>门锁：</strong>一对一私密空间（含网络空间）</li>
-            <li><strong>保密例外：</strong>自杀/自伤/伤人等生命安全或法律问题，突破前尽量尊重来访意愿沟通告知对象。</li>
-          </ul>
-        </div>
-        <div class="cheat-box">
-          <h4>3. SFBT 核心态度与操作原则</h4>
-          <ul>
-            <li><strong>Not knowing：</strong>不预设、延迟结论、持续核实，把决定权还给来访者（警惕“假knowing”）</li>
-            <li><strong>阻抗重构：</strong>没有阻抗的来访，只有尚未找到合作方法的咨询师</li>
-            <li><strong>一次咨询精神：</strong>以终为始，希望在来访生活中边缘化</li>
-            <li><strong>专业用语：</strong>慎用“聊”，改用“谈/交流”；结束用“对比刚来现在有何不同”。</li>
-          </ul>
-        </div>
-        <div class="cheat-box">
-          <h4>4. 评估禁忌、督导与耗竭原型</h4>
-          <ul>
-            <li><strong>单次咨询禁忌：</strong>精神分裂、重度抑郁、复杂创伤、严重成瘾严禁单次咨询</li>
-            <li><strong>严禁私联：</strong>咨询关系存续期间严禁加私人微信</li>
-            <li><strong>拯救者型耗竭：</strong>超时、降价/打折、过度负责（背后常是控制欲）</li>
-            <li><strong>新手守则：</strong>一案一督；常备两个朋友（精神科医生、律师）。</li>
-          </ul>
-        </div>
+      <div class="pitfall-box">
+        <h4>⚠️ 模拟首次咨询 6 大高频扣分雷区</h4>
+        <ul>
+          <li><strong>雷区 1：忘记说明保密及保密例外</strong>，或一上来长篇大论念条款超过 1 分钟（标准为开场 10–15 秒自然清晰说完）。</li>
+          <li><strong>雷区 2：口语随意</strong>，反复说“咱们今天聊聊吧”（课程明确要求慎用“聊”，改用“谈/交流”）。</li>
+          <li><strong>雷区 3：没有达成“合约盖章”就强行推进</strong>，或来访还在情绪里急着给人生建议、帮对方描述未来（失去 Not-knowing）。</li>
+          <li><strong>雷区 4：量尺只问“现在几分、怎么到下一分”，漏问“是什么让你没掉到 1 分”</strong>（丢掉了 SFBT 最核心的资源挖掘）。</li>
+          <li><strong>雷区 5：脱离来访者框架赞美</strong>（例如课程举例：来访者并不认同“贤妻良母”，咨询师却拿这个夸她）。</li>
+          <li><strong>雷区 6：拯救者情结超时拖堂</strong>，超过 20 分钟还收不住尾；或遇到明显危机/重度抑郁还在盲目做单次乐观赋义。</li>
+        </ul>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="toolbar">
-    <div class="toolbar-row">
-      <div class="btn-group" id="catFilters">
-        <button class="active" data-cat="all">全部 14 题</button>
-        <button data-cat="setting">设置与环境 (1-3)</button>
-        <button data-cat="boundary">关系与边界 (4,7,9-11)</button>
-        <button data-cat="clinical">评估与特殊情境 (5,8,13)</button>
-        <button data-cat="contract">预约、收费与闭环 (6,12,14)</button>
+  <!-- TAB 5: POST-EXAM SESSION RECORD -->
+  <section id="tab-record" class="tab-section hidden">
+    <div class="panel" style="background:var(--warn-light);border-color:#E8C0BC;">
+      <h2 class="panel-title" style="color:var(--warn);">🚨 考后咨询记录铁律：严禁 AI 撰写/润色（AI 咨询记录判 0 分！）</h2>
+      <div class="grid-2">
+        <div style="font-size:13.8px;">
+          <strong>为什么评审老师一眼能识别 AI 记录？</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li><strong>高频出现空洞 AI 腔：</strong>“赋能、闭环、心理韧性、深层诉求、认知重构、综上所述、总而言之、有效提升了……”</li>
+            <li><strong>脱离开考场真实细节：</strong>泛泛而谈“来访者诉说工作压力”，却没有刚刚模拟咨询中来访说的<strong>原话词汇、具体量尺分数、特定人物情境</strong>。</li>
+            <li><strong>过度“完美编造”：</strong>15 分钟首次咨询根本来不及问出完整原生家庭与成长史，AI 却常自动补全假信息，直接违背课程诚信与客观记录原则。</li>
+          </ul>
+        </div>
+        <div style="font-size:13.8px;">
+          <strong>防判 AI 0 分的 5 步纯手写实操攻略：</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li>① <strong>出考场 5 分钟内立刻速记：</strong>记下模拟来访者的原话关键词、量尺分数（如“现在4分，想往5分走”）、核心例外事件。</li>
+            <li>② <strong>多用白话与引号引用原话：</strong>用朴实口语还原真实对话过程，不堆砌宏大术语。</li>
+            <li>③ <strong>未收集到就如实留白（第 40 讲要求）：</strong>没问到的部分写“首次 18 分钟短程会谈暂未深入涉及，待后续收集”，绝不脑补。</li>
+            <li>④ <strong>严格区分“初始印象”与“概念化”：</strong>印象只写当下观察（语速、神态、姿势）；分析归入概念化。</li>
+            <li>⑤ <strong>写具体到某一句的真实反思：</strong>写出“我在第 X 分钟打断了/忘了追问还有呢”，AI 写不出真实的自我卡点复盘。</li>
+          </ul>
+        </div>
       </div>
-      <input type="search" class="search-input" id="searchInput" placeholder="搜索题干或考点（如：微信、抑郁、收费、录音）...">
     </div>
-    <div class="toolbar-row">
-      <div class="btn-group">
-        <button id="modeRead" class="active" onclick="setMode('read')">📖 精读模式</button>
-        <button id="modeTest" onclick="setMode('test')">🧠 脱稿自测（仅显骨架）</button>
-        <button id="modeMock" class="accent" onclick="drawMockTwo()">🎲 随机抽考 2 题</button>
-      </div>
-      <div class="btn-group">
-        <button onclick="window.print()">🖨️ 打印 / 导出 PDF</button>
-      </div>
-    </div>
-  </div>
 
-  <div class="mock-banner hidden" id="mockBanner">
-    <div>
-      <strong>🎯 模拟考场进行中：</strong>已随机抽取 <span id="mockIdsText"></span> 题（真实考试共10分钟答2题，建议每题 4-5 分钟，<strong>严禁读稿</strong>）
+    <div class="panel">
+      <h2 class="panel-title">📄 课程标准咨询记录 6 大板块写法（融合第 38–40 讲双概念化模型）</h2>
+      <div class="grid-2">
+        <div class="rule-box">
+          <strong>一、一般资料与首咨设置</strong>
+          <ul>
+            <li>匿名化代号、性别、大致年龄段/职业（仅写会谈实际获悉的，不编造）。</li>
+            <li>会谈形式与时长：腾讯会议视频模拟首次咨询（约 X 分钟）。</li>
+            <li>设置确认：已完成自我介绍、称呼确认及保密与保密例外告知；药物/精神科就诊史询问情况。</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <strong>二、主诉、扳机事件与求助动机</strong>
+          <ul>
+            <li><strong>扳机事件（第40讲重点）：</strong>是什么近期具体事件触发了本次来访？持续多久？</li>
+            <li><strong>来访主观困扰：</strong>用 1–2 句概括来访自己的表述（加引号保留原话）。</li>
+            <li><strong>求助动机与合约目标：</strong>来访自己希望本次谈话达到什么状态（区分“来访目标”与“咨询师目标”）。</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <strong>三、初始印象与安全/工作范围评估</strong>
+          <ul>
+            <li><strong>初始印象（第40讲规范）：</strong>仅描述直观观察——外表仪态、语速快慢、语气、眼神、情绪波动，<em>不要把性格评价混写在这里</em>。</li>
+            <li><strong>评估要点：</strong>现实检验能力、知情意是否一致、有无自杀/自伤/伤人风险、是否属于心理咨询工作范围（需否医学转介/医嘱配合）。</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <strong>四、双模型个案概念化（第 39 讲核心）</strong>
+          <ul>
+            <li><strong>① 生物-心理-社会（BPS）理解：</strong>生理（睡眠/躯体/发展阶段等已知信息）、心理（认知/情绪/动机）、社会（近期生活事件/家庭与社会支持）。</li>
+            <li><strong>② SFBT 四方向：</strong>【理解】来访抱怨背后最在乎什么；【目标】已盖章的正向目标；【能量/资源】会谈前改变、过去例外、支撑现在没更低的因素；【方法】+1分微小行动路径。</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <strong>五、本次咨询过程简述</strong>
+          <ul>
+            <li>按五步客观精炼记录：关系建立与保密说明 → 目标达成与“盖章”原话 → 奇迹/假如未来画面 → 例外与量尺分数（含“为何不是1分”） → 暂停思考与赞美桥梁建议反馈。</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <strong>六、效果初评、自我反思与督导计划</strong>
+          <ul>
+            <li><strong>会谈效果：</strong>来访结束时自述的收获与前后变化。</li>
+            <li><strong>自我反思：</strong>做得好的 1 点 + 自己卡顿/越界/遗漏追问的 1 点（如“忘记核对方向”或“语速偏快”）。</li>
+            <li><strong>后续计划：</strong>尚待收集的缺口信息 + 拟向督导老师请教的 1–2 个具体问题（一案一督）。</li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="btn-group">
-      <span class="timer-display" id="timerDisplay">10:00</span>
-      <button onclick="toggleTimer()" id="timerBtn">开始计时</button>
-      <button onclick="resetTimer(600)">10分钟</button>
-      <button onclick="resetTimer(300)">5分钟/题</button>
-      <button onclick="drawMockTwo()">换两题</button>
-      <button onclick="setMode('read')">退出抽考</button>
-    </div>
-  </div>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="sidebar-title">实务题快速导航（14题）</div>
-      <div id="sidebarList"></div>
-    </aside>
-    <main class="cards" id="cardsContainer"></main>
-  </div>
+    <div class="panel">
+      <div class="progress-row" style="margin-bottom:10px;">
+        <h2 class="panel-title" style="margin:0;">✍️ 纯本地手打练习草稿区（不联网 · 无AI · 自动保存）</h2>
+        <div class="btn-group">
+          <span id="recordWordCount" style="font-size:13px;color:var(--muted);">已手写 0 字</span>
+          <button onclick="copyRecordDraft()">📋 复制纯文本</button>
+          <button onclick="clearRecordDraft()">清空草稿</button>
+        </div>
+      </div>
+      <div class="grid-2">
+        <label class="field-wrap">一、一般资料与设置确认<textarea id="rec_1" placeholder="例：来访者L，女性（视觉/对话获悉信息，未问及年龄等写暂未涉及）。腾讯会议视频首咨18分钟，开场已完成称呼协商与约10秒保密及保密例外说明，已核实近期未服精神科药物。" oninput="saveRecordDraft()"></textarea></label>
+        <label class="field-wrap">二、主诉、扳机事件与求助愿望<textarea id="rec_2" placeholder="例：近期因……（扳机事件）感到……。来访本人最希望通过本次谈话明确……（记录原话与盖章目标）。" oninput="saveRecordDraft()"></textarea></label>
+        <label class="field-wrap">三、初始印象与安全/范围评估<textarea id="rec_3" placeholder="例：视频中神态略显疲惫，语速中等，表达条理清晰，知情意基本一致，现实检验力正常，未表达自伤或伤人意图，初步评估在咨询工作范围内。" oninput="saveRecordDraft()"></textarea></label>
+        <label class="field-wrap">四、BPS + SFBT 四方向概念化<textarea id="rec_4" placeholder="例：BPS：生理（近期入睡困难）/心理（自我要求高）/社会（家人期望压力）。SFBT：抱怨背后在乎的是……；量尺自评X分，支撑其没掉到1分的是……。" oninput="saveRecordDraft()"></textarea></label>
+        <label class="field-wrap">五、本次咨询关键过程简述<textarea id="rec_5" placeholder="例：1.建立关系与保密告知；2.将“不想……”正向化并盖章目标；3.通过假如问句扩展明天早上的具体画面；4.量尺X分，探讨+1分一小步为……；5.赞美桥梁建议收尾。" oninput="saveRecordDraft()"></textarea></label>
+        <label class="field-wrap">六、来访反馈、自我反思与拟督导问题<textarea id="rec_6" placeholder="例：来访反馈今天梳理后觉得心里松了一点。自我反思：在追问差异细节时我略急，可多问一句“还有呢”。下步待收集信息及拟请督导评估……。" oninput="saveRecordDraft()"></textarea></label>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -629,21 +1090,261 @@ const DATA = [
   }
 ];
 
+const TABS = ["overview", "intro", "qa", "session", "record"];
+let currentTab = "overview";
 let currentCat = "all";
 let currentMode = "read"; // read | test | mock
 let mockIds = [];
 let searchQuery = "";
 let timerSeconds = 600;
 let timerInterval = null;
-const STORAGE_KEY = "sfbt_exam_progress_v1";
 
-function loadProgress() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
-  catch { return {}; }
+const STORAGE_KEY = "sfbt_exam_progress_v1";
+const CHK_KEY = "sfbt_checklist_v1";
+const INTRO_KEY = "sfbt_intro_v1";
+const REC_KEY = "sfbt_record_draft_v1";
+
+const CHECKLIST_ITEMS = [
+  "已确认理论考试成绩超过 60 分，且已入群确认面试时段（注意每轮仅 1 次面试机会）",
+  "落实隐私“门锁”：独立、安静、门可反锁，告知家人30分钟内勿推门打扰",
+  "网络与设备：连接稳定Wi-Fi并备好手机热点，电脑接电源，提前退出微信/弹窗通知",
+  "仪容与取景：着装端庄温和、正面补光、摄像头平视半身入镜、背景整洁",
+  "时间把控：桌面备静音倒计时器（自我介绍≤4m、问答10m、首咨15-20m）",
+  "严禁读稿：已把自我介绍和14题压缩为关键词骨架，能眼神看镜头脱稿表达",
+  "专业词汇纠偏：全程注意慎用“聊”，改用“谈/交流”；结束用“对比刚来有何不同”",
+  "首咨10秒开场：能自然流畅说出称呼协商 + 10秒保密与保密例外说明",
+  "态度与立场：全程保持 Not-knowing、不防御、不在来访未盖章时急着给建议",
+  "14道实务题：已全部过完至少一轮“脱稿自测”，重点强化伦理红线与转介边界",
+  "咨询记录准备：熟记“BPS + SFBT四方向”双概念化框架，承诺100%纯手打不用AI",
+  "后续展示材料：已提前备好考核通过后公开展示所需的职业形象照与个人受训简介"
+];
+
+const moduleTimers = {
+  intro: { total: 240, sec: 240, interval: null, labelStart: "开始计时" },
+  session: { total: 1080, sec: 1080, interval: null, labelStart: "开始演练" }
+};
+
+function loadJSON(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key) || "null") ?? fallback; }
+  catch { return fallback; }
 }
-function saveProgress(data) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+function saveJSON(key, data) {
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
 }
+
+function switchTab(tabId, updateHash = true) {
+  if (!TABS.includes(tabId)) tabId = "overview";
+  currentTab = tabId;
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabId);
+  });
+  TABS.forEach(t => {
+    const el = document.getElementById(`tab-${t}`);
+    if (el) el.classList.toggle("hidden", t !== tabId);
+  });
+  if (updateHash && location.hash !== `#${tabId}`) {
+    history.replaceState(null, "", `#${tabId}`);
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleInitialHash() {
+  const h = (location.hash || "").replace("#", "");
+  if (/^q-\d+$/.test(h)) {
+    switchTab("qa", false);
+    setTimeout(() => {
+      const target = document.getElementById(h);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }, 60);
+  } else if (TABS.includes(h)) {
+    switchTab(h, false);
+  } else {
+    switchTab("overview", false);
+  }
+}
+
+/* Checklist */
+function renderChecklist() {
+  const state = loadJSON(CHK_KEY, {});
+  const wrap = document.getElementById("overviewChecklist");
+  let doneCount = 0;
+  wrap.innerHTML = CHECKLIST_ITEMS.map((text, idx) => {
+    const checked = !!state[idx];
+    if (checked) doneCount++;
+    return `<label class="chk-item ${checked ? "done" : ""}">
+      <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleChecklist(${idx}, this.checked)">
+      <span><strong>${idx + 1}.</strong> ${text}</span>
+    </label>`;
+  }).join("");
+  document.getElementById("chkCountText").textContent = `已完成 ${doneCount} / ${CHECKLIST_ITEMS.length} 项`;
+}
+function toggleChecklist(idx, val) {
+  const state = loadJSON(CHK_KEY, {});
+  state[idx] = val;
+  saveJSON(CHK_KEY, state);
+  renderChecklist();
+}
+function resetChecklist() {
+  if (!confirm("确定清空考前 12 项自检勾选吗？")) return;
+  saveJSON(CHK_KEY, {});
+  renderChecklist();
+}
+
+/* Intro Generator */
+function loadIntroFields() {
+  const d = loadJSON(INTRO_KEY, {});
+  ["name", "city", "job", "train", "hours", "insight"].forEach(k => {
+    const el = document.getElementById(`in_${k}`);
+    if (el && d[k]) el.value = d[k];
+  });
+  renderIntroOutput();
+}
+function saveAndGenIntro() {
+  const d = {};
+  ["name", "city", "job", "train", "hours", "insight"].forEach(k => {
+    const el = document.getElementById(`in_${k}`);
+    d[k] = el ? el.value.trim() : "";
+  });
+  saveJSON(INTRO_KEY, d);
+  renderIntroOutput();
+}
+function renderIntroOutput() {
+  const d = loadJSON(INTRO_KEY, {});
+  const name = d.name || "【姓名】";
+  const city = d.city || "【所在地】";
+  const job = d.job || "【当前职业】";
+  const train = d.train || "焦点解决取向心理咨询师（5.0）一站式培养课程，并已通过理论考核";
+  const hours = d.hours || "【如实填写：课程对练 XX 小时 / 热线 XX 小时 / 独立个案 0 小时】";
+  const insight = d.insight || "保持 Not-knowing 的姿态，把伦理当刹车、坚持一案一督";
+
+  const box = document.getElementById("introGeneratedBox");
+  box.innerHTML = `<strong>⚡ 脱稿 4 词骨架：</strong>${name}(${city}·${job}) → ${train.slice(0, 18)}… → ${hours.slice(0, 18)}… → 境界与督导\n\n<strong>🗣️ 专属顺口稿（建议脱稿看镜头，约 3 分钟）：</strong>\n各位老师好，我叫${name}，目前在${city}，我的本职工作是${job}。在心理学受训方面，我系统学习了${train}，对课程体系中最触动我的一点是：${insight}。\n在心理咨询相关经验与时长方面，我非常诚实地向老师汇报，目前累计：${hours}。\n接下来如果能有幸进入实习阶段，我会严格遵守首次咨询的保密与评估边界，遇到超出新手胜任力的情况主动寻求督导与医学协同，脚踏实地坚持“一案一督”。谢谢各位老师！`;
+}
+
+/* Module Timers (Intro & Mock First Session) */
+function formatMMSS(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+function updateModuleTimerUI(key) {
+  const st = moduleTimers[key];
+  const el = document.getElementById(`${key}TimerDisplay`);
+  if (el) {
+    el.textContent = formatMMSS(st.sec);
+    el.classList.toggle("urgent", st.sec <= (key === "session" ? 180 : 30));
+  }
+  if (key === "session") {
+    const elapsed = st.total - st.sec;
+    const ratio = st.total > 0 ? elapsed / st.total : 0;
+    let stage = 1;
+    let pillText = "准备开始（开场记得 10 秒保密说明）";
+    if (st.interval || elapsed > 0) {
+      if (ratio < 0.17) { stage = 1; pillText = "第1步：建立关系 + 称呼 + 10秒保密例外"; }
+      else if (ratio < 0.34) { stage = 2; pillText = "第2步：达成合约 + 正向化 + 盖章确认"; }
+      else if (ratio < 0.62) { stage = 3; pillText = "第3步：期待的未来（假如/五感/关系）"; }
+      else if (ratio < 0.82) { stage = 4; pillText = "第4步：例外应对 + 1-10分量尺（问为何不是1分）"; }
+      else { stage = 5; pillText = "⚠️ 第5步：暂停思考 + 赞美桥梁建议 + 准时收尾！"; }
+    }
+    const pill = document.getElementById("sessionStagePill");
+    if (pill) pill.textContent = `当前建议阶段：${pillText}`;
+    for (let i = 1; i <= 5; i++) {
+      const card = document.getElementById(`stage-${i}`);
+      if (card) card.classList.toggle("active-stage", (st.interval || elapsed > 0) && i === stage);
+    }
+  }
+}
+function resetModuleTimer(key, sec) {
+  const st = moduleTimers[key];
+  if (st.interval) { clearInterval(st.interval); st.interval = null; }
+  st.total = sec;
+  st.sec = sec;
+  const btn = document.getElementById(`${key}TimerBtn`);
+  if (btn) btn.textContent = st.labelStart;
+  updateModuleTimerUI(key);
+}
+function toggleModuleTimer(key) {
+  const st = moduleTimers[key];
+  const btn = document.getElementById(`${key}TimerBtn`);
+  if (st.interval) {
+    clearInterval(st.interval);
+    st.interval = null;
+    btn.textContent = "继续计时";
+  } else {
+    btn.textContent = "暂停";
+    updateModuleTimerUI(key);
+    st.interval = setInterval(() => {
+      if (st.sec > 0) {
+        st.sec--;
+        updateModuleTimerUI(key);
+      } else {
+        clearInterval(st.interval);
+        st.interval = null;
+        btn.textContent = "时间到";
+      }
+    }, 1000);
+  }
+}
+
+/* Record Draft Pad (Pure Local Manual Typing) */
+function loadRecordDraft() {
+  const d = loadJSON(REC_KEY, {});
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById(`rec_${i}`);
+    if (el && d[i]) el.value = d[i];
+  }
+  updateRecordCount();
+}
+function saveRecordDraft() {
+  const d = {};
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById(`rec_${i}`);
+    d[i] = el ? el.value : "";
+  }
+  saveJSON(REC_KEY, d);
+  updateRecordCount();
+}
+function updateRecordCount() {
+  let len = 0;
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById(`rec_${i}`);
+    if (el) len += el.value.replace(/\s+/g, "").length;
+  }
+  const c = document.getElementById("recordWordCount");
+  if (c) c.textContent = `已手写 ${len} 字`;
+}
+function copyRecordDraft() {
+  const titles = [
+    "一、一般资料与设置确认",
+    "二、主诉、扳机事件与求助愿望",
+    "三、初始印象与安全/范围评估",
+    "四、双模型个案概念化（BPS + SFBT四方向）",
+    "五、本次咨询关键过程简述",
+    "六、来访反馈、自我反思与拟督导问题"
+  ];
+  const text = titles.map((t, idx) => {
+    const val = (document.getElementById(`rec_${idx + 1}`)?.value || "").trim() || "（暂未填写）";
+    return `${t}\n${val}`;
+  }).join("\n\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => alert("已复制纯文本咨询记录草稿到剪贴板！"));
+  } else {
+    alert("请手动选中文本框内容复制。");
+  }
+}
+function clearRecordDraft() {
+  if (!confirm("确定清空所有手写咨询记录草稿吗？")) return;
+  saveJSON(REC_KEY, {});
+  for (let i = 1; i <= 6; i++) {
+    const el = document.getElementById(`rec_${i}`);
+    if (el) el.value = "";
+  }
+  updateRecordCount();
+}
+
+/* 14 QA Functions */
+function loadProgress() { return loadJSON(STORAGE_KEY, {}); }
+function saveProgress(data) { saveJSON(STORAGE_KEY, data); }
 
 function setStatus(id, status) {
   const prog = loadProgress();
@@ -714,10 +1415,8 @@ function toggleTimer() {
 }
 
 function updateTimerUI() {
-  const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-  const s = String(timerSeconds % 60).padStart(2, "0");
   const el = document.getElementById("timerDisplay");
-  el.textContent = `${m}:${s}`;
+  el.textContent = formatMMSS(timerSeconds);
   el.classList.toggle("urgent", timerSeconds <= 60);
 }
 
@@ -837,7 +1536,13 @@ document.getElementById("searchInput").addEventListener("input", e => {
   if (currentMode === "mock") setMode("read"); else renderCards();
 });
 
+renderChecklist();
+loadIntroFields();
+loadRecordDraft();
+updateModuleTimerUI("intro");
+updateModuleTimerUI("session");
 renderAll();
+handleInitialHash();
 </script>
 </body>
 </html>

@@ -13,9 +13,9 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px 70px}
-header{background:linear-gradient(120deg,#2f5fc4 0%,#4f6bd8 48%,#7a56c9 100%);color:#fff;padding:34px 0 30px}
-header h1{margin:6px 0 6px;font-size:30px;letter-spacing:-.02em}
-header p{margin:0;opacity:.9;font-size:14px}
+body>header{background:linear-gradient(120deg,#2f5fc4 0%,#4f6bd8 48%,#7a56c9 100%);color:#fff;padding:34px 0 30px}
+body>header h1{margin:6px 0 6px;font-size:30px;letter-spacing:-.02em}
+body>header p{margin:0;opacity:.9;font-size:14px}
 .kick{font-size:12px;letter-spacing:.18em;opacity:.8;font-weight:700}
 .stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .stats span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 11px;font-size:12px}
@@ -31,8 +31,8 @@ h2{font-size:20px;margin:26px 0 3px;display:flex;align-items:center;gap:9px}
 h2 .n{width:26px;height:26px;border-radius:8px;background:var(--a2);color:var(--a);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
 .lead{color:var(--soft);font-size:13px;margin:0 0 12px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
-.item>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;border-bottom:1px solid var(--line);background:#fcfdff}
-.item h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;border-bottom:1px solid var(--line);background:#fcfdff;color:var(--ink)}
+.item h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink)}
 .item .body{padding:15px 18px;font-size:14px}
 .tag{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;background:var(--a2);color:var(--a)}
 .tag.g{background:var(--g2);color:var(--g)}.tag.o{background:var(--o2);color:var(--o)}.tag.p{background:var(--p2);color:var(--p)}
@@ -75,16 +75,17 @@ tr:last-child td{border-bottom:0}
 .ok{background:#dcfce7;color:#15803d;font-weight:700;padding:1px 6px;border-radius:5px}
 .hot{color:#c2410c;font-weight:800}
 .note{font-size:12.5px;color:var(--soft);margin-top:9px}
+.tr{display:block;color:#526075;font-size:12.5px;margin-top:3px;line-height:1.55;font-weight:400}
 .essay{background:#fbfcff;border-left:3px solid var(--a);padding:12px 15px;margin:10px 0;font-size:14px;line-height:1.85}
 .essay .title{font-weight:800;color:var(--a);margin-bottom:4px}
 .essay .cn{font-size:12px;color:var(--soft);margin-top:5px}
 .empty{display:none;text-align:center;color:var(--soft);padding:30px;font-size:14px}
 body.minimal #writing,body.minimal #translation,body.minimal #listening,body.minimal #reading,body.minimal #evidence,body.minimal #map,body.minimal #real{display:none!important}
 .printnote{display:none}
-@media(max-width:700px){header h1{font-size:24px}.item .body{padding:13px 14px}table{font-size:12.5px}th,td{padding:7px 6px}}
+@media(max-width:700px){body>header h1{font-size:24px}.item .body{padding:13px 14px}table{font-size:12.5px}th,td{padding:7px 6px}}
 @media print{
   *,*::before,*::after{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  body{background:#fff}header{background:#2f5fc4!important}
+  body{background:#fff}body>header{background:#2f5fc4!important;color:#fff!important}
   .toolbar,.copy,.legend{display:none!important}.item{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
   .wrap{max-width:none;padding:0 8px}h2{margin-top:14px}
 }
@@ -266,15 +267,15 @@ body.minimal #writing,body.minimal #translation,body.minimal #listening,body.min
 <div class="body">
 <p class="note">按近年真题出现频率归纳，<b>不是押题</b>。每个只背开头和论证角度，中间用低撞车框架填空。</p>
 <table>
-<tr><th>高频主题</th><th>如果出现，可这样开头（低撞车）</th></tr>
-<tr><td><span class="hot">★ AI 与独立思考</span></td><td><span class="hl">Rarely has a tool drawn such divided reactions as</span> AI. Few would dispute its efficiency, yet the question of independent thought remains open.</td></tr>
-<tr><td><span class="hot">★ 社交媒体与关系</span></td><td><span class="hl">Ask ten people whether</span> social media brings us closer <span class="hl">and you will get ten different answers.</span></td></tr>
-<tr><td><span class="hot">★ 青年职业准备</span></td><td><span class="hl">The debate over</span> career preparation <span class="hl">is less about</span> degrees <span class="hl">than about</span> adaptability.</td></tr>
-<tr><td>教师 / 教育的影响</td><td><span class="hl">Behind the apparent simplicity of</span> a teacher's role <span class="hl">lies</span> a lasting influence on how we think.</td></tr>
-<tr><td>环保低碳生活</td><td><span class="hl">Nor should we ignore</span> the small choices that quietly shape our environment.</td></tr>
-<tr><td><span class="hot">★ 文化传承</span></td><td><span class="hl">What tends to be missed in this discussion is that</span> tradition survives only when the young take it up.</td></tr>
-<tr><td>学业与实践平衡</td><td>The real question is not whether practice matters, but how much weight it should carry.</td></tr>
-<tr><td>健康生活方式</td><td>As the pace of life quickens, the value of a healthy routine is hard to overstate.</td></tr>
+<tr><th>高频主题</th><th>如果出现，可这样开头（低撞车英文 + 中文背诵译文）</th></tr>
+<tr><td><span class="hot">★ AI 与独立思考</span></td><td><span class="hl">Rarely has a tool drawn such divided reactions as</span> AI. Few would dispute its efficiency, yet the question of independent thought remains open.<span class="tr">译：很少有工具像 AI 这样引发如此两极分化的反应。几乎没人质疑它的效率，但独立思考的问题仍悬而未决。</span></td></tr>
+<tr><td><span class="hot">★ 社交媒体与关系</span></td><td><span class="hl">Ask ten people whether</span> social media brings us closer <span class="hl">and you will get ten different answers.</span><span class="tr">译：问十个人社交媒体是否拉近了我们的距离，你会得到十种不同的回答。</span></td></tr>
+<tr><td><span class="hot">★ 青年职业准备</span></td><td><span class="hl">The debate over</span> career preparation <span class="hl">is less about</span> degrees <span class="hl">than about</span> adaptability.<span class="tr">译：关于职业准备的争论，与其说是关于学历，不如说是关于适应力。</span></td></tr>
+<tr><td>教师 / 教育的影响</td><td><span class="hl">Behind the apparent simplicity of</span> a teacher's role <span class="hl">lies</span> a lasting influence on how we think.<span class="tr">译：在教师看似平凡的角色背后，隐藏着对我们思维方式深远持久的影响。</span></td></tr>
+<tr><td>环保低碳生活</td><td><span class="hl">Nor should we ignore</span> the small choices that quietly shape our environment.<span class="tr">译：我们同样不应忽视那些正悄然塑造着环境的日常微小选择。</span></td></tr>
+<tr><td><span class="hot">★ 文化传承</span></td><td><span class="hl">What tends to be missed in this discussion is that</span> tradition survives only when the young take it up.<span class="tr">译：在这场讨论中常被忽略的一点是：唯有年轻人接过接力棒，传统才能真正延续。</span></td></tr>
+<tr><td>学业与实践平衡</td><td><span class="hl">The real question is not whether</span> practice matters, <span class="hl">but how much</span> weight it should carry.<span class="tr">译：真正的问题不在于实践是否重要，而在于它应当占多大的比重。</span></td></tr>
+<tr><td>健康生活方式</td><td><span class="hl">As the pace of life quickens,</span> the value of a healthy routine <span class="hl">is hard to overstate.</span><span class="tr">译：随着生活节奏加快，规律健康作息的价值怎么强调都不为过。</span></td></tr>
 </table>
 </div></article>
 
@@ -382,53 +383,59 @@ body.minimal #writing,body.minimal #translation,body.minimal #listening,body.min
 <p class="note">这三篇刚好覆盖六级议论文<b>三大核心逻辑</b>：<b>科技工具利弊（正反先扬后抑）</b>、<b>个人品质成长（个人→社会递进）</b>、<b>文化社会议题（双对策+让步）</b>。考场抽到任何题，先选匹配的一列搭骨架：</p>
 <table>
 <tr><th>功能位置</th><th>① AI 篇（利弊权衡型）</th><th>② 终身学习篇（价值递进型）</th><th>③ 传统文化篇（对策解决型）</th></tr>
-<tr><td><b>开头背景</b></td><td><code>In the contemporary digital era, ___ has become an indispensable…</code></td><td><code>In today's rapidly evolving world, the concept of ___ has become…</code></td><td><code>With the rapid development of ___, ___ is facing both unprecedented opportunities and severe challenges.</code></td></tr>
-<tr><td><b>引出观点</b></td><td><code>However, it is of great necessity (vital) for us to…</code></td><td><code>The advancement of… necessitate(s) a continuous pursuit of…</code></td><td><code>From my perspective, ___ can thrive only by combining ___ with ___.</code></td></tr>
-<tr><td><b>中间推进/让步</b></td><td><code>___ can greatly improve… Nevertheless, over-reliance on…</code></td><td><code>___ fosters personal growth… Moreover, … / On a societal level, …</code></td><td><code>First and foremost, … Moreover, … Admittedly, we should avoid…</code></td></tr>
-<tr><td><b>结尾升华</b></td><td><code>Only by balancing ___ and ___ can we…</code></td><td><code>Ultimately, the commitment to ___ is a testament to…</code></td><td><code>Only by embracing both can ___ endure and shine in the contemporary era.</code></td></tr>
+<tr><td><b>开头背景</b></td><td><code>In the contemporary digital era, ___ has become an indispensable…</code><span class="tr">在当今数字时代，___已成为不可或缺的…</span></td><td><code>In today's rapidly evolving world, the concept of ___ has become…</code><span class="tr">在当今瞬息万变的世界里，___的理念已变得日益重要。</span></td><td><code>With the rapid development of ___, ___ is facing both unprecedented opportunities and severe challenges.</code><span class="tr">随着___的快速发展，___正面临前所未有的机遇与严峻挑战。</span></td></tr>
+<tr><td><b>引出观点</b></td><td><code>However, it is of great necessity (vital) for us to…</code><span class="tr">然而，对我们而言，…至关重要。</span></td><td><code>The advancement of… necessitate(s) a continuous pursuit of…</code><span class="tr">…的发展要求我们持续追求…</span></td><td><code>From my perspective, ___ can thrive only by combining ___ with ___.</code><span class="tr">在我看来，唯有将___与___相结合，___才能蓬勃发展。</span></td></tr>
+<tr><td><b>中间推进/让步</b></td><td><code>___ can greatly improve… Nevertheless, over-reliance on…</code><span class="tr">___能极大提升…；然而，过度依赖___会…</span></td><td><code>___ fosters personal growth… Moreover, … / On a societal level, …</code><span class="tr">___促进个人成长…此外… / 在社会层面上…</span></td><td><code>First and foremost, … Moreover, … Admittedly, we should avoid…</code><span class="tr">首先…此外…诚然，我们也应避免…</span></td></tr>
+<tr><td><b>结尾升华</b></td><td><code>Only by balancing ___ and ___ can we…</code><span class="tr">唯有平衡好___与___，我们才能…</span></td><td><code>Ultimately, the commitment to ___ is a testament to…</code><span class="tr">归根结底，对___的坚持见证了…</span></td><td><code>Only by embracing both can ___ endure and shine in the contemporary era.</code><span class="tr">唯有兼顾二者，___才能在当代历久弥新、焕发光彩。</span></td></tr>
 </table>
 <div class="evnote"><b>⚠️ 反模板化·具体案例怎么写才安全拿高分？</b><br>
 纯模板只会喊口号"我们要保护传统文化"，塞<b>1 句具体案例</b>就能拉开档次！但<b>辩证避坑：考场千万别硬编或死记未经核实的精确年份销售额</b>（如网传"故宫文创2025年突破15亿元"——实际早在 2017 年就已破 15 亿，编错年份或凑数字很假）。<b>写清"具体载体 + 实际效果"远比编数字地道安全</b>，直接背下面这句故宫文创万能英文例句：<br>
-<code>A telling example is the Palace Museum's creative products, which blend cultural relic elements into daily items like calendars and bookmarks, winning wide popularity among young consumers.</code></div>
+<code>A telling example is the Palace Museum's creative products, which blend cultural relic elements into daily items like calendars and bookmarks, winning wide popularity among young consumers.</code><span class="tr">译：一个典型的例子是故宫文创产品，它将文物元素融入日历、书签等日常用品中，赢得了年轻消费者的广泛喜爱。</span></div>
 </div></article>
 
 <article class="item core" data-cat="writing" data-k="低撞车 框架 现象 利弊 高分 模板 Rarely">
-<header><h3><span class="tag">必背</span>低撞车框架 A · 现象 / 利弊类</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag">必背</span>低撞车框架 A · 现象 / 利弊类（中英对照背诵版）</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="tpl"><div class="lab">第一段 · 引入 + 表态（倒装开头，撞车率极低）</div>
-<span class="hl">Rarely has a social topic drawn such divided reactions as</span> <b>______</b>. Some read it as a sign of progress, while others see the costs quietly piling up. <span class="key">My own view is that its gains are real, but only if we keep the downsides in check.</span></div>
+<span class="hl">Rarely has a social topic drawn such divided reactions as</span> <b>______</b>. Some read it as a sign of progress, while others see the costs quietly piling up. <span class="key">My own view is that its gains are real, but only if we keep the downsides in check.</span>
+<span class="tr">译：很少有社会话题像【主题】这样引发如此两极分化的反应。有人将其视为进步的标志，另一些人则看到代价正在悄然累积。我的看法是，它的益处确实存在，但前提是我们能把负面影响控制在合理范围内。</span></div>
 <div class="tpl"><div class="lab">第二段 · 理由一 + 例证</div>
-<span class="hl">The first thing worth noting is that</span> <b>______</b>. This is not the kind of benefit that announces itself; it accumulates in small, practical ways. <span class="hl">Consider</span> <b>______</b>, <span class="hl">where</span> <b>______</b> — a detail that is easy to miss yet hard to deny.</div>
+<span class="hl">The first thing worth noting is that</span> <b>______</b>. This is not the kind of benefit that announces itself; it accumulates in small, practical ways. <span class="hl">Consider</span> <b>______</b>, <span class="hl">where</span> <b>______</b> — a detail that is easy to miss yet hard to deny.
+<span class="tr">译：首先值得注意的是【正面理由/好处】。这种益处并非大张旗鼓，而是在点滴实际之处慢慢积累。不妨看看【具体例子/场景】，在那里【具体表现】——这是一个容易被忽略却难以否认的细节。</span></div>
 <div class="tpl"><div class="lab">第三段 · 理由二 + 建议</div>
-<span class="hl">Nor should we ignore</span> <b>______</b>. The catch is that <b>______</b>, and pretending otherwise only makes the problem harder to handle. <span class="key">A more workable approach, then, is to</span> <b>______</b> <span class="key">rather than to reject the trend outright.</span></div>
+<span class="hl">Nor should we ignore</span> <b>______</b>. The catch is that <b>______</b>, and pretending otherwise only makes the problem harder to handle. <span class="key">A more workable approach, then, is to</span> <b>______</b> <span class="key">rather than to reject the trend outright.</span>
+<span class="tr">译：我们同样不应忽视【潜在隐忧/另一面】。症结在于【具体风险】，对此视而不见只会让问题更难应对。因此，更可行的做法是【合理解决措施】，而不是把这一趋势一棍子打死。</span></div>
 <p class="note">适用：网络学习、低碳生活、志愿服务、手机使用、工作压力、文化传承等社会现象题。<b>Rarely / Nor 两处倒装是全篇最抓眼的地方，写准了很加分。</b></p>
 </div></article>
 
 <article class="item core" data-cat="writing" data-k="低撞车 框架 观点 谚语 高分 Ask ten people">
-<header><h3><span class="tag">必背</span>低撞车框架 B · 观点 / 谚语类</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag">必背</span>低撞车框架 B · 观点 / 谚语类（中英对照背诵版）</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="tpl"><div class="lab">第一段 · 设问引出 + 立场</div>
-<span class="hl">Ask ten people about</span> <b>______</b> <span class="hl">and you will likely get ten different answers.</span> That disagreement itself is telling: <span class="key">the issue is less about</span> <b>______</b> <span class="key">than about</span> <b>______</b>. I would argue that <b>______</b> still deserves the weight we give it.</div>
+<span class="hl">Ask ten people about</span> <b>______</b> <span class="hl">and you will likely get ten different answers.</span> That disagreement itself is telling: <span class="key">the issue is less about</span> <b>______</b> <span class="key">than about</span> <b>______</b>. I would argue that <b>______</b> still deserves the weight we give it.
+<span class="tr">译：问十个人对【话题】的看法，你很可能会得到十种不同的答案。这种分歧本身就说明了问题：关键与其说在于【表层分歧】，不如说在于【核心本质】。我认为，【你的立场】依然值得我们高度重视。</span></div>
 <div class="tpl"><div class="lab">第二段 · 两层论证 + 例证</div>
-One reason is straightforward: <b>______</b>. <span class="hl">What is often overlooked, however, is</span> <b>______</b>. Once that is taken into account, the case for <b>______</b> becomes considerably stronger. <b>______</b> <span class="hl">offers a telling illustration of this point.</span></div>
+One reason is straightforward: <b>______</b>. <span class="hl">What is often overlooked, however, is</span> <b>______</b>. Once that is taken into account, the case for <b>______</b> becomes considerably stronger. <b>______</b> <span class="hl">offers a telling illustration of this point.</span>
+<span class="tr">译：其中一个理由显而易见：【浅层理由】。然而常被人们忽略的是【深层理由】。一旦把这一点考虑进去，支持【核心观点】的理由便充分得多。【具体例子】正是这一点最有说服力的例证。</span></div>
 <div class="tpl"><div class="lab">第三段 · 让步 + 升华</div>
-None of this means <b>______</b> is without limits. Still, when we weigh what it offers against what it asks of us, <span class="key">the balance tips in its favor</span>. <span class="hl">The real question, then, is not whether we should</span> <b>______</b>, <span class="hl">but how we can do it well.</span></div>
+None of this means <b>______</b> is without limits. Still, when we weigh what it offers against what it asks of us, <span class="key">the balance tips in its favor</span>. <span class="hl">The real question, then, is not whether we should</span> <b>______</b>, <span class="hl">but how we can do it well.</span>
+<span class="tr">译：这并不是说【核心观点】毫无局限。但当我们权衡它的回报与付出时，天平依然倾向于它这一边。因此，真正的问题不在于我们是否应该【行动】，而在于如何把它做好。</span></div>
 <p class="note">适用：坚持、合作、好奇心、责任感、失败的价值、谚语类题目。<b>less about… than about… 和 the balance tips in its favor 比 In conclusion 高级得多。</b></p>
 </div></article>
 
 <article class="item ov core" data-cat="writing" data-k="迁移 句型 模板 双刃剑 短视频 线上教育 社交媒体 终身学习 Only by balancing over-reliance">
-<header><h3><span class="tag g">跨题迁移</span>"科技/工具双刃剑"逐句迁移表（短视频 / 社媒 / 网课通吃）</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag g">跨题迁移</span>"科技/工具双刃剑"逐句迁移表（含中文背诵译文）</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note">把上面 AI 范文拆成<b>可跨话题组装的 7 个积木句</b>。考到任何"新兴事物利弊 / 合理使用"题都能直接套：</p>
+<p class="note">把 AI 范文拆成<b>可跨话题组装的 7 个积木句</b>。考到任何"新兴事物利弊 / 合理使用"题都能直接套：</p>
 <table>
-<tr><th>段落位置</th><th>可迁移句型骨架</th><th>换话题填词示例</th></tr>
-<tr><td><b>开头·引背景</b></td><td><code>In the contemporary digital era, ___ has become an indispensable part of college students' study and daily life, bringing unprecedented convenience to ___.</code></td><td>短视频：<code>short videos</code> → <code>information and entertainment</code>（注意加 and）<br>线上教育：<code>online education</code> → <code>learning accessibility</code><br>社交媒体：<code>social media</code> → <code>daily communication</code></td></tr>
-<tr><td><b>开头·亮观点</b></td><td><code>However, it is of great necessity (或 vital) for us to ___ while making full use of ___.</code></td><td>理性使用社媒：<code>protect real-world relationships</code> + <code>online platforms</code></td></tr>
-<tr><td><b>中间·先让步</b></td><td><code>___ can greatly improve/enrich ___ by helping us ___.</code></td><td>终身学习：<code>Lifelong learning</code> → <code>career prospects</code> → <code>stay updated</code><br>文化传承：<code>Cultural inheritance</code> → <code>spiritual life</code> → <code>connect with our roots</code></td></tr>
-<tr><td><b>中间·转折批痛点</b></td><td><code>Nevertheless, over-reliance on ___ will gradually weaken our ___.</code></td><td>短视频：<code>short videos</code> → <code>attention span and self-discipline</code>（专注力与自律）</td></tr>
-<tr><td><b>中间·递进加深</b></td><td><code>What is worse, blind trust in (或 excessive indulgence in) ___ may lead to a lack of ___.</code></td><td>算法推荐：<code>algorithm recommendations</code> → <code>diverse perspectives</code>（多元视角）</td></tr>
-<tr><td><b>结尾·给定位</b></td><td><code>Therefore, we should regard ___ as a helpful assistant instead of a replacement for ___.</code></td><td>网课/工具类通吃：<code>online courses</code> → <code>active thinking / face-to-face discussion</code></td></tr>
-<tr><td><b>结尾·倒装收尾</b></td><td><code>Only by balancing ___ and ___ can we become ___ and embrace a better ___.</code></td><td>平衡对立面：<code>AI &amp; independent thinking</code> ｜ <code>convenience &amp; well-being</code> ｜ <code>technology &amp; tradition</code></td></tr>
+<tr><th>段落位置</th><th>可迁移句型骨架（中英对照）</th><th>换话题填词示例</th></tr>
+<tr><td><b>开头·引背景</b></td><td><code>In the contemporary digital era, ___ has become an indispensable part of college students' study and daily life, bringing unprecedented convenience to ___.</code><span class="tr">译：在当今数字时代，___已成为大学生学习与日常生活中不可或缺的一部分，为___带来了前所未有的便利。</span></td><td>短视频：<code>short videos</code> → <code>information and entertainment</code>（注意加 and）<br>线上教育：<code>online education</code> → <code>learning accessibility</code><br>社交媒体：<code>social media</code> → <code>daily communication</code></td></tr>
+<tr><td><b>开头·亮观点</b></td><td><code>However, it is of great necessity (或 vital) for us to ___ while making full use of ___.</code><span class="tr">译：然而，在充分利用___的同时，我们非常有必要___。</span></td><td>理性使用社媒：<code>protect real-world relationships</code> + <code>online platforms</code></td></tr>
+<tr><td><b>中间·先让步</b></td><td><code>___ can greatly improve/enrich ___ by helping us ___.</code><span class="tr">译：___能够通过帮助我们___，极大地提升/丰富___。</span></td><td>终身学习：<code>Lifelong learning</code> → <code>career prospects</code> → <code>stay updated</code><br>文化传承：<code>Cultural inheritance</code> → <code>spiritual life</code> → <code>connect with our roots</code></td></tr>
+<tr><td><b>中间·转折批痛点</b></td><td><code>Nevertheless, over-reliance on ___ will gradually weaken our ___.</code><span class="tr">译：然而，过度依赖___会逐渐削弱我们的___。</span></td><td>短视频：<code>short videos</code> → <code>attention span and self-discipline</code>（专注力与自律）</td></tr>
+<tr><td><b>中间·递进加深</b></td><td><code>What is worse, blind trust in (或 excessive indulgence in) ___ may lead to a lack of ___.</code><span class="tr">译：更糟的是，盲目信任（或过度沉迷于）___可能会导致缺乏___。</span></td><td>算法推荐：<code>algorithm recommendations</code> → <code>diverse perspectives</code>（多元视角）</td></tr>
+<tr><td><b>结尾·给定位</b></td><td><code>Therefore, we should regard ___ as a helpful assistant instead of a replacement for ___.</code><span class="tr">译：因此，我们应当把___视作得力助手，而非___的替代品。</span></td><td>网课/工具类通吃：<code>online courses</code> → <code>active thinking / face-to-face discussion</code></td></tr>
+<tr><td><b>结尾·倒装收尾</b></td><td><code>Only by balancing ___ and ___ can we become ___ and embrace a better ___.</code><span class="tr">译：唯有平衡好___与___，我们才能成为___，拥抱更美好的___。</span></td><td>平衡对立面：<code>AI &amp; independent thinking</code> ｜ <code>convenience &amp; well-being</code> ｜ <code>technology &amp; tradition</code></td></tr>
 </table>
 <div class="evnote"><b>⚡ 两条关键提醒（决定拿 10 分还是 13 分）：</b><br>
 ① <b>联动换词铁律</b>：不能只换主语不换后果！比如考"短视频"，不能照抄 weaken our critical thinking，要联动换成 <code>weaken our attention span and self-discipline</code>，论据才贴题。<br>
@@ -495,7 +502,7 @@ AI <span class="hl">can greatly improve</span> learning efficiency <span class="
 Lifelong learning <span class="hl">fosters personal growth and adaptability. It enables individuals to</span> <span class="key">stay updated with the latest trends</span> and developments in their fields, making them more competitive in the job market. <span class="hl">Moreover, it cultivates a mindset of</span> curiosity and openness, encouraging individuals to explore new areas of interest and <span class="key">broaden their horizons</span>.<br><br>
 <span class="hl">On a societal level,</span> lifelong learning <span class="hl">contributes to a more innovative and resilient workforce. It prepares individuals to</span> <span class="key">tackle complex challenges</span> and drive progress in various sectors. <span class="hl">Ultimately, the commitment to</span> lifelong learning <span class="hl">is a testament to</span> the human spirit's capacity for continuous improvement and evolution.
 <div class="cn">约 152 词 · "个人→社会"双层递进 · 可迁移至 career preparation / reading habits / innovation / self-improvement</div></div>
-<div class="evnote"><span class="bad">⚠️ 字数与反空洞补丁（必看）</span>：原稿仅 <b>152 词</b>，紧贴 150 词扣分红线。考场建议在第二段末尾<span class="ok">补一句具体微案例（+16 词 → 约 168 词更稳）</span>：<br><code>For instance, employees who actively master new digital tools can adapt smoothly when industries shift.</code></div>
+<div class="evnote"><span class="bad">⚠️ 字数与反空洞补丁（必看）</span>：原稿仅 <b>152 词</b>，紧贴 150 词扣分红线。考场建议在第二段末尾<span class="ok">补一句具体微案例（+16 词 → 约 168 词更稳）</span>：<br><code>For instance, employees who actively master new digital tools can adapt smoothly when industries shift.</code><span class="tr">译：例如，主动掌握新数字工具的职场人在行业转型时能够平稳适应。</span></div>
 <p><b>📌 三段式结构拆解（适合一切"品质/习惯/能力重要性"正面话题）：</b></p>
 <ul>
 <li><b>第一段（背景 + 观点）</b>：快速变化的时代 → 仅靠学校教育已不够 → 科技与产业剧变要求持续学习</li>
@@ -545,12 +552,12 @@ Lifelong learning <span class="hl">fosters personal growth and adaptability. It 
 </div></article>
 
 <article class="item" data-cat="writing" data-k="应用文 建议信 通知 书信 格式 Li Ming">
-<header><h3><span class="tag p">应急</span>应用文 · 建议信框架</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag p">应急</span>应用文 · 建议信框架（中英对照）</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="tpl">Dear <b>______</b>,<br>
-I am writing to offer some suggestions on <b>______</b>. The following advice may be helpful.<br><br>
-First, it is a good idea to <b>______</b>, which will <b>______</b>. Second, you can <b>______</b>. In addition, <b>______</b>.<br><br>
-I hope my advice will be useful. Looking forward to your reply.<br><br>
+I am writing to offer some suggestions on <b>______</b>. The following advice may be helpful.<span class="tr">译：我写信是想就【某事】提供一些建议。以下建议或许会有所帮助。</span><br>
+First, it is a good idea to <b>______</b>, which will <b>______</b>. Second, you can <b>______</b>. In addition, <b>______</b>.<span class="tr">译：首先，不妨【建议一】，这将有助于【效果】。其次，你可以【建议二】。此外，【建议三】。</span><br>
+I hope my advice will be useful. Looking forward to your reply.<span class="tr">译：希望我的建议能有所裨益。期待您的回复。</span><br>
 Yours sincerely,<br>Li Ming</div>
 <p class="note">应用文考得不多，但一旦出现不能慌。格式 + 三段 + 两条具体建议，基本分就稳了。</p>
 </div></article>
@@ -570,61 +577,61 @@ Yours sincerely,<br>Li Ming</div>
 <span class="chip"><b>波动</b> fluctuate / vary</span>
 <span class="chip"><b>平稳</b> remain stable / stay constant</span>
 </div>
-<p class="note" style="margin-top:10px"><b>数据句型</b>：The number of … increased significantly from … to …<br><b>读图</b>：30 秒内抓最关键的趋势变化和极值（最高/最低/变化幅度）。原因段可复用议论文的万能原因句。</p>
+<p class="note" style="margin-top:10px"><b>数据句型</b>：The number of … increased significantly from … to …（……的数量从……显著增长到……）<br><b>读图</b>：30 秒内抓最关键的趋势变化和极值（最高/最低/变化幅度）。原因段可复用议论文的万能原因句。</p>
 </div></article>
 
 <article class="item" data-cat="writing" data-k="书信 语气 建议信 投诉信 感谢信 邀请信 格式 称呼 落款">
 <header><h3><span class="tag p">补充</span>书信应用文 · 语气与格式</h3><button class="copy">复制</button></header>
 <div class="body">
-<p><b>四段固定</b>：称呼 → 目的（I am writing to…）→ 细节（2~3 条）→ 期待回复 + 落款。</p>
+<p><b>四段固定</b>：称呼 → 目的（I am writing to… 我写信是为了…）→ 细节（2~3 条）→ 期待回复 + 落款。</p>
 <table>
-<tr><th>书信类型</th><th>语气模板</th></tr>
-<tr><td>建议信</td><td>委婉：It would be appreciated if…</td></tr>
-<tr><td>投诉信</td><td>正式：I am writing to express my dissatisfaction with…</td></tr>
-<tr><td>感谢信</td><td>I am writing to express my sincere gratitude for…</td></tr>
-<tr><td>邀请信</td><td>I am writing to invite you to…</td></tr>
+<tr><th>书信类型</th><th>语气模板（附中文译文）</th></tr>
+<tr><td>建议信</td><td>委婉：It would be appreciated if…（如果您能……我将不胜感激。）</td></tr>
+<tr><td>投诉信</td><td>正式：I am writing to express my dissatisfaction with…（我写信是为了表达我对……的不满。）</td></tr>
+<tr><td>感谢信</td><td>I am writing to express my sincere gratitude for…（我写信是为了对……表达诚挚的谢意。）</td></tr>
+<tr><td>邀请信</td><td>I am writing to invite you to…（我写信是为了诚挚邀请您参加……）</td></tr>
 </table>
-<div class="evnote"><b>格式细节别丢分</b>：称呼（Dear Sir or Madam / Dear Professor Smith）、落款（Yours sincerely / Yours truly）、署名。语气不对或漏称呼落款，会被当成没看懂题型。<br><b>标题例外</b>：六级一般不用自己写标题（写对不加分、写错扣分），<span class="hl">但通知类要写 Notice，题目已给标题时也要写</span>。</div>
+<div class="evnote"><b>格式细节别丢分</b>：称呼（Dear Sir or Madam / Dear Professor Smith）、落款（Yours sincerely / Yours truly 此致敬礼）、署名。语气不对或漏称呼落款，会被当成没看懂题型。<br><b>标题例外</b>：六级一般不用自己写标题（写对不加分、写错扣分），<span class="hl">但通知类要写 Notice，题目已给标题时也要写</span>。</div>
 </div></article>
 
 <article class="item" data-cat="writing" data-k="低撞车 高分句 倒装 虚拟 对比 14句 高分句型">
-<header><h3><span class="tag g">加分页</span>14 个低撞车高分句（一篇用 2 条就够）</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag g">加分页</span>14 个低撞车高分句（中英对照 · 一篇用 2 条就够）</h3><button class="copy">复制</button></header>
 <div class="body">
 <table>
-<tr><th>位置</th><th>句式</th><th>例句</th></tr>
-<tr><td>开头</td><td>Rarely has … drawn such divided reactions as …</td><td>Rarely has a topic drawn such divided reactions as online learning.</td></tr>
-<tr><td>开头</td><td>The debate over … is less about … than about …</td><td>The debate is less about cost than about values.</td></tr>
-<tr><td>开头</td><td>Behind the apparent simplicity of … lies …</td><td>Behind the apparent simplicity of the question lies a real dilemma.</td></tr>
-<tr><td>开头</td><td>Ask ten people about … and you will get ten answers.</td><td>Ask ten people about success and you will get ten answers.</td></tr>
-<tr><td>论证</td><td>What tends to be missed is …</td><td>What tends to be missed is the long-term cost.</td></tr>
-<tr><td>论证</td><td>Nor should we overlook the fact that …</td><td>Nor should we overlook the fact that time is limited.</td></tr>
-<tr><td>论证</td><td>A closer look at … reveals that …</td><td>A closer look at the data reveals that the trend is real.</td></tr>
-<tr><td>论证</td><td>This is not to say that …; rather, …</td><td>This is not to say that it is useless; rather, it has limits.</td></tr>
-<tr><td>论证</td><td>The same logic applies to …</td><td>The same logic applies to environmental protection.</td></tr>
-<tr><td>论证</td><td>… offers a telling illustration of this.</td><td>The story of a young designer offers a telling illustration of this.</td></tr>
-<tr><td>结尾</td><td>The real question is not whether … but how …</td><td>The real question is not whether to change, but how to change well.</td></tr>
-<tr><td>结尾</td><td>Unless we act now, the cost will be paid later.</td><td>Unless we act now, the cost will be paid by the next generation.</td></tr>
-<tr><td>结尾</td><td>A more promising path lies in …</td><td>A more promising path lies in combining the two approaches.</td></tr>
-<tr><td>进阶</td><td>Were we to ignore this trend, we would pay for it.</td><td>Were we to ignore the trend, we would pay for it sooner or later.</td></tr>
+<tr><th>位置</th><th>句式骨架 + 中文含义</th><th>例句 + 中文译文</th></tr>
+<tr><td>开头</td><td><code>Rarely has … drawn such divided reactions as …</code><span class="tr">很少有……像……这样引发如此两极的反应</span></td><td>Rarely has a topic drawn such divided reactions as online learning.<span class="tr">很少有话题像在线学习这样引发如此两极分化的反应。</span></td></tr>
+<tr><td>开头</td><td><code>The debate over … is less about … than about …</code><span class="tr">关于…的争论，与其说是关于…不如说是关于…</span></td><td>The debate is less about cost than about values.<span class="tr">这场争论与其说是关于成本，不如说是关于价值观。</span></td></tr>
+<tr><td>开头</td><td><code>Behind the apparent simplicity of … lies …</code><span class="tr">在……看似简单的表象背后，隐藏着……</span></td><td>Behind the apparent simplicity of the question lies a real dilemma.<span class="tr">在这个看似简单的问题背后，隐藏着一个真正的两难困境。</span></td></tr>
+<tr><td>开头</td><td><code>Ask ten people about … and you will get ten answers.</code><span class="tr">问十个人关于……的看法，你会得到十种回答</span></td><td>Ask ten people about success and you will get ten answers.<span class="tr">问十个人什么是成功，你会得到十种不同的答案。</span></td></tr>
+<tr><td>论证</td><td><code>What tends to be missed is …</code><span class="tr">人们往往容易忽略的是……</span></td><td>What tends to be missed is the long-term cost.<span class="tr">往往容易被人们忽略的是其长远代价。</span></td></tr>
+<tr><td>论证</td><td><code>Nor should we overlook the fact that …</code><span class="tr">我们同样不应忽视这样一个事实：……</span></td><td>Nor should we overlook the fact that time is limited.<span class="tr">我们同样不应忽视时间有限这一事实。</span></td></tr>
+<tr><td>论证</td><td><code>A closer look at … reveals that …</code><span class="tr">仔细审视……就会发现……</span></td><td>A closer look at the data reveals that the trend is real.<span class="tr">仔细审视数据就会发现，这一趋势确实存在。</span></td></tr>
+<tr><td>论证</td><td><code>This is not to say that …; rather, …</code><span class="tr">这并不是说……；恰恰相反，……</span></td><td>This is not to say that it is useless; rather, it has limits.<span class="tr">这并不是说它毫无用处；恰恰相反，只是它存在局限。</span></td></tr>
+<tr><td>论证</td><td><code>The same logic applies to …</code><span class="tr">同样的道理也适用于……</span></td><td>The same logic applies to environmental protection.<span class="tr">同样的道理也适用于环境保护。</span></td></tr>
+<tr><td>论证</td><td><code>… offers a telling illustration of this.</code><span class="tr">……为这一点提供了有力的例证</span></td><td>The story of a young designer offers a telling illustration of this.<span class="tr">一位年轻设计师的经历为这一点提供了生动的例证。</span></td></tr>
+<tr><td>结尾</td><td><code>The real question is not whether … but how …</code><span class="tr">真正的问题不在于是否……，而在于如何……</span></td><td>The real question is not whether to change, but how to change well.<span class="tr">真正的问题不在于是否要改变，而在于如何改得更好。</span></td></tr>
+<tr><td>结尾</td><td><code>Unless we act now, the cost will be paid later.</code><span class="tr">除非我们现在就行动，否则日后必将付出代价</span></td><td>Unless we act now, the cost will be paid by the next generation.<span class="tr">除非我们现在就采取行动，否则下一代人将为此买单。</span></td></tr>
+<tr><td>结尾</td><td><code>A more promising path lies in …</code><span class="tr">更有前景的出路在于……</span></td><td>A more promising path lies in combining the two approaches.<span class="tr">更有希望的出路在于将这两种方式结合起来。</span></td></tr>
+<tr><td>进阶</td><td><code>Were we to ignore this trend, we would pay for it.</code><span class="tr">倘若我们无视这一趋势，终将为此付出代价</span></td><td>Were we to ignore the trend, we would pay for it sooner or later.<span class="tr">倘若我们无视这一趋势，迟早会为此付出代价。</span></td></tr>
 </table>
 <p class="note">全是阅卷老师少见但语法干净的句子。<b>写不准就别用</b>——一篇用 1~2 条即可，写错比不用更亏。</p>
 </div></article>
 
 <article class="item" data-cat="writing" data-k="撞车句 改写 对照 烂大街 模板 Nowadays With the development">
-<header><h3><span class="tag o">避撞车</span>烂大街句 → 低撞车改写</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag o">避撞车</span>烂大街句 → 低撞车改写（含中文译文）</h3><button class="copy">复制</button></header>
 <div class="body">
 <table>
-<tr><th>别再写（阅卷疲劳）</th><th>改写成</th></tr>
-<tr><td>Nowadays, … has become a common phenomenon.</td><td>Rarely has … drawn as much attention as it does today.</td></tr>
-<tr><td>With the development of society, …</td><td>As the pace of life quickens, …</td></tr>
-<tr><td>There is no denying that …</td><td>Few would dispute that … / It is hard to argue against the fact that …</td></tr>
-<tr><td>As far as I am concerned, …</td><td>My own take on this is that …</td></tr>
-<tr><td>In my opinion, …</td><td>The way I see it, …</td></tr>
-<tr><td>For one thing … For another …</td><td>The first consideration is …; a second, less obvious one is …</td></tr>
-<tr><td>Take … as an example.</td><td>Consider the case of … / … offers a telling illustration.</td></tr>
-<tr><td>Only in this way can we …</td><td>Only by doing so do we stand a chance of …</td></tr>
-<tr><td>In conclusion, …</td><td>When all is said and done, … / The balance of the argument favors …</td></tr>
-<tr><td>It is widely acknowledged that …</td><td>We tend to take it for granted that …</td></tr>
+<tr><th>别再写（阅卷疲劳）</th><th>改写成（低撞车高分版 + 中文）</th></tr>
+<tr><td>Nowadays, … has become a common phenomenon.</td><td><code>Rarely has … drawn as much attention as it does today.</code><span class="tr">如今，……引发的关注度前所未有。</span></td></tr>
+<tr><td>With the development of society, …</td><td><code>As the pace of life quickens, …</code><span class="tr">随着生活节奏的加快，……</span></td></tr>
+<tr><td>There is no denying that …</td><td><code>Few would dispute that …</code> / <code>It is hard to argue against the fact that …</code><span class="tr">几乎没有人会质疑…… / 很难否认这样一个事实……</span></td></tr>
+<tr><td>As far as I am concerned, …</td><td><code>My own take on this is that …</code><span class="tr">我个人对此的看法是……</span></td></tr>
+<tr><td>In my opinion, …</td><td><code>The way I see it, …</code><span class="tr">依我之见，……</span></td></tr>
+<tr><td>For one thing … For another …</td><td><code>The first consideration is …; a second, less obvious one is …</code><span class="tr">首要考量是……；第二个不太显眼但同样重要的考量是……</span></td></tr>
+<tr><td>Take … as an example.</td><td><code>Consider the case of …</code> / <code>… offers a telling illustration.</code><span class="tr">不妨看看……的例子 / ……提供了有力的例证。</span></td></tr>
+<tr><td>Only in this way can we …</td><td><code>Only by doing so do we stand a chance of …</code><span class="tr">唯有如此，我们才有望……</span></td></tr>
+<tr><td>In conclusion, …</td><td><code>When all is said and done, …</code> / <code>The balance of the argument favors …</code><span class="tr">归根结底，…… / 权衡各方论据，天平倾向于……</span></td></tr>
+<tr><td>It is widely acknowledged that …</td><td><code>We tend to take it for granted that …</code><span class="tr">我们往往理所当然地认为……</span></td></tr>
 </table>
 </div></article>
 
@@ -708,10 +715,10 @@ Yours sincerely,<br>Li Ming</div>
 <div class="body">
 <p><b>一个理由写不展开，用这四种方式撑开（任选其一）：</b></p>
 <ol>
-<li><b>因果链</b>：A 导致 B，B 又带来 C。例：online learning saves time → students can review at their own pace → learning becomes more effective.</li>
-<li><b>正反对比</b>：有它怎样、没它怎样。例：with it, people stay connected; without it, relationships fade quietly.</li>
-<li><b>具体举例</b>：一个具体场景就够，不必举名人名言。例：a student preparing for exams can replay a lecture anytime.</li>
-<li><b>让步转折</b>：先承认有局限，再拉回来。例：Admittedly, it has risks. Nevertheless, its benefits are hard to ignore.</li>
+<li><b>因果链</b>：A 导致 B，B 又带来 C。例：online learning saves time → students can review at their own pace → learning becomes more effective.（在线学习节省时间 → 学生可按自己的节奏复习 → 学习变得更高效。）</li>
+<li><b>正反对比</b>：有它怎样、没它怎样。例：with it, people stay connected; without it, relationships fade quietly.（有了它，人们保持联系；没有它，关系便悄然淡去。）</li>
+<li><b>具体举例</b>：一个具体场景就够，不必举名人名言。例：a student preparing for exams can replay a lecture anytime.（备考的学生可以随时回放课程录像。）</li>
+<li><b>让步转折</b>：先承认有局限，再拉回来。例：Admittedly, it has risks. Nevertheless, its benefits are hard to ignore.（诚然，它存在风险；然而，其益处同样不容忽视。）</li>
 </ol>
 <div class="evnote"><b>完全卡壳时</b>：别硬憋高级句。用中文想清楚这一句要说什么，翻成最简单的英文，<span class="hl">写对 > 写难</span>。字数不够就给其中一个理由再加一个因果链，比重复同一句话强。<br><b>写不完了</b>：立刻收尾写结尾句（The real question is not whether… but how…），三段齐全比字数够更重要。</div>
 </div></article>
@@ -730,27 +737,27 @@ Yours sincerely,<br>Li Ming</div>
 </div></article>
 
 <article class="item" data-cat="writing" data-k="功能句库 议论文 开头 中间 结尾 万能搭配 具体化">
-<header><h3><span class="tag g">句库</span>议论文功能句 · 开头 / 展开 / 收束</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag g">句库</span>议论文功能句 · 开头 / 展开 / 收束（中英对照）</h3><button class="copy">复制</button></header>
 <div class="body">
 <p><b>开头段 · 引出话题（选 1，别总用同一句）</b></p>
 <ul>
-<li>There is a growing consensus that ___. I strongly agree, for it serves as a guiding principle for our decisions.</li>
-<li>In contemporary society, the phenomenon of ___ has triggered heated discussion. From my perspective, we should treat it rationally.</li>
-<li>It is often when we are confronted with ___ that the value of ___ becomes most apparent.</li>
-<li>While ___ has gained considerable traction, I am inclined to believe that ___, primarily because ___.</li>
+<li>There is a growing consensus that ___. I strongly agree, for it serves as a guiding principle for our decisions.<span class="tr">译：人们日益达成共识：___。我深表赞同，因为它为我们做决定提供了指导原则。</span></li>
+<li>In contemporary society, the phenomenon of ___ has triggered heated discussion. From my perspective, we should treat it rationally.<span class="tr">译：在当今社会，___的现象引发了热烈讨论。在我看来，我们应当理性对待它。</span></li>
+<li>It is often when we are confronted with ___ that the value of ___ becomes most apparent.<span class="tr">译：往往正是在我们面对___之时，___的价值才凸显出来。</span></li>
+<li>While ___ has gained considerable traction, I am inclined to believe that ___, primarily because ___.<span class="tr">译：尽管___已获得广泛关注，我仍倾向于认为___，主要原因在于___。</span></li>
 </ul>
 <p><b>中间段 · 展开论证（最不能模板化的部分）</b></p>
 <ul>
-<li><b>分析价值</b>：The significance of ___ extends beyond ___. By enabling individuals to ___, it lays the groundwork for ___.</li>
-<li><b>分析局限</b>：Beneficial as ___ may be, its advantages should not be taken for granted. Should individuals ___, they may find themselves ___ rather than ___.</li>
-<li><b>辩证讨论</b>：While ___ has expanded the boundaries of what we can achieve, its promise should not obscure the risks associated with ___. What matters most is whether we can harness its potential without compromising ___.</li>
-<li><b>举例过渡</b>（不必每次都写 For example）：A case in point is that those who ___ tend to ___.</li>
+<li><b>分析价值</b>：The significance of ___ extends beyond ___. By enabling individuals to ___, it lays the groundwork for ___.<span class="tr">译：___的意义远不止于___。通过使个人能够___，它为___奠定了坚实基础。</span></li>
+<li><b>分析局限</b>：Beneficial as ___ may be, its advantages should not be taken for granted. Should individuals ___, they may find themselves ___ rather than ___.<span class="tr">译：尽管___颇有益处，我们也不应将其优势视为理所当然。倘若人们___，可能会发现自己陷入___，而非___。</span></li>
+<li><b>辩证讨论</b>：While ___ has expanded the boundaries of what we can achieve, its promise should not obscure the risks associated with ___. What matters most is whether we can harness its potential without compromising ___.<span class="tr">译：尽管___拓宽了我们能力所及的边界，它的前景也不应掩盖与___相伴的风险。最重要的是，我们能否在不牺牲___的前提下发挥其潜力。</span></li>
+<li><b>举例过渡</b>（不必每次都写 For example）：A case in point is that those who ___ tend to ___.<span class="tr">译：一个恰当的例子是，那些___的人往往更倾向于___。</span></li>
 </ul>
 <p><b>结尾段 · 收束（一篇挑 1~2 处复杂句即可）</b></p>
 <ul>
-<li>Weighing both sides, I am convinced that ___. Only in this way can we ___.</li>
-<li>The key is not blind imitation, but the practical application of ___.</li>
-<li>It is high time that we translated awareness into action, striking a balance between ___ and ___.</li>
+<li>Weighing both sides, I am convinced that ___. Only in this way can we ___.<span class="tr">译：权衡利弊，我坚信___。唯有如此，我们才能___。</span></li>
+<li>The key is not blind imitation, but the practical application of ___.<span class="tr">译：关键不在于盲目模仿，而在于对___的务实运用。</span></li>
+<li>It is high time that we translated awareness into action, striking a balance between ___ and ___.<span class="tr">译：现在正是我们将意识转化为行动、在___与___之间取得平衡的时候了。</span></li>
 </ul>
 <p><b>万能搭配（背了直接写）</b></p>
 <div class="chips">
@@ -763,38 +770,38 @@ Yours sincerely,<br>Li Ming</div>
 </div></article>
 
 <article class="item" data-cat="writing" data-k="功能句库 图表 书信 数据描述 趋势 语气 格式">
-<header><h3><span class="tag p">句库</span>图表 + 书信功能句</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag p">句库</span>图表 + 书信功能句（中英对照）</h3><button class="copy">复制</button></header>
 <div class="body">
 <p><b>图表 · 开头描述趋势（选 1）</b></p>
 <ul>
-<li>As is revealed in the chart, the number / percentage of ___ has experienced a dramatic increase from ___ to ___.</li>
-<li>The chart depicts the changes in ___ from ___ to ___. It is evident that a striking trend can be observed in the data.</li>
+<li>As is revealed in the chart, the number / percentage of ___ has experienced a dramatic increase from ___ to ___.<span class="tr">译：如图表所示，___的数量/比例从___大幅增长至___。</span></li>
+<li>The chart depicts the changes in ___ from ___ to ___. It is evident that a striking trend can be observed in the data.<span class="tr">译：该图表描绘了从___到___期间___的变化。显而易见，数据呈现出显著的趋势。</span></li>
 </ul>
 <p><b>图表 · 中间数据与原因</b></p>
 <ul>
-<li>The figure for ___ rose sharply from ___ to ___. / Among all categories, ___ ranks first at ___, followed by ___.</li>
-<li>There are several factors accounting for this phenomenon. To begin with, ___. What is more, ___. Additionally, ___.</li>
+<li>The figure for ___ rose sharply from ___ to ___. / Among all categories, ___ ranks first at ___, followed by ___.<span class="tr">译：___的数据从___急剧上升至___。/ 在所有类别中，___以___位居第一，紧随其后的是___。</span></li>
+<li>There are several factors accounting for this phenomenon. To begin with, ___. What is more, ___. Additionally, ___.<span class="tr">译：造成这一现象有几方面原因。首先，___。其次，___。此外，___。</span></li>
 </ul>
 <p><b>图表 · 结尾预测</b></p>
 <ul>
-<li>In conclusion, the data clearly reflects ___. We can predict that this trend will continue in the coming years.</li>
+<li>In conclusion, the data clearly reflects ___. We can predict that this trend will continue in the coming years.<span class="tr">译：总之，数据清晰地反映出___。我们可以预见，这一趋势将在未来几年持续下去。</span></li>
 </ul>
 <p><b>书信 · 格式（固定要求，不算模板化，不能省）</b></p>
 <ul>
-<li>称呼：Dear Sir or Madam, / Dear Mr. Smith,</li>
+<li>称呼：Dear Sir or Madam,（尊敬的先生/女士）/ Dear Mr. Smith,（尊敬的史密斯先生）</li>
 <li>落款：Yours sincerely,（知姓名）/ Yours faithfully,（不知姓名）；署名 Li Ming</li>
 </ul>
 <p><b>书信 · 开头按类型选 1</b></p>
 <ul>
-<li>建议信：I am writing to offer some suggestions concerning ___, which I believe could be beneficial to ___.</li>
-<li>投诉信：I am writing to express my dissatisfaction with ___.</li>
-<li>感谢信：I am writing to express my sincere gratitude for ___.</li>
-<li>申请信：I am writing to apply for ___. I believe my qualifications amply fit me for this position.</li>
+<li>建议信：I am writing to offer some suggestions concerning ___, which I believe could be beneficial to ___.<span class="tr">译：我写信是想就___提出一些建议，相信这会对___有所裨益。</span></li>
+<li>投诉信：I am writing to express my dissatisfaction with ___.<span class="tr">译：我写信是为了表达我对___的不满。</span></li>
+<li>感谢信：I am writing to express my sincere gratitude for ___.<span class="tr">译：我写信是为了对___表达我诚挚的谢意。</span></li>
+<li>申请信：I am writing to apply for ___. I believe my qualifications amply fit me for this position.<span class="tr">译：我写信是为了申请___。我相信我的资历完全胜任这一职位。</span></li>
 </ul>
 <p><b>书信 · 中间与收尾</b></p>
 <ul>
-<li>To begin with, I would like to ___. What is more, ___. Finally, ___.</li>
-<li>Thank you for considering my suggestions. I am looking forward to your reply.</li>
+<li>To begin with, I would like to ___. What is more, ___. Finally, ___.<span class="tr">译：首先，我想___。其次，___。最后，___。</span></li>
+<li>Thank you for considering my suggestions. I am looking forward to your reply.<span class="tr">译：感谢您考虑我的建议。期待您的回复。</span></li>
 </ul>
 <div class="evnote">书信的格式是硬要求，不算"模板化"；避免模板感靠的是<b>正文内容具体、语气自然</b>，不是把格式也省掉。</div>
 </div></article>
@@ -1726,11 +1733,11 @@ however / because / for example / in fact 这类信号词会提示信息结构�
 <article class="item core" data-cat="quick" data-k="速记 一页纸 骨架 表达 信号词 时间轴">
 <header><h3><span class="tag g">打印</span>考前速记一页纸</h3><button class="copy">复制</button></header>
 <div class="body">
-<p><span class="key">① 作文四句骨架（低撞车版）</span><br>
-① <span class="hl">Rarely has a social topic drawn such divided reactions as ___.</span> Some read it as progress, others see the costs piling up.<br>
-② <span class="hl">The first thing worth noting is that ___. Consider ___, where ___.</span><br>
-③ <span class="hl">Nor should we ignore ___.</span> The catch is that ___, so a workable approach is to ___.<br>
-④ <span class="hl">The real question is not whether we should ___, but how we can do it well.</span><br>
+<p><span class="key">① 作文四句骨架（低撞车中英对照版）</span><br>
+① <span class="hl">Rarely has a social topic drawn such divided reactions as ___.</span> Some read it as progress, others see the costs piling up.<span class="tr">（很少有话题像___这样引发两极反应。有人视其为进步，有人看到代价累积。）</span>
+② <span class="hl">The first thing worth noting is that ___. Consider ___, where ___.</span><span class="tr">（首先值得注意的是___。不妨看看___的例子，在那里___。）</span>
+③ <span class="hl">Nor should we ignore ___.</span> The catch is that ___, so a workable approach is to ___.<span class="tr">（我们同样不应忽视___。问题在于___，因此更可行的做法是___。）</span>
+④ <span class="hl">The real question is not whether we should ___, but how we can do it well.</span><span class="tr">（真正的问题不在于我们是否应该___，而在于如何把它做好。）</span>
 字数 <b>180~200</b>，三段，全文只用 1~2 个亮点句，写不准就换简单句。<br>
 30 分钟流程：审题定题型 3 → 中文列 2 理由+1 例 2 → 写三段 22 → <span class="ok">专项检查 3</span>。<span class="bad">写不完立刻收尾，三段齐全比字数重要。</span></p>
 

@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六级考前资料包 · 只背这一份</title>
+<style>
+:root{
+  --bg:#f5f7fa;--card:#fff;--ink:#1d2330;--soft:#5c6679;--line:#e3e8f0;
+  --a:#3f6fd8;--a2:#eef3ff;--g:#16896a;--g2:#e7f6f0;--o:#d9722c;--o2:#fff1e5;
+  --p:#7a56c9;--p2:#f2edfc;--sh:0 5px 20px rgba(29,35,48,.055);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px 70px}
+header{background:linear-gradient(120deg,#2f5fc4 0%,#4f6bd8 48%,#7a56c9 100%);color:#fff;padding:34px 0 30px}
+header h1{margin:6px 0 6px;font-size:30px;letter-spacing:-.02em}
+header p{margin:0;opacity:.9;font-size:14px}
+.kick{font-size:12px;letter-spacing:.18em;opacity:.8;font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.stats span{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 11px;font-size:12px}
+.toolbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:22px}
+.toolrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#q{flex:1;min-width:200px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;background:#fff;color:var(--ink);outline:none}
+#q:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--a2)}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--soft);border-radius:9px;padding:8px 12px;font-size:13px;font-weight:600;transition:.16s}
+button:hover{border-color:var(--a);color:var(--a)}
+button.on{background:var(--a);border-color:var(--a);color:#fff}
+button.act{background:var(--g);border-color:var(--g);color:#fff}
+h2{font-size:20px;margin:26px 0 3px;display:flex;align-items:center;gap:9px}
+h2 .n{width:26px;height:26px;border-radius:8px;background:var(--a2);color:var(--a);display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.lead{color:var(--soft);font-size:13px;margin:0 0 12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh);margin-bottom:12px;overflow:hidden}
+.item>header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 17px;border-bottom:1px solid var(--line);background:#fcfdff}
+.item h3{margin:0;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .body{padding:15px 18px;font-size:14px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;background:var(--a2);color:var(--a)}
+.tag.g{background:var(--g2);color:var(--g)}.tag.o{background:var(--o2);color:var(--o)}.tag.p{background:var(--p2);color:var(--p)}
+.ev{font-size:11px;padding:2px 8px;border-radius:99px;font-weight:700;white-space:nowrap}
+.ev.a{background:var(--g2);color:var(--g)}.ev.b{background:var(--a2);color:var(--a)}.ev.c{background:var(--o2);color:var(--o)}
+.evnote{border-left:3px solid var(--line);padding-left:10px;color:var(--soft);font-size:12.5px;margin:5px 0 14px}
+.callout{border-left:3px solid var(--a);padding:10px 13px;border-radius:8px;font-size:13.5px}
+.evrow{margin:0 0 15px}.evrow:last-child{margin-bottom:0}
+.ov{border-left:4px solid var(--a)}.ov .body{background:#fafcff}
+code{background:#eef3ff;color:#2f5fc4;padding:1px 6px;border-radius:5px;font-size:13px;font-family:inherit}
+.ov table{margin-top:0}.ov td{padding:6px 10px}
+.copy{font-size:12px;padding:5px 10px;flex:none}
+.copy.done{background:var(--g2);color:var(--g);border-color:var(--g)}
+ul,ol{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.tpl{background:#f7f9fe;border:1px dashed #ccd7ee;border-radius:9px;padding:12px 14px;margin:9px 0;font-size:14px;line-height:1.8}
+.tpl b{color:var(--a)}
+.tpl .lab{font-size:12px;font-weight:800;color:var(--a);margin-bottom:3px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f8fafc;color:var(--soft);font-size:12.5px}
+tr:last-child td{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.chip{background:#f5f7fb;border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:12.5px}
+.chip b{color:var(--a)}
+.hl{background:linear-gradient(transparent 60%,#ffe6a5 60%);font-weight:700}
+.note{font-size:12.5px;color:var(--soft);margin-top:9px}
+.essay{background:#fbfcff;border-left:3px solid var(--a);padding:12px 15px;margin:10px 0;font-size:14px;line-height:1.85}
+.essay .title{font-weight:800;color:var(--a);margin-bottom:4px}
+.essay .cn{font-size:12px;color:var(--soft);margin-top:5px}
+.empty{display:none;text-align:center;color:var(--soft);padding:30px;font-size:14px}
+body.minimal #writing,body.minimal #translation,body.minimal #listening,body.minimal #reading,body.minimal #evidence,body.minimal #map,body.minimal #real{display:none}
+body.minimal .toolbar .filters{display:none}
+.printnote{display:none}
+@media(max-width:700px){header h1{font-size:24px}.item .body{padding:13px 14px}table{font-size:12.5px}th,td{padding:7px 6px}}
+@media print{
+  body{background:#fff}header{background:#2f5fc4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .toolbar,.copy{display:none!important}.item{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .wrap{max-width:none;padding:0 8px}h2{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kick">CET-6 · LAST 48 HOURS</div>
+  <h1>六级考前资料包</h1>
+  <p>不押题，不玄学。只放能直接背、直接抄、直接用的东西。</p>
+  <div class="stats"><span>题型地图</span><span>250+ 高频表达</span><span>7 篇范文</span><span>分级验证技巧</span><span>1 页速记</span><span>可搜索 · 可复制 · 可打印</span></div>
+</div></header>
+
+<div class="toolbar"><div class="wrap toolrow">
+  <input id="q" type="search" placeholder="搜索资料，例如：转折、文化遗产、倒装、although…">
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">全部</button>
+    <button data-f="map">题型地图</button>
+    <button data-f="real">真题与预测</button>
+    <button data-f="writing">写作</button>
+    <button data-f="translation">翻译</button>
+    <button data-f="listening">听力</button>
+    <button data-f="reading">阅读</button>
+    <button data-f="evidence">验证技巧</button>
+    <button data-f="quick">速记页</button>
+  </div>
+  <button id="mini">只看速记页</button>
+  <button id="print">打印</button>
+</div></div>
+
+<div class="wrap">
+
+<!-- 题型地图 -->
+<section id="map" data-cat="map">
+<h2><span class="n">00</span>题型地图 · 六级笔试到底考什么</h2>
+<p class="lead">笔试 145 分钟（净作答 130 分钟），710 分，四个部分。先看清题型，再谈技巧。</p>
+
+<article class="item" data-cat="map" data-k="题型 分值 时间 部分 总分 710 145分钟 总览">
+<header><h3><span class="tag">总览</span>四大板块 · 时间 / 分值 / 题量</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>部分</th><th>时间</th><th>分值</th><th>题型</th><th>题量</th></tr>
+<tr><td>写作 Part I</td><td>30 min</td><td>106.5（15%）</td><td>短文写作</td><td>1 篇，150~200 词</td></tr>
+<tr><td>听力 Part II</td><td>30 min</td><td>248.5（35%）</td><td>长对话 / 听力篇章 / 讲座</td><td>25 题（8+7+10）</td></tr>
+<tr><td>阅读 Part III</td><td>40 min</td><td>248.5（35%）</td><td>选词填空 / 长篇匹配 / 仔细阅读</td><td>30 题（10+10+10）</td></tr>
+<tr><td>翻译 Part IV</td><td>30 min</td><td>106.5（15%）</td><td>段落汉译英</td><td>1 段，180~200 汉字</td></tr>
+</table>
+<div class="evnote">实际流程：15:00–15:10 发卷，15:10–15:40 写作，15:40–16:10 听力，16:10–16:15 收答题卡 1，16:15–17:25 做阅读和翻译。阅读与翻译共 70 分钟，自己分配；作文和听力收答题卡 1，阅读和翻译在答题卡 2。</div>
+</div></article>
+
+<article class="item ov" data-cat="map" data-k="占比 拿分技巧 四大板块 15% 35% 汇总">
+<header><h3><span class="tag g">汇总</span>四个部分 · 占比 + 拿分技巧一张表</h3><button class="copy">复制</button></header>
+<div class="body"><table>
+<tr><th>部分</th><th>占总分</th><th>拿分技巧（只列最关键的）</th></tr>
+<tr><td>写作</td><td><b>15%</b></td><td>结构清楚 + 180~200 词；低撞车亮点句 1~2 个；最后 3 分钟专项校对</td></tr>
+<tr><td>听力</td><td><b>35%</b></td><td>预读选项 + 五类信号词；<b>讲座题 142 分优先</b>；边听边涂、卡住就放</td></tr>
+<tr><td>阅读</td><td><b>35%</b></td><td>仔细阅读 142 分优先；同义替换 + 排除四类干扰项；选词填空限时 8 分钟</td></tr>
+<tr><td>翻译</td><td><b>15%</b></td><td>长句拆短、主干优先；文化词释义、不空句；时态统一 + 译后对照</td></tr>
+</table>
+<div class="evnote">听力内部的讲座题、阅读内部的仔细阅读，各占总分 <b>20%</b>，是单题性价比最高的两块。</div>
+</div></article>
+
+<article class="item" data-cat="map" data-k="写作 题型 现象 观点 谚语 应用文 提纲 图表">
+<header><h3>写作 · 可能遇到哪些题型</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>题型</th><th>长什么样</th></tr>
+<tr><td>现象 / 利弊解释型</td><td>给出一个社会现象，要求解释原因、影响或利弊。最常见。</td></tr>
+<tr><td>观点论证型</td><td>给出一句观点或两种对立看法，要求表明立场并论证。</td></tr>
+<tr><td>谚语警句型</td><td>给出一句英文谚语，要求理解含义并举例论证。</td></tr>
+<tr><td>问题解决型</td><td>提出一个问题，要求分析原因并给出建议。</td></tr>
+<tr><td>应用文</td><td>建议信、邀请信、感谢信、通知等，有固定格式和落款。</td></tr>
+<tr><td>图表 / 图画描述</td><td>较少见，需先描述图表再分析趋势与原因。</td></tr>
+</table>
+<p class="note">命题形式通常是"英文题目 + 中文提纲"，要求 150~200 词，30 分钟内完成，占总分 <b>15%</b>。</p>
+<p class="note"><b>拿分技巧</b>：三段式写满 180~200 词 → 每段 1 个低撞车亮点句（全文最多 2 个）→ 最后 3 分钟专项校对主谓一致、时态、拼写。</p>
+</div></article>
+
+<article class="item" data-cat="map" data-k="听力 题型 长对话 听力篇章 讲座 选择题 7.1 14.2 无新闻">
+<header><h3>听力 · 三种题型与分值</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note"><b>六级没有"短篇新闻"</b>（那是四级题型）。六级听力结构是长对话 + 听力篇章 + 讲座/讲话。</p>
+<table>
+<tr><th>题型</th><th>篇数 / 题数</th><th>每题分</th><th>小计</th><th>占总分</th></tr>
+<tr><td>Section A 长对话</td><td>2 篇 / 8 题（每篇 4 题）</td><td>7.1</td><td>56.8</td><td>8%</td></tr>
+<tr><td>Section B 听力篇章</td><td>2 篇 / 7 题</td><td>7.1</td><td>49.7</td><td>7%</td></tr>
+<tr><td>Section C 讲座 / 讲话</td><td>3 篇 / 10 题</td><td>14.2</td><td><b>142</b></td><td><b>20%</b></td></tr>
+</table>
+<p class="note">设问类型：主旨大意、事实细节、推理判断、观点态度；长对话常考建议、请求与场景推断。全部为单项选择题，音频只放一遍，语速约每分钟 140~160 词，快于四级。</p>
+<p class="note"><b>拿分技巧</b>：预读选项圈实词 → 抓因果/转折/举例/定义/观点五类信号词 → 讲座题优先 → 边听边涂、卡住 5 秒就放。</p>
+</div></article>
+
+<article class="item" data-cat="map" data-k="阅读 题型 选词填空 长篇匹配 仔细阅读 3.55 7.1 14.2">
+<header><h3>阅读 · 三种题型与分值</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>题型</th><th>形式</th><th>题数 / 每题</th><th>小计</th><th>占总分</th></tr>
+<tr><td>Section A 选词填空</td><td>15 个词选 10 个填入短文，考词性、搭配、上下文</td><td>10 × 3.55</td><td>35.5</td><td>5%</td></tr>
+<tr><td>Section B 长篇阅读匹配</td><td>10 个信息句，匹配文章的 10 个段落</td><td>10 × 7.1</td><td>71</td><td>10%</td></tr>
+<tr><td>Section C 仔细阅读</td><td>2 篇文章，每篇 5 题</td><td>10 × 14.2</td><td><b>142</b></td><td><b>20%</b></td></tr>
+</table>
+<p class="note">仔细阅读设问：事实细节、推理判断、主旨大意、词义猜测、作者态度。匹配题考定位与同义替换；选词填空考词性判断。</p>
+<p class="note"><b>拿分技巧</b>：先做仔细阅读 → 题文同序定位 → 找同义替换、排除四类干扰项 → 选词填空限时 8 分钟、不空题。</p>
+</div></article>
+
+<article class="item" data-cat="map" data-k="翻译 题型 段落汉译英 180 200 汉字 文化">
+<header><h3>翻译 · 只有一种题型</h3><button class="copy">复制</button></header>
+<div class="body">
+<ul>
+<li><b>段落汉译英</b>：一段 180~200 个汉字，译成英文，30 分钟，106.5 分，占总分 <b>15%</b>。</li>
+<li>主题集中在<b>中国历史文化、社会发展、经济科技、教育、民俗</b>。</li>
+<li>本质是段落翻译，不是单句翻译——要注意句与句之间的衔接。</li>
+<li>高频考点：专有名词、文化负载词、长句拆分、时态统一。</li>
+<li>评分看意思是否传达、语言是否通顺，不追求华丽表达。</li>
+<li><b>拿分技巧</b>：长句拆短、主干优先；文化词用简短释义、绝不空句；时态统一；译后对照参考译文记表达。</li>
+</ul>
+</div></article>
+</section>
+
+<!-- 真题与预测 -->
+<section id="real" data-cat="real">
+<h2><span class="n">真</span>真题示例 + 考向预测</h2>
+<p class="lead">先看真题长什么样，再看高频主题池。预测只用来备语料，不用来赌题。</p>
+
+<article class="item" data-cat="real" data-k="押题 重合率 边界 预测  disclaimer">
+<header><h3><span class="tag o">先读这个</span>关于"押题"的证据边界</h3><button class="copy">复制</button></header>
+<div class="body">
+<ul>
+<li><b>不存在可核查的"机构押题重合率"数据。</b>公开渠道宣称的命中率多为营销话术，没有第三方验证，我不能给你编一个出来。</li>
+<li><b>六级是多套卷并行 + 题库抽题。</b>同一场考试不同考生拿到的作文和翻译题都可能不同，任何"必考某题"的说法都不成立。</li>
+<li>下面给的是<b>近年真题主题池 + 高频方向</b>，来源为公开真题回忆整理，个别年份归属以官方为准。用途是<span class="hl">提前备好语料，考到就能写</span>。</li>
+<li>正确用法：每个高频主题准备 3 个表达 + 1 个例子，考场按题目换词。不要赌单一题目。</li>
+</ul>
+</div></article>
+
+<article class="item" data-cat="real" data-k="写作真题 示例 2025 AI 社交媒体 职业准备 教师">
+<header><h3><span class="tag o">参考</span>写作 · 公开题目主题示例</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">注意：公开渠道不少页面把模拟题 / 预测题标成"真题"（有的页面发布于考试之前）。<b>下列年份归属无法完全核实</b>，只用来看"题目长什么样、主题怎么分布"，不要当作确证真题。</p>
+<table>
+<tr><th>公开渠道标注</th><th>题目主题</th></tr>
+<tr><td>标注为 2025.6</td><td>过度依赖 AI 对创造力的危害 / 社交媒体的合理使用 / 职业准备的必要性</td></tr>
+<tr><td>标注为 2025.12</td><td>老师对学生学术追求和个人发展的影响</td></tr>
+<tr><td>标注为 2023.12</td><td>社交媒体对人际关系的影响</td></tr>
+<tr><td>标注为 2022.6</td><td>年轻人职业选择从物质追求转向个人实现 / 环保生活方式的普及</td></tr>
+<tr><td>标注为 2021.12</td><td>AI 技术对职业选择的利与弊</td></tr>
+</table>
+<p class="note"><b>可确定的规律</b>：AI、社交媒体、职业、教育这几类反复出现，且同一主题会换角度重考（社交媒体的"影响"→"合理使用"）。这个趋势判断不受年份归属影响。</p>
+</div></article>
+
+<article class="item" data-cat="real" data-k="翻译真题 示例 袁隆平 冰雪大世界 大运河 春节 数字敦煌">
+<header><h3><span class="tag">参考</span>翻译 · 近年话题示例</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">据新东方公开整理的话题目录，年份归属以官方为准；用途是看话题分布和句式套路。</p>
+<table>
+<tr><th>时间</th><th>题目</th></tr>
+<tr><td>2025.6</td><td>袁隆平与杂交水稻 / 哈尔滨冰雪大世界 / 15 分钟便民生活圈 / 天宫空间站 / 粤港澳大湾区</td></tr>
+<tr><td>2024.12</td><td>人工智能</td></tr>
+<tr><td>2024.6</td><td>共享经济</td></tr>
+<tr><td>2023.12</td><td>中国的城镇化</td></tr>
+<tr><td>2023.6</td><td>大运河</td></tr>
+<tr><td>2022.12</td><td>春节</td></tr>
+<tr><td>2021.6</td><td>大数据</td></tr>
+</table>
+<p class="note"><b>真题原文片段（2025.6）：</b>"袁隆平被誉为'杂交水稻之父'，他和科研团队研发出超级杂交水稻，产量可提高 20%-30%。"<br>参考译文：Yuan Longping, known as the "Father of Hybrid Rice", and his research team developed super hybrid rice that can increase yield by 20% to 30%.</p>
+<p class="note">注意这句的套路：<b>「被誉为…」用 known as，「产量可提高」用 can increase yield by</b>——人物 + 成就 + 数据，是翻译最常见结构。</p>
+</div></article>
+
+<article class="item" data-cat="real" data-k="听力真题 示例 讲座 语言进化 快时尚 幽灵堵车 四级辨析">
+<header><h3><span class="tag o">辨析</span>听力 · 公开主题示例与"新闻"陷阱</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">这批公开材料标着"2025.6 六级真题"，却含<b>短篇新闻</b>——而六级根本不考新闻。说明它多半是四级题或模拟题，<b>别拿它当六级真题练</b>。主题可参考，题型别信。</p>
+<table>
+<tr><th>公开标注</th><th>主题</th></tr>
+<tr><td>"新闻"（六级无此题型）</td><td>男孩给玉米涂黄油成"玉米大使" / 男子偷邮箱邮件 / 快时尚污染</td></tr>
+<tr><td>长对话</td><td>城市交通拥堵与地铁空调改善 / 朋友做整形手术去除疤痕</td></tr>
+<tr><td>讲座（六级确有）</td><td>语言进化理论 / 炫耀社会地位对合作意愿的影响 / 古代动物收藏历史</td></tr>
+</table>
+<p class="note"><b>真正该学的：</b>六级讲座题都是"人文社科 + 自然科学"的通俗科普，不考专业深度，考观点、因果和举例。辨认题型时记住——<b>看见"短篇新闻"就知道不是六级</b>。</p>
+</div></article>
+
+<article class="item" data-cat="real" data-k="阅读真题 示例 身份构建 幽灵堵车 熊猫 植物肉">
+<header><h3><span class="tag">参考</span>阅读 · 公开主题示例（标注为 2025.6）</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>题型</th><th>真题主题</th></tr>
+<tr><td>选词填空</td><td>身份构建（首句 Psychologists have long been interested in how we construct our identities.）/ 导演希区柯克 / 大脑可塑性</td></tr>
+<tr><td>长篇匹配</td><td>让年轻人参与设计 / 榨汁真的有益吗 / 幽灵堵车</td></tr>
+<tr><td>仔细阅读</td><td>熊猫因过于安逸面临生存风险 / 天赋与成功的关系 / 着装对社交表现的影响 / 古典音乐的价值 / 外在美与内在美 / 植物肉市场前景</td></tr>
+</table>
+<p class="note"><b>定位演示：</b>选词填空首句出现 <b>Psychologists / construct our identities</b>，题干若问"研究主题"，答案就锁定在这一句。仔细阅读的正确答案都是原文的同义改写，例如"安逸"会被写成 comfortable / lack of challenge。</p>
+</div></article>
+
+<article class="item" data-cat="real" data-k="预测 写作 高频主题 AI 社交媒体 职业 教育 环保 文化">
+<header><h3><span class="tag p">高概率</span>写作 · 高频主题池（附应急开头）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">按近年真题出现频率归纳，<b>不是押题</b>。每个只背开头和论证角度，中间用低撞车框架填空。</p>
+<table>
+<tr><th>高频主题</th><th>如果出现，可这样开头（低撞车）</th></tr>
+<tr><td>AI 与独立思考</td><td>Rarely has a tool drawn such divided reactions as AI. Few would dispute its efficiency, yet the question of independent thought remains open.</td></tr>
+<tr><td>社交媒体与关系</td><td>Ask ten people whether social media brings us closer and you will get ten different answers.</td></tr>
+<tr><td>青年职业准备</td><td>The debate over career preparation is less about degrees than about adaptability.</td></tr>
+<tr><td>教师 / 教育的影响</td><td>Behind the apparent simplicity of a teacher's role lies a lasting influence on how we think.</td></tr>
+<tr><td>环保低碳生活</td><td>Nor should we ignore the small choices that quietly shape our environment.</td></tr>
+<tr><td>文化传承</td><td>What tends to be missed in this discussion is that tradition survives only when the young take it up.</td></tr>
+<tr><td>学业与实践平衡</td><td>The real question is not whether practice matters, but how much weight it should carry.</td></tr>
+<tr><td>健康生活方式</td><td>As the pace of life quickens, the value of a healthy routine is hard to overstate.</td></tr>
+</table>
+</div></article>
+
+<article class="item" data-cat="real" data-k="预测 翻译 高频主题 科技 文化 区域 生态 民生 人物">
+<header><h3><span class="tag p">高概率</span>翻译 · 高频主题池（附必背表达）</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>主题</th><th>必背表达</th></tr>
+<tr><td>科技成就</td><td>天宫空间站 the Tiangong Space Station · 航天 aerospace · 人工智能 artificial intelligence · 科技创新 technological innovation</td></tr>
+<tr><td>文化遗产</td><td>中国书法 Chinese calligraphy · 京剧 Peking opera · 非物质文化遗产 intangible cultural heritage · 丝绸之路 the Silk Road</td></tr>
+<tr><td>区域发展</td><td>粤港澳大湾区 the Greater Bay Area · 城镇化 urbanization · 乡村振兴 rural revitalization · 便民生活圈 convenient living circles</td></tr>
+<tr><td>生态环保</td><td>低碳 low-carbon · 可持续发展 sustainable development · 生态文明 ecological civilization</td></tr>
+<tr><td>民生新趋势</td><td>移动支付 mobile payment · 共享经济 sharing economy · 高铁 high-speed rail · 数字经济 digital economy</td></tr>
+<tr><td>人物成就</td><td>被誉为 be known as · 杂交水稻 hybrid rice · 产量 yield · 做出巨大贡献 make great contributions to</td></tr>
+<tr><td>节俗文化</td><td>春节 the Spring Festival · 团圆 reunion · 剪纸 paper-cutting · 象征 symbolize</td></tr>
+<tr><td>教育发展</td><td>高等教育 higher education · 职业教育 vocational education · 终身学习 lifelong learning</td></tr>
+</table>
+<div class="evnote">人物 + 成就 + 数据（"被誉为…研发出…产量提高…"）是翻译最高频句式，务必背熟：known as / developed / can increase … by …</div>
+</div></article>
+
+<article class="item ov" data-cat="real" data-k="翻译预测 2026 景德镇 瓷器 人形机器人 长征精神 新质生产力 人工智能 AI短剧 非遗活化 数字文博 智慧农业 塔克拉玛干 治沙 茶马古道 家训 第一梯队 第二梯队">
+<header><h3><span class="tag p">2026 预测全收录</span>翻译预测 · 第一梯队（5 大必练）+ 第二梯队（6 大高概率）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">完整收录全网多源预测词（一词不删），同时修正了个别译法瑕疵并保留保底提示。<b>第一梯队优先背熟，第二梯队过眼混个眼熟</b>，考场真忘拼写就用「5 秒生词绕行法」兜底。</p>
+<p><b>🔥 第一梯队：多源共识，优先背</b></p>
+<table>
+<tr><th>预测主题</th><th>完整核心词汇（全保留 + 纠偏注释）</th></tr>
+<tr><td><b>1. 景德镇手工瓷业遗存</b><br><span class="note">10+ 来源 · 世遗热点（注：2026.7 申遗成功）</span></td><td>景德镇手工瓷业遗存 <code>Jingdezhen Handicraft Porcelain Industry Sites</code>（或 <code>the Jingdezhen Handmade Porcelain Industry Heritage</code>）· 世界遗产名录 <code>the World Heritage List</code> · 传统制瓷工艺 <code>traditional porcelain-making techniques</code> · 文化遗产 <code>cultural heritage</code> · 丝绸之路 <code>the Silk Road</code> · 文创产业 <code>cultural and creative industries</code> · 让古老文明焕发新生 <code>breathe new vitality into this ancient culture</code></td></tr>
+<tr><td><b>2. 人形机器人</b><br><span class="note">7 来源 · 科技最高频</span></td><td>人形机器人 <code>humanoid robot</code> · 养老护理 <code>elderly care</code> · 危险环境 <code>hazardous environments</code> · 运动控制 <code>motion control</code> · 感知智能 <code>perception intelligence</code> · 高倍电池 <code>high-capacity / high-rate battery</code> · 被寄望于 <code>be expected to</code></td></tr>
+<tr><td><b>3. 长征精神</b><br><span class="note">红色主题 · 胜利 90 周年</span></td><td>长征精神 <code>the Long March spirit</code> · 革命理想 <code>revolutionary ideals</code> · 信念 <code>convictions</code> · 艰苦奋斗 <code>endure hardships</code>（动词）/ <code>hard struggle</code>（名词）· 传承红色基因 <code>inherit the revolutionary bloodline / carry forward revolutionary traditions</code> · 振兴 <code>rejuvenation</code> · 民族复兴 <code>national rejuvenation</code></td></tr>
+<tr><td><b>4. 新质生产力</b><br><span class="note">政策热点</span></td><td>新质生产力 <code>new quality productive forces</code> · 高质量发展 <code>high-quality development</code> · 创新驱动 <code>innovation-driven</code> · 科技自立自强 <code>scientific and technological self-reliance</code> · 战略性新兴产业 <code>strategic emerging industries</code> · 数字经济 <code>digital economy</code></td></tr>
+<tr><td><b>5. 人工智能（含 AI 短剧/日常）</b></td><td>人工智能 <code>artificial intelligence</code> · AI 短剧 <code>AI short dramas</code> · 个性化推荐 <code>personalized recommendation</code> · 沉浸式体验 <code>immersive experience</code> · 颠覆传统行业 <code>disrupt traditional industries</code> · 算法 <code>algorithm</code> · 内容创作 <code>content creation</code></td></tr>
+</table>
+<p style="margin-top:12px"><b>📌 第二梯队：高概率，混眼熟备用</b></p>
+<table>
+<tr><th>主题</th><th>完整核心词汇</th></tr>
+<tr><td><b>非遗活化</b></td><td>非物质文化遗产 <code>intangible cultural heritage</code> · 非遗活化 <code>heritage revitalization / heritage activation</code> · 数字技术 <code>digital technology</code> · 文化认同 <code>cultural identity</code></td></tr>
+<tr><td><b>数字文博</b></td><td>数字博物馆 <code>digital museum</code> · 文物 <code>cultural relics</code> · 线上展览 <code>online exhibition</code> · 沉浸式体验 <code>immersive experience</code></td></tr>
+<tr><td><b>智慧农业</b></td><td>智慧农业 <code>smart agriculture</code> · 精准农业 <code>precision farming</code> · 农业现代化 <code>agricultural modernization</code></td></tr>
+<tr><td><b>塔克拉玛干沙漠治理</b></td><td>塔克拉玛干沙漠 <code>Taklamakan Desert</code> · 荒漠化治理 <code>desertification control</code> · 生态屏障 <code>ecological barrier</code> · 固沙 <code>sand-fixing</code></td></tr>
+<tr><td><b>茶马古道</b></td><td>茶马古道 <code>the Ancient Tea Horse Road</code> · 贸易通道 <code>trade route</code> · 民族交流 <code>ethnic exchange</code> · 文化遗产 <code>cultural heritage</code></td></tr>
+<tr><td><b>中国传统家训</b></td><td>家庭教育 <code>family education</code> · 家训 <code>family motto</code> · 道德准则 <code>moral principles</code> · 孝道 <code>filial piety</code></td></tr>
+</table>
+<p style="margin-top:12px"><b>📋 考前 2 天怎么练（结合零基础时间统筹）</b></p>
+<ul>
+<li><b>今天</b>：第一梯队 5 个主题过一遍核心词汇 + 看参考译文，重点看<b>"怎么把中文长句拆成英文主干"</b>；第二梯队快速刷个眼熟（注意控制总时长，给听力讲座和仔细阅读留足时间）。</li>
+<li><b>明天</b>：挑 1~2 篇限时 25 分钟手写翻译，写完对照参考译文找差距（查漏单复数、时态和没写出的搭配）。</li>
+<li><b>考场</b>：不管考哪个主题，先用<b>六大高频句式 + 长句拆解五招</b>搭骨架，再往里填主题词；遇到生词 5 秒绕行。</li>
+</ul>
+<div class="evnote">预测只是方向参考，多套卷随机抽题可能考到别的主题；但<b>科技 + 传统文化 + 政策热点</b>这三条线的核心词汇高度通用，背了绝不亏。</div>
+</div></article>
+
+<article class="item" data-cat="real" data-k="预测 使用方法 语料卡 不要赌题">
+<header><h3><span class="tag g">用法</span>最后一天怎么用这些预测</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li>给每个高频主题写一张"语料卡"：<b>3 个表达 + 1 个例子</b>，只写中文提示 + 英文关键词，不写整篇。</li>
+<li>作文：只背开头和论证角度，主体靠低撞车框架现场填空。<span class="hl">不要整篇背预测范文</span>，撞车风险高。</li>
+<li>翻译：只背专有名词固定译法和动词搭配，长句临场拆短。</li>
+<li>考试遇到没准备的主题也别慌——框架和表达库是通用的，换个主题词就能写。</li>
+</ol></div></article>
+</section>
+
+<!-- 写作 -->
+<section id="writing" data-cat="writing">
+<h2><span class="n">01</span>写作 · 背框架，不背全文</h2>
+<p class="lead">已把烂大街的开头结尾全部换掉。框架里放的是"少见但准确"的表达，撞车概率低；范文只用来找语感，不要整篇死背。</p>
+
+<article class="item ov" data-cat="writing" data-k="三类题型 议论文 图表 应用文 结构 对比 频率">
+<header><h3><span class="tag">总表</span>写作三类题型 · 结构完全不同</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>题型</th><th>考频</th><th>三段结构</th><th>最容易丢的分</th></tr>
+<tr><td><b>议论文</b>（观点/现象/问题解决）</td><td><b>最高频，重点</b></td><td>引出话题 → 分论点展开 → 总结立场</td><td>跑题、只喊口号无支撑</td></tr>
+<tr><td><b>图表 / 图画描述</b></td><td>较低（大纲明确要求会描述）</td><td>描述图表与趋势 → 分析原因 → 看法/预测</td><td>只描述不分析，或分析离题</td></tr>
+<tr><td><b>书信应用文</b></td><td>偶考</td><td>称呼 → 目的 → 细节 → 落款</td><td>漏称呼落款、语气不对</td></tr>
+</table>
+<div class="evnote">三类里<b>议论文占绝对优先级</b>，图表和应用文属于"知道结构就不慌"。大纲对写作的要求是"能就一般主题发表观点、能描述图表图画、能根据提纲作讨论说明"——三类都覆盖，但不等于同等频率。</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="议论文 三种子类 观点对比 现象分析 问题解决 结构">
+<header><h3><span class="tag g">细分</span>议论文三种子类型的结构差异</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>子类</th><th>识别信号</th><th>开头</th><th>中间</th><th>结尾</th></tr>
+<tr><td><b>观点对比型</b></td><td>Some people think… others argue…</td><td>引出争议，点明双方立场</td><td>分别陈述正反，各 2~3 条理由</td><td>表明自己立场并给理由</td></tr>
+<tr><td><b>现象分析型</b></td><td>Nowadays, … has become…</td><td>描述现象 + 点明重要性</td><td>分析原因（2~3 条）或影响</td><td>总结 + 建议或展望</td></tr>
+<tr><td><b>问题解决型</b></td><td>How to… / The problem of…</td><td>引出问题</td><td>分析问题 + 提出解决方案</td><td>总结 + 呼吁行动</td></tr>
+</table>
+<p class="note"><b>PEEC 展开法</b>（每个分论点都用它撑开）：<b>P</b>oint 提出观点 → <b>E</b>xplain 解释 → <b>E</b>xample 举例 → <b>C</b>onnect 回扣题目。你现有的低撞车框架 A/B 已经内置了这个逻辑，不用另背。</p>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="图表描述 趋势词 上升 下降 波动 平稳 数据句型 读图">
+<header><h3><span class="tag p">补充</span>图表描述型 · 三段结构 + 趋势词</h3><button class="copy">复制</button></header>
+<div class="body">
+<ol>
+<li><b>开头</b>：描述图表主题 + 总体趋势（2 句搞定）</li>
+<li><b>中间</b>：分析原因 2~3 条，用 First / Second / Finally 或 On the one hand… On the other hand</li>
+<li><b>结尾</b>：总结趋势 + 预测未来或提建议</li>
+</ol>
+<p><b>必背趋势词：</b></p>
+<div class="chips">
+<span class="chip"><b>上升</b> increase / rise / climb / surge</span>
+<span class="chip"><b>下降</b> decrease / decline / drop / plummet</span>
+<span class="chip"><b>波动</b> fluctuate / vary</span>
+<span class="chip"><b>平稳</b> remain stable / stay constant</span>
+</div>
+<p class="note" style="margin-top:10px"><b>数据句型</b>：The number of … increased significantly from … to …<br><b>读图</b>：30 秒内抓最关键的趋势变化和极值（最高/最低/变化幅度）。原因段可复用议论文的万能原因句。</p>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="书信 语气 建议信 投诉信 感谢信 邀请信 格式 称呼 落款">
+<header><h3><span class="tag p">补充</span>书信应用文 · 语气与格式</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>四段固定</b>：称呼 → 目的（I am writing to…）→ 细节（2~3 条）→ 期待回复 + 落款。</p>
+<table>
+<tr><th>书信类型</th><th>语气模板</th></tr>
+<tr><td>建议信</td><td>委婉：It would be appreciated if…</td></tr>
+<tr><td>投诉信</td><td>正式：I am writing to express my dissatisfaction with…</td></tr>
+<tr><td>感谢信</td><td>I am writing to express my sincere gratitude for…</td></tr>
+<tr><td>邀请信</td><td>I am writing to invite you to…</td></tr>
+</table>
+<div class="evnote"><b>格式细节别丢分</b>：称呼（Dear Sir or Madam / Dear Professor Smith）、落款（Yours sincerely / Yours truly）、署名。语气不对或漏称呼落款，会被当成没看懂题型。<br><b>标题例外</b>：六级一般不用自己写标题（写对不加分、写错扣分），<span class="hl">但通知类要写 Notice，题目已给标题时也要写</span>。</div>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="一天半 备考计划 考前 压缩 功能句库 限时">
+<header><h3><span class="tag o">压缩版</span>写作备考 · 只剩一天半，这样安排</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">网上常见的"考前 30-45 天打基础 / 15-30 天限时练 / 1-15 天冲刺"三阶段计划，对你<b>完全不适用</b>——你周六就考。压成一天半：</p>
+<table>
+<tr><th>时间</th><th>做什么</th></tr>
+<tr><td><b>今晚</b></td><td>背熟低撞车框架 A + B（默写各 1 遍）→ 记 10 个替换词 → 精读 1 篇范文，拆它的结构</td></tr>
+<tr><td><b>明天</b></td><td><b>限时写 2 篇</b>（各 30 分钟）：一篇现象类、一篇观点类 → 对照范文改，重点看论点清不清、论证够不够</td></tr>
+<tr><td><b>考前</b></td><td>整理自己的功能句库：开头句、过渡句、结尾句各 3~5 个；隔天写 1 篇保持手感即可</td></tr>
+</table>
+<div class="evnote"><b>如果时间只够做一件事</b>：把框架 A + B 默写到能闭眼填。这是唯一能确保"任何题目都能搭出骨架"的动作。</div>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="踩坑 标题 字数 语法错误 模板 卷面 检查">
+<header><h3><span class="tag o">避坑</span>写作五个容易踩的坑</h3><button class="copy">复制</button></header>
+<div class="body">
+<ol>
+<li><b>不要全篇套模板</b>——阅卷老师一眼能看出来。框架用来搭骨架，具体内容用自己的话填。</li>
+<li><b>六级一般不用写标题</b>——写对不加分，写错反而扣。例外：通知类写 Notice、题目已给标题时要写。</li>
+<li><b>字数 150~200 词</b>——低于 150 会扣，超一点通常不扣（阅卷正负 20 词内可接受），但写太多出错概率也高。</li>
+<li><b>语法错误比词汇简单更致命</b>——主谓一致、时态、单复数这些基础一定检查。</li>
+<li><b>段落格式别混用</b>：缩进式（段前空两格、段间不空行）或齐头式（不空格、段间空一行），选一种用到底。</li>
+</ol>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="评分标准 15分制 档次 14分 11分 8分 估分 阅卷">
+<header><h3><span class="tag">提分地图</span>写作 / 翻译怎么打分 · 你的分差在哪</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">写作和翻译都是<b>15 分制五档、总体印象评分</b>，阅卷老师通读全文 30~60 秒给一个档，再换算成报道分（每部分满分 106.5）。</p>
+<table>
+<tr><th>档次（15分制）</th><th>写作描述</th><th>翻译描述</th></tr>
+<tr><td><b>14 分档</b>（13-15）</td><td>切题、表达清楚、文字通顺连贯、基本无语言错误</td><td>准确表达原文、行文流畅、用词贴切、基本无错误</td></tr>
+<tr><td><b>11 分档</b>（10-12）</td><td>切题、表达清楚、文字连贯、有少量语言错误</td><td>基本表达原文、结构较清晰、有少量错误</td></tr>
+<tr><td><b>8 分档</b>（7-9）</td><td>基本切题、表达不够清楚、勉强连贯、错误相当多</td><td>勉强表达原文、勉强连贯、错误相当多</td></tr>
+<tr><td><b>5 分档</b>（4-6）</td><td>基本切题、表达不清、连贯性差、较多严重错误</td><td>仅表达小部分原文、连贯性差、较多严重错误</td></tr>
+<tr><td><b>2 分档</b>（1-3）</td><td>条理不清、思路紊乱、语言支离破碎</td><td>基本没表达出原文意思</td></tr>
+</table>
+<div class="callout" style="border-left-color:var(--a);background:var(--a2);margin-top:12px"><b>对照你自己：</b>上次写译合计 119/213，平均约 59.5/106.5，换算成 15 分制约 <b>8.4 分</b>——处在"8 分档"上限。<span class="hl">差的就是"语言错误相当多"和"表达不够清楚"这两项</span>：少犯语法错、把论证写清楚，就能上 11 分档。这正是低撞车框架 + 专项校对解决的痛点。</div>
+<p class="note"><b>卷面三件事</b>（人工阅卷 30~60 秒一份，印象分真实存在）：字写清楚不必漂亮；分段明确（3 段，段间空一行）；<b>少涂改</b>，写错划一道横线即可，别涂黑团。</p>
+<p class="note">注：网传"2026 起模板超 30% 直接压到低档""逻辑权重 40%"等说法来自培训机构文章，<b>非官方大纲原文</b>，当趋势参考即可，不必当成硬规则。官方可查的是上面这张五档表。</p>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="速览 题型 占比 拿分技巧 写作 15%">
+<header><h3><span class="tag">速览</span>写作 · 题型 / 占分 / 拿分技巧</h3><button class="copy">复制</button></header>
+<div class="body"><table>
+<tr><td><b>题型</b></td><td>现象利弊 · 观点论证 · 谚语警句 · 问题解决 · 应用文 · 图表图画（少见）</td></tr>
+<tr><td><b>占比</b></td><td>占总分 <b>15%</b>（106.5/710），30 分钟，150~200 词</td></tr>
+<tr><td><b>拿分技巧</b></td><td>① 三段式结构清楚，写到 <b>180~200 词</b>（官方下限 150，多写一点更稳，但别超 200）；② 每段 1 个<b>低撞车亮点句</b>；③ 最后 3 分钟只查主谓一致、时态、单复数、拼写</td></tr>
+</table></div></article>
+
+<article class="item ov" data-cat="writing" data-k="写作流程 30分钟 审题 提纲 时间分配 检查">
+<header><h3><span class="tag">流程</span>写作 30 分钟 · 从审题到交卷</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>时间</th><th>动作</th><th>具体做什么</th></tr>
+<tr><td><b>0~3 min</b></td><td>审题定题型</td><td>判断是现象/观点/谚语/应用文，定立场，<b>用中文写 2 个分论点 + 1 个例子</b></td></tr>
+<tr><td><b>3~5 min</b></td><td>选框架</td><td>现象类用框架 A，观点类用框架 B，把分论点填进空格处</td></tr>
+<tr><td><b>5~27 min</b></td><td>写三段</td><td>开头表态 → 主体两段各一理由一例证 → 结尾升华。目标 180~200 词</td></tr>
+<tr><td><b>27~30 min</b></td><td>专项检查</td><td>只查主谓一致、时态、单复数、拼写、字数；不通读重写</td></tr>
+</table>
+<div class="evnote"><b>为什么先写中文提纲</b>：阅卷 30~60 秒一份，结构清楚比句子漂亮更影响印象。中文列点只要 2 分钟，能避免写到一半发现没话说。<span class="hl">最怕的是没提纲直接写，写到第三段发现两个理由重复。</span></div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="审题 题型判断 立场 分论点 跑题 中文提纲">
+<header><h3><span class="tag g">审题</span>3 分钟定生死 · 怎么判断题型和立场</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>第一步：看题目里的信号，判断题型</b></p>
+<table>
+<tr><th>题目长这样</th><th>题型</th><th>用哪个框架</th></tr>
+<tr><td>描述一个社会现象，问原因/影响/利弊</td><td>现象利弊</td><td>框架 A</td></tr>
+<tr><td>给出一句观点或两种对立看法</td><td>观点论证</td><td>框架 B</td></tr>
+<tr><td>给出一句谚语/名言</td><td>谚语类</td><td>框架 B（先解释谚语含义）</td></tr>
+<tr><td>要求写信/通知</td><td>应用文</td><td>建议信框架，注意格式落款</td></tr>
+</table>
+<p><b>第二步：定立场</b>——选一个你能写出两个理由的立场，不是选你最认同的。考场作文求稳不求深刻。</p>
+<p><b>第三步：写下 2 个分论点 + 1 个例子</b>（中文即可）。两个理由要<b>不同维度</b>：一个讲个人、一个讲社会；或一个讲当下、一个讲长远。两个理由说的是一回事，是跑题的常见形式。</p>
+<div class="evnote">谚语题特别提醒：先一句话解释谚语是什么意思，再当观点类写。不解释直接用，容易被判"未切题"。</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="论证展开 举例 因果 对比 让步 卡壳 没话说 应急">
+<header><h3><span class="tag o">救场</span>论证怎么写满 · 卡壳时的四招</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>一个理由写不展开，用这四种方式撑开（任选其一）：</b></p>
+<ol>
+<li><b>因果链</b>：A 导致 B，B 又带来 C。例：online learning saves time → students can review at their own pace → learning becomes more effective.</li>
+<li><b>正反对比</b>：有它怎样、没它怎样。例：with it, people stay connected; without it, relationships fade quietly.</li>
+<li><b>具体举例</b>：一个具体场景就够，不必举名人名言。例：a student preparing for exams can replay a lecture anytime.</li>
+<li><b>让步转折</b>：先承认有局限，再拉回来。例：Admittedly, it has risks. Nevertheless, its benefits are hard to ignore.</li>
+</ol>
+<div class="evnote"><b>完全卡壳时</b>：别硬憋高级句。用中文想清楚这一句要说什么，翻成最简单的英文，<span class="hl">写对 > 写难</span>。字数不够就给其中一个理由再加一个因果链，比重复同一句话强。<br><b>写不完了</b>：立刻收尾写结尾句（The real question is not whether… but how…），三段齐全比字数够更重要。</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="低撞车 框架 现象 利弊 高分 模板 Rarely">
+<header><h3><span class="tag">必背</span>低撞车框架 A · 现象 / 利弊类</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="tpl"><div class="lab">第一段 · 引入 + 表态（倒装开头，撞车率低）</div>
+Rarely has a social topic drawn such divided reactions as <b>______</b>. Some read it as a sign of progress, while others see the costs quietly piling up. My own view is that its gains are real, but only if we keep the downsides in check.</div>
+<div class="tpl"><div class="lab">第二段 · 理由一 + 例证</div>
+The first thing worth noting is that <b>______</b>. This is not the kind of benefit that announces itself; it accumulates in small, practical ways. Consider <b>______</b>, where <b>______</b> — a detail that is easy to miss yet hard to deny.</div>
+<div class="tpl"><div class="lab">第三段 · 理由二 + 建议</div>
+Nor should we ignore <b>______</b>. The catch is that <b>______</b>, and pretending otherwise only makes the problem harder to handle. A more workable approach, then, is to <b>______</b> rather than to reject the trend outright.</div>
+<p class="note">适用：网络学习、低碳生活、志愿服务、手机使用、工作压力、文化传承等社会现象题。<b>Rarely / Nor 两处倒装是全篇最抓眼的地方，写准了很加分。</b></p>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="低撞车 框架 观点 谚语 高分 Ask ten people">
+<header><h3><span class="tag">必背</span>低撞车框架 B · 观点 / 谚语类</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="tpl"><div class="lab">第一段 · 设问引出 + 立场</div>
+Ask ten people about <b>______</b> and you will likely get ten different answers. That disagreement itself is telling: the issue is less about <b>______</b> than about <b>______</b>. I would argue that <b>______</b> still deserves the weight we give it.</div>
+<div class="tpl"><div class="lab">第二段 · 两层论证 + 例证</div>
+One reason is straightforward: <b>______</b>. What is often overlooked, however, is <b>______</b>. Once that is taken into account, the case for <b>______</b> becomes considerably stronger. <b>______</b> offers a telling illustration of this point.</div>
+<div class="tpl"><div class="lab">第三段 · 让步 + 升华</div>
+None of this means <b>______</b> is without limits. Still, when we weigh what it offers against what it asks of us, the balance tips in its favor. The real question, then, is not whether we should <b>______</b>, but how we can do it well.</div>
+<p class="note">适用：坚持、合作、好奇心、责任感、失败的价值、谚语类题目。<b>less about… than about… 和 the balance tips in its favor 比 In conclusion 高级得多。</b></p>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="应用文 建议信 通知 书信 格式 Li Ming">
+<header><h3><span class="tag p">应急</span>应用文 · 建议信框架</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="tpl">Dear <b>______</b>,<br>
+I am writing to offer some suggestions on <b>______</b>. The following advice may be helpful.<br><br>
+First, it is a good idea to <b>______</b>, which will <b>______</b>. Second, you can <b>______</b>. In addition, <b>______</b>.<br><br>
+I hope my advice will be useful. Looking forward to your reply.<br><br>
+Yours sincerely,<br>Li Ming</div>
+<p class="note">应用文考得不多，但一旦出现不能慌。格式 + 三段 + 两条具体建议，基本分就稳了。</p>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="功能句库 反模板 积木块 分类积累 轮换 具体化 方法">
+<header><h3><span class="tag">思路</span>别背整篇模板 · 建自己的功能句库</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">核心思路：<b>不是"背模板→考试填空"，而是建功能句库→考场现场组装</b>。阅卷老师对千篇一律的开头结尾敏感，生硬套作反而更亏。</p>
+<ol>
+<li><b>分类积累"积木块"</b>：笔记分成引出话题 / 表达观点 / 分析原因 / 举例论证 / 让步转折 / 总结展望，每类存 3~5 个不同风格句式。</li>
+<li><b>同一功能备多组，主动轮换</b>：表"重要"除 important，还有 play a pivotal role / be of crucial significance / lay the groundwork for；表"我认为"交替用 From my perspective / It is widely believed that / One could argue that。</li>
+<li><b>中间段是拉开差距的关键</b>：模板感最重就在这里。必须结合题目加入自己的分析和例子——只要不是简单替换主题词，就能大幅减少模板感。</li>
+<li><b>具体化替代套话</b>：把 "we should take measures to…" 改成具体措施，如 "we can start from ourselves, such as saving water and reducing waste in daily life"。</li>
+</ol>
+<div class="evnote"><b>证据边界</b>：网上大量文章说"反模板化改革""模板超30%降档""逻辑权重40%"——<b>这些是培训机构说法，官方大纲里没有</b>。可查的官方标准只有那张五档表。"功能句库"这个方法有价值（避免千篇一律），但别被那些具体数字吓住。</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="功能句库 议论文 开头 中间 结尾 万能搭配 具体化">
+<header><h3><span class="tag g">句库</span>议论文功能句 · 开头 / 展开 / 收束</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>开头段 · 引出话题（选 1，别总用同一句）</b></p>
+<ul>
+<li>There is a growing consensus that ___. I strongly agree, for it serves as a guiding principle for our decisions.</li>
+<li>In contemporary society, the phenomenon of ___ has triggered heated discussion. From my perspective, we should treat it rationally.</li>
+<li>It is often when we are confronted with ___ that the value of ___ becomes most apparent.</li>
+<li>While ___ has gained considerable traction, I am inclined to believe that ___, primarily because ___.</li>
+</ul>
+<p><b>中间段 · 展开论证（最不能模板化的部分）</b></p>
+<ul>
+<li><b>分析价值</b>：The significance of ___ extends beyond ___. By enabling individuals to ___, it lays the groundwork for ___.</li>
+<li><b>分析局限</b>：Beneficial as ___ may be, its advantages should not be taken for granted. Should individuals ___, they may find themselves ___ rather than ___.</li>
+<li><b>辩证讨论</b>：While ___ has expanded the boundaries of what we can achieve, its promise should not obscure the risks associated with ___. What matters most is whether we can harness its potential without compromising ___.</li>
+<li><b>举例过渡</b>（不必每次都写 For example）：A case in point is that those who ___ tend to ___.</li>
+</ul>
+<p><b>结尾段 · 收束（一篇挑 1~2 处复杂句即可）</b></p>
+<ul>
+<li>Weighing both sides, I am convinced that ___. Only in this way can we ___.</li>
+<li>The key is not blind imitation, but the practical application of ___.</li>
+<li>It is high time that we translated awareness into action, striking a balance between ___ and ___.</li>
+</ul>
+<p><b>万能搭配（背了直接写）</b></p>
+<div class="chips">
+<span class="chip">weigh evidence 权衡证据</span><span class="chip">lay the groundwork for 奠定基础</span>
+<span class="chip">strike a balance between 取得平衡</span><span class="chip">translate awareness into action 化为行动</span>
+<span class="chip">question assumptions 质疑假设</span><span class="chip">take…for granted 想当然</span>
+<span class="chip">harness its potential 发挥潜力</span>
+</div>
+<div class="evnote">这篇里已有的"低撞车框架 A/B"和这些句子是同一套逻辑，别重复背。挑你读着顺口的 2~3 句内化成自己的，比囤一堆句子强。</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="功能句库 图表 书信 数据描述 趋势 语气 格式">
+<header><h3><span class="tag p">句库</span>图表 + 书信功能句</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>图表 · 开头描述趋势（选 1）</b></p>
+<ul>
+<li>As is revealed in the chart, the number / percentage of ___ has experienced a dramatic increase from ___ to ___.</li>
+<li>The chart depicts the changes in ___ from ___ to ___. It is evident that a striking trend can be observed in the data.</li>
+</ul>
+<p><b>图表 · 中间数据与原因</b></p>
+<ul>
+<li>The figure for ___ rose sharply from ___ to ___. / Among all categories, ___ ranks first at ___, followed by ___.</li>
+<li>There are several factors accounting for this phenomenon. To begin with, ___. What is more, ___. Additionally, ___.</li>
+</ul>
+<p><b>图表 · 结尾预测</b></p>
+<ul>
+<li>In conclusion, the data clearly reflects ___. We can predict that this trend will continue in the coming years.</li>
+</ul>
+<p><b>书信 · 格式（固定要求，不算模板化，不能省）</b></p>
+<ul>
+<li>称呼：Dear Sir or Madam, / Dear Mr. Smith,</li>
+<li>落款：Yours sincerely,（知姓名）/ Yours faithfully,（不知姓名）；署名 Li Ming</li>
+</ul>
+<p><b>书信 · 开头按类型选 1</b></p>
+<ul>
+<li>建议信：I am writing to offer some suggestions concerning ___, which I believe could be beneficial to ___.</li>
+<li>投诉信：I am writing to express my dissatisfaction with ___.</li>
+<li>感谢信：I am writing to express my sincere gratitude for ___.</li>
+<li>申请信：I am writing to apply for ___. I believe my qualifications amply fit me for this position.</li>
+</ul>
+<p><b>书信 · 中间与收尾</b></p>
+<ul>
+<li>To begin with, I would like to ___. What is more, ___. Finally, ___.</li>
+<li>Thank you for considering my suggestions. I am looking forward to your reply.</li>
+</ul>
+<div class="evnote">书信的格式是硬要求，不算"模板化"；避免模板感靠的是<b>正文内容具体、语气自然</b>，不是把格式也省掉。</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="低撞车 高分句 倒装 虚拟 对比 14句 高分句型">
+<header><h3><span class="tag g">加分页</span>14 个低撞车高分句（一篇用 2 条就够）</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>位置</th><th>句式</th><th>例句</th></tr>
+<tr><td>开头</td><td>Rarely has … drawn such divided reactions as …</td><td>Rarely has a topic drawn such divided reactions as online learning.</td></tr>
+<tr><td>开头</td><td>The debate over … is less about … than about …</td><td>The debate is less about cost than about values.</td></tr>
+<tr><td>开头</td><td>Behind the apparent simplicity of … lies …</td><td>Behind the apparent simplicity of the question lies a real dilemma.</td></tr>
+<tr><td>开头</td><td>Ask ten people about … and you will get ten answers.</td><td>Ask ten people about success and you will get ten answers.</td></tr>
+<tr><td>论证</td><td>What tends to be missed is …</td><td>What tends to be missed is the long-term cost.</td></tr>
+<tr><td>论证</td><td>Nor should we overlook the fact that …</td><td>Nor should we overlook the fact that time is limited.</td></tr>
+<tr><td>论证</td><td>A closer look at … reveals that …</td><td>A closer look at the data reveals that the trend is real.</td></tr>
+<tr><td>论证</td><td>This is not to say that …; rather, …</td><td>This is not to say that it is useless; rather, it has limits.</td></tr>
+<tr><td>论证</td><td>The same logic applies to …</td><td>The same logic applies to environmental protection.</td></tr>
+<tr><td>论证</td><td>… offers a telling illustration of this.</td><td>The story of a young designer offers a telling illustration of this.</td></tr>
+<tr><td>结尾</td><td>The real question is not whether … but how …</td><td>The real question is not whether to change, but how to change well.</td></tr>
+<tr><td>结尾</td><td>Unless we act now, the cost will be paid later.</td><td>Unless we act now, the cost will be paid by the next generation.</td></tr>
+<tr><td>结尾</td><td>A more promising path lies in …</td><td>A more promising path lies in combining the two approaches.</td></tr>
+<tr><td>进阶</td><td>Were we to ignore this trend, we would pay for it.</td><td>Were we to ignore the trend, we would pay for it sooner or later.</td></tr>
+</table>
+<p class="note">全是阅卷老师少见但语法干净的句子。<b>写不准就别用</b>——一篇用 1~2 条即可，写错比不用更亏。</p>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="撞车句 改写 对照 烂大街 模板 Nowadays With the development">
+<header><h3><span class="tag o">避撞车</span>烂大街句 → 低撞车改写</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>别再写（阅卷疲劳）</th><th>改写成</th></tr>
+<tr><td>Nowadays, … has become a common phenomenon.</td><td>Rarely has … drawn as much attention as it does today.</td></tr>
+<tr><td>With the development of society, …</td><td>As the pace of life quickens, …</td></tr>
+<tr><td>There is no denying that …</td><td>Few would dispute that … / It is hard to argue against the fact that …</td></tr>
+<tr><td>As far as I am concerned, …</td><td>My own take on this is that …</td></tr>
+<tr><td>In my opinion, …</td><td>The way I see it, …</td></tr>
+<tr><td>For one thing … For another …</td><td>The first consideration is …; a second, less obvious one is …</td></tr>
+<tr><td>Take … as an example.</td><td>Consider the case of … / … offers a telling illustration.</td></tr>
+<tr><td>Only in this way can we …</td><td>Only by doing so do we stand a chance of …</td></tr>
+<tr><td>In conclusion, …</td><td>When all is said and done, … / The balance of the argument favors …</td></tr>
+<tr><td>It is widely acknowledged that …</td><td>We tend to take it for granted that …</td></tr>
+</table>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="替换词 高级词汇 important good think show help">
+<header><h3><span class="tag g">加分页</span>替换词：把小学词汇换掉</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>普通</th><th>升级</th><th>普通</th><th>升级</th></tr>
+<tr><td>important</td><td>vital / crucial / indispensable</td><td>good</td><td>beneficial / favorable</td></tr>
+<tr><td>many</td><td>numerous / a host of</td><td>bad</td><td>detrimental / adverse</td></tr>
+<tr><td>think</td><td>maintain / argue / contend</td><td>help</td><td>facilitate / contribute to</td></tr>
+<tr><td>show</td><td>demonstrate / reveal / indicate</td><td>more and more</td><td>increasingly</td></tr>
+<tr><td>because</td><td>due to the fact that / in that</td><td>so</td><td>therefore / consequently</td></tr>
+<tr><td>use</td><td>utilize / employ / adopt</td><td>enough</td><td>sufficient / adequate</td></tr>
+<tr><td>obvious</td><td>evident / apparent</td><td>problem</td><td>issue / challenge</td></tr>
+<tr><td>method</td><td>approach / means</td><td>change</td><td>transform / alter</td></tr>
+<tr><td>about</td><td>approximately / roughly</td><td>now</td><td>currently / presently</td></tr>
+<tr><td>job</td><td>occupation / profession</td><td>buy</td><td>purchase</td></tr>
+</table>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="范文 在线学习 现象类 online learning">
+<header><h3><span class="tag p">范文</span>The Popularity of Online Learning</h3><button class="copy">复制</button></header>
+<div class="body"><div class="essay"><div class="title">The Popularity of Online Learning</div>
+Nowadays, online learning has become increasingly popular among college students. While some people regard it as a flexible way to study, others worry that it weakens face-to-face communication. From my perspective, its advantages outweigh its disadvantages.<br><br>
+To begin with, online courses provide us with convenient access to high-quality resources. We can attend lectures given by excellent teachers at any time and review them whenever necessary. A good case in point is that many students use online platforms to prepare for exams, which clearly shows how flexible this mode can be.<br><br>
+Moreover, online learning helps us develop self-discipline and independent thinking. Without a teacher watching over us all the time, we have to manage our own time and set clear goals. Therefore, it is advisable that we should combine online resources with classroom learning. Only in this way can we make the most of this trend.<div class="cn">约 178 词 · 现象类 · 可把主题词换成 shared bikes / volunteer work / mobile payment</div></div></div></article>
+
+<article class="item" data-cat="writing" data-k="范文 坚持 perseverance 观点类">
+<header><h3><span class="tag p">范文</span>The Importance of Perseverance</h3><button class="copy">复制</button></header>
+<div class="body"><div class="essay"><div class="title">The Importance of Perseverance</div>
+When it comes to success, opinions vary from person to person. Some people believe talent matters most, while others emphasize good luck. As far as I am concerned, perseverance plays an indispensable role in achieving our goals.<br><br>
+There are several reasons accounting for my view. For one thing, every worthwhile goal requires sustained effort. Take language learning as an example, it is not a single exam but daily practice that finally makes progress possible. For another, perseverance helps us deal with failure. When we meet setbacks, it is the willingness to try again that turns difficulties into experience.<br><br>
+In conclusion, talent and luck may open a door, but it is perseverance that keeps us moving forward. It is this quality that makes long-term achievement possible. Hence, we are supposed to hold on to our goals even when the road ahead seems tough.<div class="cn">约 172 词 · 观点类 · 可换成 cooperation / curiosity / responsibility</div></div></div></article>
+
+<article class="item" data-cat="writing" data-k="范文 低碳 环保 low-carbon">
+<header><h3><span class="tag p">范文</span>Living a Low-carbon Life</h3><button class="copy">复制</button></header>
+<div class="body"><div class="essay"><div class="title">Living a Low-carbon Life</div>
+Nowadays, environmental protection has become a shared concern around the world. While some people think individual efforts are too small to matter, I firmly believe that a low-carbon lifestyle can make a real difference.<br><br>
+To begin with, small daily choices can reduce waste significantly. Taking public transport, reusing water and avoiding disposable plastics are all practical steps. There is no denying that if millions of people make the same choice, the total effect will be remarkable. A good case in point is the growing popularity of shared bikes in many cities.<br><br>
+Moreover, a low-carbon life encourages us to reflect on our values. It reminds us that convenience should not be achieved at the cost of our planet. Therefore, it is advisable that we should start with simple actions around us. Only in this way can we leave a cleaner world for the next generation.<div class="cn">约 176 词 · 现象类 · 环保、节约、绿色校园通用</div></div></div></article>
+
+<article class="item" data-cat="writing" data-k="范文 建议信 应用文 suggestion">
+<header><h3><span class="tag p">范文</span>应用文 · 建议信</h3><button class="copy">复制</button></header>
+<div class="body"><div class="essay">Dear Li Hua,<br><br>
+I am writing to offer some suggestions on how to improve your English speaking ability. The following advice may be helpful.<br><br>
+First, it is a good idea to read aloud for fifteen minutes every morning, which will build up your confidence. Second, you can join an English corner to talk with others. In addition, watching English videos with subtitles can expose you to natural expressions. Don't be afraid of making mistakes, for they are part of learning.<br><br>
+I hope my advice will be useful. Looking forward to your progress.<br><br>
+Yours sincerely,<br>Wang Ming<div class="cn">约 122 词 · 把主题换成 exam anxiety / job interview 即可复用</div></div></div></article>
+
+<article class="item" data-cat="writing" data-k="范文 AI与独立思考 人工智能 创造力 双刃剑 预测 artificial intelligence independent thinking">
+<header><h3><span class="tag p">热点范文</span>AI and Independent Thinking（含语法精修 + 结构拆解）</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="essay"><div class="title">AI and Independent Thinking</div>
+In the contemporary digital era, artificial intelligence has become an indispensable tool in college students' study and daily life, bringing unprecedented convenience to information searching, essay writing and problem-solving. However, it is of great necessity for us to maintain independent thinking while making full use of AI technologies.<br><br>
+AI can greatly improve learning efficiency by helping us collect materials, polish our writing and answer academic questions quickly. Nevertheless, over-reliance on AI will gradually weaken our critical thinking and analytical abilities, making us reluctant to think independently and causing us to lose the ability to explore knowledge on our own. What is worse, blind trust in AI's answers may lead to a lack of logical thinking and creative ideas.<br><br>
+Therefore, we should regard AI as a helpful assistant instead of a replacement for our mind. We need to verify information carefully, form our own viewpoints and think deeply before making judgments. In conclusion, AI is a double-edged sword. Only by balancing technology application and independent thinking can we become thoughtful learners and embrace a better academic future.
+<div class="cn">约 184 词 · 科技/工具利弊万能范文 · 已修正网传原稿 3 处语法瑕疵（polish languages→polish our writing；lazy to think→reluctant/too lazy to think；书面语去缩写 What's→What is）</div></div>
+<p><b>📌 三段式骨架拆解（考到"AI与创造力 / AI与学习效率"只换第二段论据即可）：</b></p>
+<ul>
+<li><b>第一段（背景 + 观点）</b>：AI 已渗透学习生活带来便利 → 转折点明必须保持独立思考</li>
+<li><b>第二段（正反论证：先扬后抑）</b>：一句话肯定 AI 提效（让步）→ <code>Nevertheless</code> 转折批过度依赖削弱批判性思维（重点）→ <code>What is worse</code> 递进指出盲信导致缺乏逻辑与创新</li>
+<li><b>第三段（建议 + 倒装收束）</b>：把 AI 当助手而非替代品 → 核实信息、独立判断 → <code>Only by balancing… can we…</code> 倒装升华</li>
+</ul>
+<p style="margin-top:10px"><b>🔑 必背高分表达（全保留）</b></p>
+<div class="chips">
+<span class="chip"><b>不可或缺的工具</b> indispensable tool</span>
+<span class="chip"><b>前所未有的便利</b> unprecedented convenience</span>
+<span class="chip"><b>至关重要</b> it is of great necessity (或 vital) for us to…</span>
+<span class="chip"><b>过度依赖</b> over-reliance on…</span>
+<span class="chip"><b>批判性思维与分析能力</b> critical thinking and analytical abilities</span>
+<span class="chip"><b>盲目信任</b> blind trust in…</span>
+<span class="chip"><b>双刃剑</b> a double-edged sword</span>
+<span class="chip"><b>只有平衡…才能…</b> Only by balancing… can we…</span>
+</div>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="迁移 句型 模板 双刃剑 短视频 线上教育 社交媒体 终身学习 Only by balancing over-reliance">
+<header><h3><span class="tag g">跨题迁移</span>"科技/工具双刃剑"逐句迁移表（短视频 / 社媒 / 网课通吃）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">把上面 AI 范文拆成<b>可跨话题组装的 7 个积木句</b>。考到任何"新兴事物利弊 / 合理使用"题都能直接套：</p>
+<table>
+<tr><th>段落位置</th><th>可迁移句型骨架</th><th>换话题填词示例</th></tr>
+<tr><td><b>开头·引背景</b></td><td><code>In the contemporary digital era, ___ has become an indispensable part of college students' study and daily life, bringing unprecedented convenience to ___.</code></td><td>短视频：<code>short videos</code> → <code>information and entertainment</code>（注意加 and）<br>线上教育：<code>online education</code> → <code>learning accessibility</code><br>社交媒体：<code>social media</code> → <code>daily communication</code></td></tr>
+<tr><td><b>开头·亮观点</b></td><td><code>However, it is of great necessity (或 vital) for us to ___ while making full use of ___.</code></td><td>理性使用社媒：<code>protect real-world relationships</code> + <code>online platforms</code></td></tr>
+<tr><td><b>中间·先让步</b></td><td><code>___ can greatly improve/enrich ___ by helping us ___.</code></td><td>终身学习：<code>Lifelong learning</code> → <code>career prospects</code> → <code>stay updated</code><br>文化传承：<code>Cultural inheritance</code> → <code>spiritual life</code> → <code>connect with our roots</code></td></tr>
+<tr><td><b>中间·转折批痛点</b></td><td><code>Nevertheless, over-reliance on ___ will gradually weaken our ___.</code></td><td>短视频：<code>short videos</code> → <code>attention span and self-discipline</code>（专注力与自律）</td></tr>
+<tr><td><b>中间·递进加深</b></td><td><code>What is worse, blind trust in (或 excessive indulgence in) ___ may lead to a lack of ___.</code></td><td>算法推荐：<code>algorithm recommendations</code> → <code>diverse perspectives</code>（多元视角）</td></tr>
+<tr><td><b>结尾·给定位</b></td><td><code>Therefore, we should regard ___ as a helpful assistant instead of a replacement for ___.</code></td><td>网课/工具类通吃：<code>online courses</code> → <code>active thinking / face-to-face discussion</code></td></tr>
+<tr><td><b>结尾·倒装收尾</b></td><td><code>Only by balancing ___ and ___ can we become ___ and embrace a better ___.</code></td><td>平衡对立面：<code>AI &amp; independent thinking</code> ｜ <code>convenience &amp; well-being</code> ｜ <code>technology &amp; tradition</code></td></tr>
+</table>
+<div class="evnote"><b>⚡ 两条关键提醒（决定拿 10 分还是 13 分）：</b><br>
+① <b>联动换词铁律</b>：不能只换主语不换后果！比如考"短视频"，不能照抄 weaken our critical thinking，要联动换成 <code>weaken our attention span and self-discipline</code>，论据才贴题。<br>
+② <b>防全网撞车微调</b>：这篇 AI 范文全网刷屏，考场若真考 AI，<b>保留中间段好写的逻辑，把开头第一句或结尾 <code>AI is a double-edged sword</code> 换成前面教的低撞车句</b>（如开头用 <code>Rarely has a tool drawn such divided reactions as AI</code>，或把双刃剑换成 <code>While AI expands what we can do, it cannot do our thinking for us</code>），立刻从模板卷里跳出来！</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="范文 终身学习 个人 社会 递进 职业准备 lifelong learning adaptability">
+<header><h3><span class="tag p">热点范文</span>The Significance of Lifelong Learning（个人→社会递进型）</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="essay"><div class="title">The Significance of Lifelong Learning</div>
+In today's rapidly evolving world, the concept of lifelong learning has become increasingly significant. It is no longer sufficient to rely solely on the education received during one's formal schooling years. The advancement of technology, the emergence of new industries, and the constant shift in global dynamics necessitate a continuous pursuit of knowledge and skills.<br><br>
+Lifelong learning fosters personal growth and adaptability. It enables individuals to stay updated with the latest trends and developments in their fields, making them more competitive in the job market. Moreover, it cultivates a mindset of curiosity and openness, encouraging individuals to explore new areas of interest and broaden their horizons.<br><br>
+On a societal level, lifelong learning contributes to a more innovative and resilient workforce. It prepares individuals to tackle complex challenges and drive progress in various sectors. Ultimately, the commitment to lifelong learning is a testament to the human spirit's capacity for continuous improvement and evolution.
+<div class="cn">约 152 词 · "个人→社会"双层递进 · 可迁移至 career preparation / reading habits / innovation / self-improvement</div></div>
+<div class="evnote"><b>⚠️ 字数与反空洞补丁（必看）</b>：原稿仅 <b>152 词</b>，紧贴 150 词扣分红线，且全文偏抽象无具体案例。考场建议在第二段末尾<b>补一句具体微案例（+16 词 → 约 168 词更稳）</b>：<br><code>For instance, employees who actively master new digital tools can adapt smoothly when industries shift.</code></div>
+<p><b>📌 三段式结构拆解（适合一切"品质/习惯/能力重要性"正面话题）：</b></p>
+<ul>
+<li><b>第一段（背景 + 观点）</b>：快速变化的时代 → 仅靠学校教育已不够 → 科技与产业剧变要求持续学习</li>
+<li><b>第二段（个人层面）</b>：提升成长与适应力 → 紧跟行业趋势保持职场竞争力 + 培养好奇心拓宽视野</li>
+<li><b>第三段（社会层面 + 升华）</b>：造就创新有韧性的劳动力以应对复杂挑战 → <code>Ultimately… is a testament to…</code> 升华至人类自我进化精神</li>
+</ul>
+<p style="margin-top:10px"><b>🔑 必背高分表达（全保留）</b></p>
+<div class="chips">
+<span class="chip"><b>仅靠…已不够</b> It is no longer sufficient to rely solely on…</span>
+<span class="chip"><b>要求持续追求…</b> necessitate a continuous pursuit of…（单数主语加 s）</span>
+<span class="chip"><b>紧跟最新趋势</b> stay updated with the latest trends</span>
+<span class="chip"><b>培养好奇开放心态</b> cultivate a mindset of curiosity and openness</span>
+<span class="chip"><b>拓宽视野</b> broaden one's horizons</span>
+<span class="chip"><b>创新有韧性的劳动力</b> a more innovative and resilient workforce</span>
+<span class="chip"><b>应对复杂挑战</b> tackle complex challenges</span>
+<span class="chip"><b>是…的证明</b> is a testament to…</span>
+</div>
+</div></article>
+
+<article class="item" data-cat="writing" data-k="范文 传统文化 文化传承 数字化 国潮 非遗 故宫文创 对策并列 Guochao China-chic">
+<header><h3><span class="tag p">热点范文</span>Traditional Culture in the Digital Age（双对策 + 具体案例型）</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="essay"><div class="title">Traditional Culture in the Digital Age</div>
+With the rapid development of digital technology, traditional culture is facing both unprecedented opportunities and severe challenges. Some people worry that digitalization may dilute the essence of traditional culture, while others believe it is a powerful tool for its inheritance and innovation. From my perspective, traditional culture can thrive in the digital age only by combining solid inheritance with bold innovation.<br><br>
+First and foremost, digital platforms have greatly expanded the reach of traditional culture. Short videos, live streams and digital museums break geographical and temporal limits, allowing young people to access ancient art forms like calligraphy, opera and folk crafts easily. For example, many intangible cultural heritage inheritors now gain millions of followers by showcasing their skills online, making traditional culture far more accessible than before. Moreover, innovative integration of traditional elements into modern life injects new vitality into old culture. The rise of Guochao (China-chic) products, which combine traditional patterns with modern design, proves that tradition can be both fashionable and practical. Admittedly, we should avoid over-commercialization that may distort cultural values, but this does not negate the positive role of digitalization.<br><br>
+In conclusion, inheritance lays the foundation while innovation provides the impetus for cultural development. Only by embracing both can traditional culture endure and shine in the contemporary era.
+<div class="cn">约 208 词 · "问题 + 两个对策并列 + 让步" · 含非遗直播与国潮双案例（若考场写字慢，第二段两个例子二选一即可控制在 180 词黄金区间）</div></div>
+<p><b>📌 三段式结构拆解（文化类 / 社会治理类首选架构）：</b></p>
+<ul>
+<li><b>第一段（背景 + 争议 + 观点）</b>：数字化带来机遇与挑战 → 有人怕稀释精髓，有人看重赋能 → 亮立场：扎实传承 + 大胆创新缺一不可</li>
+<li><b>第二段（两对策并列 + 让步防杠）</b>：① 数字平台打破时空限制（案例：非遗传承人直播涨粉百万）→ ② 传统元素融入现代生活（案例：国潮设计兼具时尚实用）→ <code>Admittedly</code> 让步提醒防过度商业化</li>
+<li><b>第三段（对仗总结 + 倒装收束）</b>：传承筑基、创新赋能 → <code>Only by embracing both can…</code> 倒装收尾</li>
+</ul>
+<p style="margin-top:10px"><b>🔑 必背高分表达（全保留）</b></p>
+<div class="chips">
+<span class="chip"><b>机遇与严峻挑战并存</b> face both unprecedented opportunities and severe challenges</span>
+<span class="chip"><b>稀释…的精髓</b> dilute the essence of…</span>
+<span class="chip"><b>在数字时代蓬勃发展</b> thrive in the digital age</span>
+<span class="chip"><b>打破时空限制</b> break geographical and temporal limits</span>
+<span class="chip"><b>非遗传承人</b> intangible cultural heritage inheritors</span>
+<span class="chip"><b>注入新活力</b> inject new vitality into…</span>
+<span class="chip"><b>国潮</b> Guochao (China-chic)</span>
+<span class="chip"><b>过度商业化</b> over-commercialization</span>
+<span class="chip"><b>否定…的积极作用</b> negate the positive role of…</span>
+<span class="chip"><b>传承筑基，创新赋能</b> inheritance lays the foundation while innovation provides the impetus</span>
+</div>
+</div></article>
+
+<article class="item ov" data-cat="writing" data-k="三篇范文 横向对比 骨架 对照 反模板 具体案例 故宫文创 议论文矩阵">
+<header><h3><span class="tag g">考场总控</span>三大预测范文骨架对照 + 反模板具体案例句</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">这三篇刚好覆盖六级议论文<b>三大核心逻辑</b>：<b>科技工具利弊（正反先扬后抑）</b>、<b>个人品质成长（个人→社会递进）</b>、<b>文化社会议题（双对策+让步）</b>。考场抽到任何题，先选匹配的一列搭骨架：</p>
+<table>
+<tr><th>功能位置</th><th>① AI 篇（利弊权衡型）</th><th>② 终身学习篇（价值递进型）</th><th>③ 传统文化篇（对策解决型）</th></tr>
+<tr><td><b>开头背景</b></td><td><code>In the contemporary digital era, ___ has become an indispensable…</code></td><td><code>In today's rapidly evolving world, the concept of ___ has become…</code></td><td><code>With the rapid development of ___, ___ is facing both unprecedented opportunities and severe challenges.</code></td></tr>
+<tr><td><b>引出观点</b></td><td><code>However, it is of great necessity (vital) for us to…</code></td><td><code>The advancement of… necessitate(s) a continuous pursuit of…</code></td><td><code>From my perspective, ___ can thrive only by combining ___ with ___.</code></td></tr>
+<tr><td><b>中间推进/让步</b></td><td><code>___ can greatly improve… Nevertheless, over-reliance on…</code></td><td><code>___ fosters personal growth… Moreover, … / On a societal level, …</code></td><td><code>First and foremost, … Moreover, … Admittedly, we should avoid…</code></td></tr>
+<tr><td><b>结尾升华</b></td><td><code>Only by balancing ___ and ___ can we…</code></td><td><code>Ultimately, the commitment to ___ is a testament to…</code></td><td><code>Only by embracing both can ___ endure and shine in the contemporary era.</code></td></tr>
+</table>
+<div class="evnote"><b>⚠️ 反模板化·具体案例怎么写才安全拿高分？</b><br>
+纯模板只会喊口号"我们要保护传统文化"，塞<b>1 句具体案例</b>就能拉开档次！但<b>辩证避坑：考场千万别硬编或死记未经核实的精确年份销售额</b>（如网传"故宫文创2025年突破15亿元"——实际早在 2017 年就已破 15 亿，编错年份或凑数字很假）。<b>写清"具体载体 + 实际效果"远比编数字地道安全</b>，直接背下面这句故宫文创万能英文例句：<br>
+<code>A telling example is the Palace Museum's creative products, which blend cultural relic elements into daily items like calendars and bookmarks, winning wide popularity among young consumers.</code></div>
+</div></article>
+</section>
+
+<!-- 翻译 -->
+<section id="translation" data-cat="translation">
+<h2><span class="n">02</span>翻译 · 表达库与万能句式</h2>
+<p class="lead">翻译看的是"意思传达到 + 句子通顺"。不会的生词绕过去，写满比写漂亮重要得多。</p>
+
+<article class="item ov" data-cat="translation" data-k="速览 题型 占比 拿分技巧 翻译 15%">
+<header><h3><span class="tag">速览</span>翻译 · 题型 / 占分 / 拿分技巧</h3><button class="copy">复制</button></header>
+<div class="body"><table>
+<tr><td><b>题型</b></td><td>段落汉译英，1 段 180~200 汉字，主题多为历史文化、社会发展、经济科技、教育民俗</td></tr>
+<tr><td><b>占比</b></td><td>占总分 <b>15%</b>（106.5/710），25 分钟</td></tr>
+<tr><td><b>拿分技巧</b></td><td>① 长句拆短、主干优先；② 文化负载词用简短释义，<b>绝不空句</b>；③ 时态统一，译后对照参考译文记表达</td></tr>
+</table></div></article>
+
+<article class="item" data-cat="translation" data-k="万能搭配 跨题材 发展 提高 重要 影响 背了就能用">
+<header><h3><span class="tag">必背</span>跨题材万能搭配 · 考什么都能用</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>类别</th><th>表达</th></tr>
+<tr><td rowspan="5"><b>发展</b></td><td>快速发展 develop rapidly</td></tr>
+<tr><td>蓬勃发展 flourish / thrive</td></tr>
+<tr><td>促进经济发展 promote economic development</td></tr>
+<tr><td>推动可持续发展 promote sustainable development</td></tr>
+<tr><td>高质量发展 high-quality development</td></tr>
+<tr><td rowspan="3"><b>提高 / 改善</b></td><td>提高生产效率 improve productivity</td></tr>
+<tr><td>提高服务质量 improve the quality of services</td></tr>
+<tr><td>改善生活条件 improve living conditions</td></tr>
+<tr><td rowspan="3"><b>重要 / 影响</b></td><td>对……产生深远影响 have a profound impact on …</td></tr>
+<tr><td>发挥重要作用 play a vital / important role in …</td></tr>
+<tr><td>是……的重要组成部分 be a vital component of …</td></tr>
+</table>
+<div class="evnote">这些搭配跨题材通用， Chinese culture、科技、社会发展都套得上。和下面六大句式一起背，翻译基本骨架就有了。</div>
+</div></article>
+
+<article class="item ov" data-cat="translation" data-k="六大高频句式 真题例句 使成为 近年来 随着 不仅 之一 自古以来">
+<header><h3><span class="tag g">重点</span>六大高频句式 · 附真题例句</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">据培训机构对 33 篇真题的统计整理，<b>出现次数是机构统计、非官方数据</b>，用途是告诉你哪些句式最值得优先背。</p>
+<ol>
+<li><b>……成为……（统计约 10 套）</b>：<code>make … one of … / enable … to become …</code><br>
+真题：使中国成为世界上少数几个独立拥有全球卫星导航系统的国家之一。<br>
+→ …making China one of the few countries in the world with an independent global satellite navigation system.<br>
+真题：杨利伟成为第一个飞入太空的中国宇航员。<br>
+→ …enabling Yang Liwei to become the first Chinese astronaut sent into space.</li>
+<li><b>近年来……（约 8 套）</b>：<code>In recent years, 主句用现在完成时</code><br>
+真题：近年来，中国无人机产业蓬勃发展。<br>
+→ In recent years, China's drone industry has witnessed vigorous development.<br>
+<span class="tag o">易错</span> 是 <b>has witnessed</b>，不是 witnessed。原译文用 vigorous prosperity 搭配偏怪，改为 vigorous development 更地道。</li>
+<li><b>随着……（约 7 套）</b>：<code>With the development of + 名词, 主句</code> / <code>As + 句子, 主句</code><br>
+例：With the development of the economy, people's lifestyles have changed a lot.</li>
+<li><b>不仅……而且……（约 5 套）</b>：基础 <code>not only … but also …</code>（前后接同类成分）；倒装 <code>Not only does it …, but it also …</code>；简洁 <code>… as well as …</code><br>
+真题：卢沟桥不仅以其美学特征闻名于世，还被公认为石桥建筑史上的一座丰碑。<br>
+→ Lugou Bridge is not only well-known for its aesthetic features but also recognized as a monument in the architectural history of stone bridges.<br>
+<span class="tag o">易错</span> not only 放句首时，be 动词或助动词要提到主语前。</li>
+<li><b>……是……之一（约 5 套）</b>：<code>主语 + be + one of the + 最高级 + 名词复数</code><br>
+真题：……也是世界上规模最大的深水港之一。<br>
+→ …and one of the largest deep-water ports in the world.<br>
+<span class="tag o">易错</span> one of 后名词<b>一定用复数</b>。</li>
+<li><b>自古以来……（约 4 套）</b>：<code>Since ancient times, 主句用现在完成时</code></li>
+</ol>
+</div></article>
+
+<article class="item" data-cat="translation" data-k="长句拆解 五招 三问 被动 定语从句 with短语 分词 形式主语 there be 强调句 倒装 兜底">
+<header><h3><span class="tag g">方法</span>长句拆解五招 · 考场现套（十大句型去重精简版）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p>遇到中文长句或无主句，依次看这五类信号词对号入座（不用另背十条重复句型）：</p>
+<ol>
+<li><b>有"被 / 据 / 人们认为"？</b> → 被动句 <code>It is reported / believed / regarded as …</code><br>例：这条铁路被认为是奇迹。→ This railway is regarded as a wonder.</li>
+<li><b>"……的"定语超过四五个字？</b> → 定语从句 <code>名词 + , which / who / that + …</code><br>例：成都是一座以美食闻名的旅游城市。→ Chengdu, which is famous for its delicious food, is a tourist city.</li>
+<li><b>开头是"随着 / 位于 / 有着"？</b> → <code>with</code> 短语或过去分词 <code>Located in…</code><br>例：中国是一个有着五千年历史的国家。→ China is a country with a history of 5,000 years.</li>
+<li><b>中文说"某地有……"（无主存现句）？</b> → <code>There is / are + 名词 + 地点</code>（<span class="tag o">禁写</span> there have！）<br>例：中国有很多名胜古迹。→ There are many places of interest in China.</li>
+<li><b>开头是动作（"保护环境很重要"）？</b> → 形式主语 <code>It is + adj. + (for sb.) to do sth.</code>（<span class="tag o">禁写</span>动词原形直接作主语！）<br>例：保护环境很重要。→ It is important to protect the environment.</li>
+</ol>
+<div class="evnote"><b>按需触发（不主动炫技）：</b>仅当原文明确写"正是……使……"时套强调句 <code>It is … that …</code>；明确写"只有通过……才……"时套倒装 <code>Only through … can we …</code>。<b>切忌在汉译英里自己乱加 <code>without exaggeration</code> 这类原文没有的插入语！</b>五招都套不上就拆成两句简单句。</div>
+</div></article>
+
+<article class="item" data-cat="translation" data-k="主题词汇 补充 儒家 道家 孔子 老子 四书五经 孝道 中庸之道 仁 礼 天人合一 昆曲 国画 皮影戏 象棋 瓷器 玉雕 风筝 灯笼 刺绣 四大发明 以人为本 和谐社会 中国梦 社会主义核心价值观 文化自信 名胜古迹 景区 旅行社 公共交通 素质教育 九年义务教育 应试教育 出国留学 一带一路 乡村振兴 碳中和 节能减排 人脸识别 脱贫攻坚">
+<header><h3><span class="tag">补充</span>主题词汇大全 · 六大分类完整补全</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>🏛️ 思想哲学类</b></p>
+<div class="chips">
+<span class="chip"><b>儒家</b> Confucianism</span><span class="chip"><b>道家</b> Taoism</span>
+<span class="chip"><b>孔子</b> Confucius</span><span class="chip"><b>老子</b> Laozi</span>
+<span class="chip"><b>四书五经</b> Four Books and Five Classics</span><span class="chip"><b>孝道</b> filial piety</span>
+<span class="chip"><b>中庸之道</b> the Doctrine of the Mean</span><span class="chip"><b>仁</b> benevolence</span>
+<span class="chip"><b>礼</b> propriety</span><span class="chip"><b>天人合一</b> harmony between man and nature</span>
+</div>
+<p style="margin-top:10px"><b>🎭 国粹艺术与民俗类（补全）</b></p>
+<div class="chips">
+<span class="chip"><b>昆曲</b> Kunqu Opera</span><span class="chip"><b>国画</b> traditional Chinese painting</span>
+<span class="chip"><b>皮影戏</b> shadow puppetry</span><span class="chip"><b>象棋</b> Chinese chess</span>
+<span class="chip"><b>瓷器</b> porcelain / china</span><span class="chip"><b>玉雕</b> jade carving</span>
+<span class="chip"><b>刺绣</b> embroidery</span><span class="chip"><b>风筝</b> kite</span>
+<span class="chip"><b>灯笼</b> lantern</span><span class="chip"><b>四大发明</b> the Four Great Inventions: compass, gunpowder, papermaking, printing</span>
+<span class="chip"><b>端午节</b> Dragon Boat Festival</span><span class="chip"><b>元宵节</b> Lantern Festival</span>
+<span class="chip"><b>节日气氛</b> festive atmosphere</span>
+</div>
+<p style="margin-top:10px"><b>💡 思想理念类</b></p>
+<div class="chips">
+<span class="chip"><b>以人为本</b> people-oriented</span><span class="chip"><b>和谐社会</b> harmonious society</span>
+<span class="chip"><b>中国梦</b> the Chinese Dream</span><span class="chip"><b>社会主义核心价值观</b> core socialist values</span>
+<span class="chip"><b>文化自信</b> cultural confidence</span><span class="chip"><b>传统美德</b> traditional virtues</span>
+</div>
+<p style="margin-top:10px"><b>🚄 旅游与交通类</b></p>
+<div class="chips">
+<span class="chip"><b>历史文化名城</b> historical and cultural city</span><span class="chip"><b>历史遗迹</b> historical sites</span>
+<span class="chip"><b>名胜古迹</b> places of interest</span><span class="chip"><b>古建筑</b> ancient architecture</span>
+<span class="chip"><b>自然景观</b> natural landscape</span><span class="chip"><b>景区</b> scenic spot</span>
+<span class="chip"><b>旅游景点</b> tourist attraction</span><span class="chip"><b>公共交通</b> public transport</span>
+<span class="chip"><b>旅行社</b> travel agency</span><span class="chip"><b>故宫</b> the Forbidden City</span>
+<span class="chip"><b>兵马俑</b> the Terracotta Warriors</span>
+</div>
+<p style="margin-top:10px"><b>🎓 政策、教育与科技民生类</b></p>
+<div class="chips">
+<span class="chip"><b>素质教育</b> quality-oriented education (quality education)</span><span class="chip"><b>九年义务教育</b> nine-year compulsory education</span>
+<span class="chip"><b>应试教育</b> exam-oriented education</span><span class="chip"><b>高等教育</b> higher education</span>
+<span class="chip"><b>终身学习</b> lifelong learning</span><span class="chip"><b>出国留学</b> study abroad</span>
+<span class="chip"><b>一带一路</b> the Belt and Road Initiative</span><span class="chip"><b>乡村振兴战略</b> rural revitalization strategy</span>
+<span class="chip"><b>改革开放</b> reform and opening-up</span><span class="chip"><b>脱贫攻坚</b> poverty alleviation</span>
+<span class="chip"><b>基础设施</b> infrastructure</span><span class="chip"><b>人均收入</b> per capita income</span>
+<span class="chip"><b>电子商务</b> e-commerce</span><span class="chip"><b>人脸识别</b> facial recognition</span>
+<span class="chip"><b>互联网普及</b> internet penetration</span>
+</div>
+<p style="margin-top:10px"><b>🌍 生态与环保类</b></p>
+<div class="chips">
+<span class="chip"><b>碳中和</b> carbon neutrality</span><span class="chip"><b>碳排放</b> carbon emission</span>
+<span class="chip"><b>生态文明</b> ecological civilization</span><span class="chip"><b>濒危物种</b> endangered species</span>
+<span class="chip"><b>垃圾分类</b> garbage classification</span><span class="chip"><b>环保意识</b> environmental awareness</span>
+<span class="chip"><b>可再生能源</b> renewable energy</span><span class="chip"><b>节能减排</b> energy conservation and emission reduction</span>
+<span class="chip"><b>新能源汽车</b> new energy vehicles</span><span class="chip"><b>低碳生活</b> low-carbon lifestyle</span>
+</div>
+</div></article>
+
+<article class="item" data-cat="translation" data-k="文化 传统节日 遗产 书法 剪纸 春节 中秋  Confucianism">
+<header><h3><span class="tag">必背</span>主题表达库 · 中国文化</h3><button class="copy">复制</button></header>
+<div class="body"><div class="chips">
+<span class="chip"><b>传统文化</b> traditional culture</span>
+<span class="chip"><b>文化遗产</b> cultural heritage</span>
+<span class="chip"><b>非物质文化遗产</b> intangible cultural heritage</span>
+<span class="chip"><b>儒家思想</b> Confucianism</span>
+<span class="chip"><b>中国书法</b> Chinese calligraphy</span>
+<span class="chip"><b>剪纸</b> paper-cutting</span>
+<span class="chip"><b>春节</b> the Spring Festival</span>
+<span class="chip"><b>中秋节</b> the Mid-Autumn Festival</span>
+<span class="chip"><b>端午节</b> the Dragon Boat Festival</span>
+<span class="chip"><b>赛龙舟</b> dragon boat racing</span>
+<span class="chip"><b>追溯到</b> date back to</span>
+<span class="chip"><b>代代相传</b> be passed down from generation to generation</span>
+<span class="chip"><b>象征</b> symbolize / stand for</span>
+<span class="chip"><b>体现</b> reflect / embody</span>
+<span class="chip"><b>闻名于世</b> be world-renowned</span>
+<span class="chip"><b>独特性</b> uniqueness</span>
+</div></div></article>
+
+<article class="item" data-cat="translation" data-k="社会 发展 城市化 生活水平 可持续 缩小差距">
+<header><h3><span class="tag">必背</span>主题表达库 · 社会发展</h3><button class="copy">复制</button></header>
+<div class="body"><div class="chips">
+<span class="chip"><b>随着…的发展</b> with the development of</span>
+<span class="chip"><b>城市化</b> urbanization</span>
+<span class="chip"><b>生活水平</b> living standards</span>
+<span class="chip"><b>提高</b> improve / enhance</span>
+<span class="chip"><b>发挥重要作用</b> play a vital role in</span>
+<span class="chip"><b>有利于</b> be beneficial to</span>
+<span class="chip"><b>受到欢迎</b> be widely welcomed</span>
+<span class="chip"><b>日益普及</b> gain increasing popularity</span>
+<span class="chip"><b>缩小差距</b> narrow the gap</span>
+<span class="chip"><b>可持续发展</b> sustainable development</span>
+<span class="chip"><b>提高效率</b> improve efficiency</span>
+<span class="chip"><b>改善民生</b> improve people's livelihood</span>
+<span class="chip"><b>人口老龄化</b> the aging population</span>
+<span class="chip"><b>压力</b> pressure / stress</span>
+</div></div></article>
+
+<article class="item" data-cat="translation" data-k="教育 科技 人工智能 互联网 移动支付 知识 技能">
+<header><h3><span class="tag">必背</span>主题表达库 · 教育与科技</h3><button class="copy">复制</button></header>
+<div class="body"><div class="chips">
+<span class="chip"><b>获取知识</b> acquire knowledge</span>
+<span class="chip"><b>接受高等教育</b> receive higher education</span>
+<span class="chip"><b>实用技能</b> practical skills</span>
+<span class="chip"><b>人工智能</b> artificial intelligence</span>
+<span class="chip"><b>互联网</b> the Internet</span>
+<span class="chip"><b>移动支付</b> mobile payment</span>
+<span class="chip"><b>技术创新</b> technological innovation</span>
+<span class="chip"><b>跟上时代</b> keep pace with the times</span>
+<span class="chip"><b>具备</b> be equipped with</span>
+<span class="chip"><b>极大地</b> greatly / significantly</span>
+<span class="chip"><b>使…成为可能</b> make it possible for sb to do sth</span>
+<span class="chip"><b>依靠</b> rely on / depend on</span>
+<span class="chip"><b>方便</b> convenience</span>
+<span class="chip"><b>改变生活方式</b> transform the way we live</span>
+</div></div></article>
+
+<article class="item" data-cat="translation" data-k="万能句式 随着 越来越 不仅 据说 被认为 一方面 总之">
+<header><h3><span class="tag g">直接套</span>汉译英万能句式 12 条</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>中文触发</th><th>英文模板</th></tr>
+<tr><td>随着…的发展</td><td>With the development of …, …</td></tr>
+<tr><td>越来越…</td><td>an increasing number of people … / … has become increasingly …</td></tr>
+<tr><td>不仅…而且…</td><td>It not only … but also …</td></tr>
+<tr><td>据说 / 众所周知</td><td>It is said that … / It is widely known that …</td></tr>
+<tr><td>被认为是</td><td>… is widely regarded as …</td></tr>
+<tr><td>由于 / 多亏</td><td>Due to … / Thanks to …</td></tr>
+<tr><td>这使得…</td><td>This makes it possible for sb to do sth.</td></tr>
+<tr><td>一方面…另一方面…</td><td>On the one hand, … On the other hand, …</td></tr>
+<tr><td>正如俗语所说</td><td>As an old saying goes, …</td></tr>
+<tr><td>与…相比</td><td>Compared with …, …</td></tr>
+<tr><td>因此</td><td>Therefore, … / Consequently, …</td></tr>
+<tr><td>总之</td><td>In short, … / Taking all these into account, …</td></tr>
+</table>
+</div></article>
+
+<article class="item" data-cat="translation" data-k="中式英语 错误 纠正 develop fast learn knowledge">
+<header><h3><span class="tag o">避坑</span>中式英语纠错对照</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>别写</th><th>要写</th></tr>
+<tr><td>develop very fast</td><td>develop rapidly / witness rapid development</td></tr>
+<tr><td>people very like it</td><td>it is highly popular among people</td></tr>
+<tr><td>there have many people</td><td>there are many people</td></tr>
+<tr><td>learn knowledge</td><td>acquire knowledge</td></tr>
+<tr><td>improve our level</td><td>improve our ability / skills</td></tr>
+<tr><td>in recent years China has great change</td><td>China has undergone great changes in recent years</td></tr>
+<tr><td>with the society develop</td><td>with the development of society</td></tr>
+<tr><td>it is very important for us to</td><td>it is vital for us to</td></tr>
+<tr><td>more and more people</td><td>an increasing number of people</td></tr>
+<tr><td>pay attention on</td><td>pay attention to</td></tr>
+<tr><td>be good at</td><td>excel at / have a good command of</td></tr>
+<tr><td>cause many problems</td><td>give rise to a host of problems</td></tr>
+</table>
+</div></article>
+
+<article class="item ov" data-cat="translation" data-k="时态 时间状语 现在完成时 过去时 一般现在时 连接词 衔接 因果 转折 递进 however therefore 标点">
+<header><h3><span class="tag o">基础设施</span>时间词 → 时态死规则 + 段落衔接四件套</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">中文动词不变形，但英文<b>写错时态直接扣语言档次分</b>。拿到段落先圈时间词，<b>段内时间词一变，时态必须立刻跟着切！</b></p>
+<table>
+<tr><th>中文时间信号</th><th>必用时态</th><th>正确例句</th></tr>
+<tr><td><b>近年来 / 自古以来 / 自…以来</b><br><span class="note">in recent years / since ancient times</span></td><td><b>现在完成时</b><br><code>have / has done</code></td><td>In recent years, China <b>has witnessed</b> rapid growth.</td></tr>
+<tr><td><b>一直 / 持续（动作动词）</b></td><td><b>现在完成进行时</b><br><code>have / has been doing</code></td><td>The government <b>has been taking</b> active measures.（状态词仍用 has always been）</td></tr>
+<tr><td><b>在古代 / 曾经 / 具体朝代年份</b><br><span class="note">in ancient China / in the Tang Dynasty</span></td><td><b>一般过去时</b><br><code>did / was / were</code></td><td>In the past, people <b>used</b> simple tools. / Legend has it that Shennong <b>discovered</b> tea.（传说中的古事用过去时，别乱用 would do！）</td></tr>
+<tr><td><b>如今 / 目前 / 无时间词的客观事实</b><br><span class="note">nowadays / 地理方位 / 文化象征</span></td><td><b>一般现在时</b><br><code>do / does / is / are</code></td><td>Nowadays, more people <b>realize</b> the importance of health. / Tea <b>symbolizes</b> harmony.</td></tr>
+<tr><td><b>将来 / 预计 / 一旦…就…</b></td><td><b>将来时 / 主将从现</b><br><code>will do</code></td><td>Once completed, the project <b>will benefit</b> millions of people.</td></tr>
+</table>
+<p style="margin-top:12px"><b>段落衔接四件套（只背这四类就够，严防标点连句错！）</b></p>
+<table>
+<tr><th>逻辑</th><th>连词（直接连两句，中间逗号）</th><th>介词（后只能接名词/doing）</th><th>副词（<span class="hl">前必须句号或分号</span>，后加逗号！）</th></tr>
+<tr><td><b>因果</b></td><td><code>because / since / as</code> + 句子</td><td><code>due to / thanks to</code> + 名词</td><td><code>. Therefore,</code> / <code>. As a result,</code></td></tr>
+<tr><td><b>转折/对比</b></td><td><code>while / whereas</code>（表对比，连两句）</td><td><code>despite</code> + 名词</td><td><code>. However,</code> / <code>. Nevertheless,</code></td></tr>
+<tr><td><b>递进</b></td><td><code>not only … but also …</code></td><td><code>besides / in addition to</code> + 名词</td><td><code>. Moreover,</code> / <code>. In addition,</code></td></tr>
+<tr><td><b>举例/条件</b></td><td colspan="3">举例：<code>such as</code> + 名词列举 ｜ <code>. For example,</code> + 完整句 　·　 条件：<code>if / unless / as long as</code> + 一般现在时从句</td></tr>
+</table>
+<div class="evnote"><b>考场最高频标点错</b>：写译里千万别写 <code>句子1, however, 句子2</code> 或 <code>句子1, therefore, 句子2</code>（两个完整句不能靠副词+逗号硬连）——<b>看见 however / therefore / moreover，前面一律打句号大写开头！</b></div>
+</div></article>
+
+<article class="item" data-cat="translation" data-k="步骤 方法 拆句 主干 检查">
+<header><h3><span class="tag">流程</span>翻译 30 分钟五步法</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li><b>2 min 拆句</b>：按中文句号拆成若干小句，圈出不会的词。</li>
+<li><b>3 min 定主干</b>：每句先找"谁 + 做什么"，把主干写出来。</li>
+<li><b>15 min 补修饰</b>：把时间、地点、定语、状语加上去，长句拆成 2~3 个短句。</li>
+<li><b>3 min 绕生词</b>：不会的词用上位词或解释（详见下方「5 秒止损 + 六招替换」），例如"科举"写成 <i>a traditional Chinese examination system</i>，绝不空着。</li>
+<li><b>2 min 检查</b>：主谓齐全、时态统一、单复数、拼写、标点，确认没有空句。</li>
+</ol></div></article>
+
+<article class="item ov" data-cat="translation" data-k="绕生词 不会写 替换 降级 上位词 解释 功能描述 拆句 词性转换 5秒 三不 救场">
+<header><h3><span class="tag o">救场必看</span>生词绕行手册 · 5 秒止损 + 六招替换</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note"><b>核心原则</b>：翻译按整篇档次给分（15 分制印象分），个别词不地道不致命，<b>空着半句不写才致命</b>（直接掉进 5 分档）。</p>
+<p><b>考场三步决策（单字绝不耗超 30 秒）：</b>① 停 <b>5 秒</b>回忆拼写 → ② 想不起立刻判词性、用下表替换 → ③ 觉得单薄就补半句短定语（如龙舟 <code>a long boat used in a traditional festival</code>）。</p>
+<table>
+<tr><th>招式（适用场景）</th><th>怎么绕（宁简勿错，语法对 &gt; 用词难）</th></tr>
+<tr><td><b>① 同义词降级</b><br><span class="note">动词 / 形容词首选，最快</span></td><td>促进 → <code>help … grow / promote</code> · 提升 → <code>improve / make sth. better</code>（注意宾语放中间）· 繁荣 → <code>grow rapidly / develop rapidly</code> · 获得 → <code>get / gain</code></td></tr>
+<tr><td><b>② 上位词替代</b><br><span class="note">具体名词卡壳</span></td><td>具体词不会就拿"大类别"顶上：刺绣 → <code>traditional art / handcraft</code> · 青铜器 → <code>ancient metal works</code></td></tr>
+<tr><td><b>③ 简短释义</b><br><span class="note">文化词 / 专有名词</span></td><td>答"它是什么"：科举 → <code>an examination system used to select officials in ancient China</code> · 苏绣 → <code>traditional silk art made by hand in Suzhou</code>（真忘了 embroidery 就别硬凑，用 silk art 绕！）</td></tr>
+<tr><td><b>④ 功能描述</b><br><span class="note">器物 / 工具类名词</span></td><td>套 <code>a + 上位词 + used to do / that …</code>：收割机 → <code>a machine used to collect crops</code> · 指南针 → <code>a tool used to tell directions</code></td></tr>
+<tr><td><b>⑤ 拆句绕行</b><br><span class="note">长定语卡住整句</span></td><td>"历史悠久的手工技艺"憋不出整体名词短语 → 拆成两层直白小句：<code>This skill has a long history and is done by hand.</code></td></tr>
+<tr><td><b>⑥ 转换语态 / 词性</b><br><span class="note">主动动词想不出</span></td><td>"我们要重视教育"忘了 attach importance to → 换被动或形容词：<code>Education should be taken seriously / treated as very important.</code></td></tr>
+</table>
+<div class="evnote"><b>考场三不铁律</b>：① <b>不空着不写</b>（句子断一截＝未完成，最伤档次）；② <b>不只写裸拼音</b>（不加解释阅卷不认）；③ <b>不在一词上耗 3 分钟</b>（把后面检查单复数和时态的时间吃掉更亏）。</div>
+</div></article>
+
+<article class="item" data-cat="translation" data-k="保命公式 拼音 同位语 文化词 粽子 脸谱 万能上位词 保底说法 10个">
+<header><h3><span class="tag g">保底兜底</span>拼音保命公式（防双谓语版）+ 10 个万能上位词</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">网传公式 <code>拼音 + is a kind of + …</code> 直接塞进句子中间会造成<b>一句两个谓语</b>的严重语法错！考场按位置分两种套：</p>
+<div class="tpl"><div class="lab">公式 A · 句中同位语版（90% 考场场景用这个，不断句！）</div>
+… <b>拼音（首字母大写）</b>, a kind of <b>上位词</b> + (<b>made of / used to / worn in …</b>), …<br>
+例（人们在端午节吃粽子）：People eat <b>Zongzi, a kind of traditional rice food wrapped in leaves,</b> during the festival.<br>
+例（演员脸上的脸谱代表不同性格）：<b>Lianpu, a kind of colorful mask worn in Peking Opera,</b> shows different characters.</div>
+<div class="tpl"><div class="lab">公式 B · 独立成句版（仅当原文单独介绍"XX 是什么"时用）</div>
+<b>拼音</b> is a kind of <b>上位词</b> that / used to <b>功能或外观</b>.</div>
+<p style="margin-top:10px"><b>零基础直接背：10 个万能保底上位词（覆盖 90% 生词，不用自己再编 50 个）</b></p>
+<div class="chips">
+<span class="chip"><b>食品/小吃</b> a traditional Chinese food / dish</span>
+<span class="chip"><b>手艺/艺术</b> a traditional skill / art form</span>
+<span class="chip"><b>节日/习俗</b> a traditional festival / custom</span>
+<span class="chip"><b>工具/机器</b> a tool / machine used to…</span>
+<span class="chip"><b>乐器/器物</b> a traditional instrument / object</span>
+<span class="chip"><b>建筑/古迹</b> an ancient building / famous site</span>
+<span class="chip"><b>工程/项目</b> a major national project</span>
+<span class="chip"><b>政策/制度</b> a policy / system</span>
+<span class="chip"><b>科技/平台</b> a modern technology / digital service</span>
+<span class="chip"><b>观念/美德</b> a traditional Chinese value / belief</span>
+</div>
+<div class="evnote"><b>两个边界</b>：① 基础合成词别偷懒用拼音（如"月饼"就是 <code>mooncake</code>，写 Yuebing 反而暴露词汇量）；② 同位语解释控制在 <b>5~8 个词</b>以内，点到即止，别喧宾夺主写成另一段话。</div>
+</div></article>
+</section>
+
+<!-- 听力 -->
+<section id="listening" data-cat="listening">
+<h2><span class="n">03</span>听力 · 信号词与场景词</h2>
+<p class="lead">目标不是听懂每个词，是<span class="hl">听到信号词就反应出答案</span>。讲座题占听力 57%，优先级最高。</p>
+
+<article class="item ov" data-cat="listening" data-k="速览 题型 占比 拿分技巧 听力 35% 讲座">
+<header><h3><span class="tag">速览</span>听力 · 题型 / 占分 / 拿分技巧</h3><button class="copy">复制</button></header>
+<div class="body"><table>
+<tr><td><b>题型</b></td><td>长对话 8 题 + 听力篇章 7 题 + 讲座讲话 10 题（六级无短篇新闻），全部单项选择，音频只放一遍</td></tr>
+<tr><td><b>占比</b></td><td>占总分 <b>35%</b>（248.5/710），30 分钟；讲座单独占总分 <b>20%</b>（142/710）、占听力 57%</td></tr>
+<tr><td><b>拿分技巧</b></td><td>① 放音前预读选项、圈实词；② 抓因果 / 转折 / 举例 / 定义 / 观点五类信号词；③ <b>讲座题优先</b>，边听边涂卡，卡住 5 秒就放掉</td></tr>
+</table></div></article>
+
+<article class="item ov" data-cat="listening" data-k="A B C 三个section 难度 对比 题数 分值 8题 7题 10题">
+<header><h3><span class="tag">总表</span>A / B / C 三部分：难度不是递增，各有各的坑</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th></th><th>A 长对话</th><th>B 听力篇章</th><th>C 讲座</th></tr>
+<tr><td><b>题数</b></td><td>8 题</td><td>7 题</td><td>10 题</td></tr>
+<tr><td><b>每题</b></td><td>7.1 分</td><td>7.1 分</td><td><b>14.2 分</b></td></tr>
+<tr><td><b>总分</b></td><td>56.8</td><td>49.7</td><td><b>142</b></td></tr>
+<tr><td><b>形式</b></td><td>两人对话</td><td>独白</td><td>学术讲座</td></tr>
+<tr><td><b>难点</b></td><td>语速快、篇幅短</td><td>陷阱隐蔽</td><td>篇幅长、术语多</td></tr>
+</table>
+<div class="evnote">C 篇 142 分，占听力总分 57%，<b>比 A + B 加起来还多</b>。三部分的难点性质不同，不是简单变难：A 难在语速，B 难在陷阱，C 难在长度和术语。</div>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="Section A 长对话 第二个人 But Well Actually 说话人 标注">
+<header><h3><span class="tag g">打法</span>Section A 长对话 · 盯住第二个人</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">对话模式通常是一人提问、另一人回答，<b>多数答案落在回答者的话里</b>，尤其是 <b>But / Well / Actually</b> 后面。</p>
+<ol>
+<li><span class="ev b">真题验证</span> <b>第一句原则</b>：第 1 题常在第一句话设答案，点明主题或交代时间地点。</li>
+<li><span class="ev b">真题验证</span> <b>一人一题原则</b>：4 道题通常对应 2~3 个对话回合，一问一答往往就是一题。</li>
+<li><span class="ev c">经验共识</span> <b>听语气比听内容重要</b>：言外之意题不会直说 "I'm sad"，而说 "Well, that's not what I expected"。</li>
+</ol>
+<div class="evnote"><b>一个考生经验</b>：在选项旁标注 ♂ / ♀ 区分说话人后，A 篇 8 题只错 1 个。这是个体反馈，不是普遍验证——但如果常搞混"谁说的"，值得试。</div>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="Section B 篇章 题文同序 头两句 末两句 转折 举例功能题 日期">
+<header><h3><span class="tag g">打法</span>Section B 听力篇章 · 陷阱最隐蔽</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">B 篇比 A 难在陷阱更隐蔽，比 C 难在信息一晃而过。核心是抓结构、不抠细节。</p>
+<ol>
+<li><span class="ev b">真题验证</span> <b>题文同序</b>：出题顺序和文章顺序基本一致，不用回头找。</li>
+<li><span class="ev b">真题验证</span> <b>头两句 + 末两句必听</b>：第 1 题常在主旨句，最后 1 题常在结论句。</li>
+<li><span class="ev b">真题验证</span> <b>转折后出答案</b>：若开头讲旧观点，But / However 之后才是真正主旨。</li>
+<li><span class="ev c">经验共识</span> <b>举例功能题</b>：考"作者为什么提这个例子"。听到 For instance 别纠结例子本身，立刻想它支撑的是前一句还是后一句的观点。</li>
+</ol>
+<div class="evnote"><b>踩坑提醒</b>：开头若出现精准日期（如 19xx 年 x 月），马上记下来——很可能会考"哪个事件发生在那一年"。</div>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="Section C 讲座 三段结构 主旨 分论点 笔记 四栏 现象评论">
+<header><h3><span class="tag g">打法</span>Section C 讲座 · 占分最高，性价比最高</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">10 题 142 分，拿下它比 A + B 加起来还多。<b>好消息</b>：虽然篇幅最长，语速往往略慢、逻辑更完整，文本难度有时反而低于 A。</p>
+<p><b>结构高度固定，记住三段：</b></p>
+<ol>
+<li><b>开头约 30 秒</b>：点主题，第 1 题多半是主旨题。</li>
+<li><b>主体 2~3 个分论点</b>：跟着 first / another point / finally 走。</li>
+<li><b>结尾约 30 秒</b>：给结论或态度，最后一题考这里。</li>
+</ol>
+<p><b>笔记只记三样</b>：开头主旨一句、每个分论点两个关键词、结尾结论一个词。用符号不用字——分论点标 ①②③，因果用 →，态度写 good / bad。</p>
+<div class="chips">
+<span class="chip"><b>&amp;</b> 和</span><span class="chip"><b>→</b> 导致</span><span class="chip"><b>≠</b> 不同</span>
+<span class="chip"><b>↑ / ↓</b> 增加 / 减少</span><span class="chip"><b>b/c</b> 因为</span><span class="chip"><b>imp</b> 重要</span>
+</div>
+<p class="note" style="margin-top:10px"><b>现象评论型讲座的实用框架</b>：边听边分四栏——现象是什么？正方怎么说？反方怎么说？作者怎么看？题目基本按这四栏出。</p>
+<p class="note"><b>另外顺手记数字与专名</b>：年份、比例、人名、地名、机构名最容易原词复现。写中文也完全可以，目的是定位，不是翻译。</p>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="Section C 题型 信号词定位 主旨 细节 推理 态度 60% 70%">
+<header><h3><span class="tag g">核心</span>Section C · 信号词定位法（4 种题型）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note"><b>核心认知：不要试图听懂每一个词。</b>最大的陷阱就是卡在专业词上，结果后面全跟丢。术语不影响做题——用信号词预判题型、锁定答案位置即可。</p>
+<table>
+<tr><th>题型</th><th>信号词</th><th>占比</th></tr>
+<tr><td>主旨大意</td><td>I'll talk about / The purpose is / In conclusion</td><td>少</td></tr>
+<tr><td>细节辨认</td><td>For example / Such as / 数字 / 专有名词</td><td><b>约 60~70%</b></td></tr>
+<tr><td>推理判断</td><td>But / However / The problem is / It seems</td><td>较少</td></tr>
+<tr><td>观点态度</td><td>The most important is / The key takeaway</td><td>少</td></tr>
+</table>
+<div class="evnote"><b>关键细节</b>：细节题考的不是"听懂细节"，而是<b>听到信号词后紧跟的那句话</b>。听到 For example，答案常在例子前那句观点里。占比数字是经验估计，不是官方统计——用途只是告诉你"细节题是大头，主攻它"。</div>
+<p class="note"><b>结构再确认</b>：开头 30 秒点主旨（第 1 题多在这里）→ 主体 2~3 个分论点用 first / another / finally 推进 → 结尾 30 秒给结论态度（最后一题多在这里）。<span class="hl">"多在这里"不是"必在这里"</span>，遇到例外别卡住。</p>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="Section C 笔记 符号 主旨星号 分论点 结论 态度词">
+<header><h3><span class="tag g">细化</span>Section C 笔记法 · 只记三样，用符号</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">不要速记整句，用符号代替，手跟上耳朵：</p>
+<ul>
+<li><b>主旨</b>：开头第一句关键词，标 <b>★</b></li>
+<li><b>分论点</b>：每个论点记 2 个关键词，标 <b>① ② ③</b></li>
+<li><b>结论</b>：结尾态度词，写 <b>good / bad / support / oppose</b></li>
+</ul>
+<div class="chips">
+<span class="chip"><b>→</b> 因果</span><span class="chip"><b>≠</b> 转折</span><span class="chip"><b>数字</b> 直接写</span><span class="chip"><b>?</b> 没听清，留空跟下一题</span>
+</div>
+<p class="note">这套符号把"记笔记"变成"打标记"，不会因为写句子而漏听。</p>
+</div></article>
+
+<article class="item ov" data-cat="listening" data-k="Section C 训练方案 两天 精听 跟读 复测 错题复盘 材料">
+<header><h3><span class="tag o">优化版</span>Section C 训练 · 只剩两天，这样压缩</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">原方案是"每天 30 分钟、三天循环"，但你周六就考，<b>完整可用的只有今晚和明天</b>。我把它压成两天，保留三个动作的内核。</p>
+<table>
+<tr><th>时间</th><th>做什么</th></tr>
+<tr><td><b>今晚</b></td><td>盲听做题 1 篇 C 篇真题 → 批改 → <b>生词整理</b>进错句本（30~40 min）</td></tr>
+<tr><td><b>明天</b></td><td>把错最多的那篇切段，<b>逐句听写</b> → 画横线标听不懂处 → 对照原文分错因 → <b>逐句跟读</b>模仿语调（40 min）</td></tr>
+<tr><td><b>明晚 / 考前</b></td><td><b>盲听复测</b>：不暂停、不做笔记重听练过的材料，检验耳朵通没通；开新段落前先把昨天的盲听一遍 + 跟读一遍（10~15 min）</td></tr>
+</table>
+<div class="evnote"><b>材料纠正</b>：只练六级真题的 Section C。<b>"剑雅"是剑桥雅思真题，不是六级材料</b>，别用它练六级。一篇一篇精吃，不贪多——3 篇精听完正确率就会有明显变化。</div>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="错题复盘 四类 词汇型 定位型 遗漏型 替换型 错因分类">
+<header><h3><span class="tag g">复盘</span>错题按四类归，别只记分数</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>错因</th><th>表现</th><th>对策</th></tr>
+<tr><td><b>词汇型</b></td><td>生词没听懂</td><td>背词，重点记学术场景高频词</td></tr>
+<tr><td><b>定位型</b></td><td>听到了但不知道对应哪题</td><td>练信号词敏感度，边听边标 ①②③</td></tr>
+<tr><td><b>遗漏型</b></td><td>走神漏掉一段</td><td>练笔记节奏，卡住 5 秒就放掉</td></tr>
+<tr><td><b>替换型</b></td><td>听清原话但选项换了说法</td><td>积累同义替换（见阅读板块那张表）</td></tr>
+</table>
+<p class="note">每天练完花 5 分钟归类，比多刷一套题管用。你的错题本里应该写的是"错因 + 那句话"，不是"第几题错了"。</p>
+</div></article>
+
+<article class="item ov" data-cat="listening" data-k="备考优先级 先攻C 14.2分 性价比 保温">
+<header><h3><span class="tag o">优先级</span>时间不够时，先攻 C 篇</h3><button class="copy">复制</button></header>
+<div class="body">
+<p>每题 <b>14.2 分</b>，对 2 题就多 <b>28.4 分</b>，性价比最高。C 篇是唯一值得集中火力精听的部分。</p>
+<ul>
+<li><b>C 篇</b>：主攻。精听错题段落，练三段结构笔记和四栏框架。</li>
+<li><b>A / B 篇</b>：用技巧保温即可，不需要逐句精听。</li>
+</ul>
+<div class="evnote">注意：这里说的"优先攻 C"是<b>备考时间分配</b>的建议。考场上三部分都要正常做，不能跳过 A/B——它们合计 106.5 分，弃之可惜。</div>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="信号词 转折 因果 举例 定义 观点 主旨 however because">
+<header><h3><span class="tag">必背</span>五类信号词（听到就提笔）</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>类型</th><th>信号词</th><th>答题动作</th></tr>
+<tr><td>观点 / 主旨</td><td>the main idea is, today we will discuss, what I want to emphasize is, in short, to sum up, in conclusion</td><td>第一句和最后一句常出主旨题</td></tr>
+<tr><td>因果</td><td>because, since, as, therefore, thus, consequently, as a result, lead to, result in, due to, thanks to</td><td>原因和结果常成对出题</td></tr>
+<tr><td>转折 / 对比</td><td>but, however, yet, nevertheless, actually, in fact, on the contrary, by contrast, whereas, while, although</td><td>转折后面才是真正态度</td></tr>
+<tr><td>举例 / 列举</td><td>for example, for instance, such as, first, second, finally, for one thing, for another</td><td>例子服务于前面的观点</td></tr>
+<tr><td>定义 / 强调</td><td>that is, which means, in other words, namely, the key point is, most importantly, in particular, especially</td><td>后面常是答案原词</td></tr>
+<tr><td>建议 / 请求</td><td>why not, how about, you'd better, I suggest, it would be better to, remember to, don't forget</td><td>长对话高频考点</td></tr>
+</table>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="场景词 校园 租房 航班 预约 奖学金 面试 deadline">
+<header><h3><span class="tag">必背</span>高频场景词 30 个</h3><button class="copy">复制</button></header>
+<div class="body"><div class="chips">
+<span class="chip"><b>迎新</b> orientation</span><span class="chip"><b>注册</b> register</span>
+<span class="chip"><b>奖学金</b> scholarship</span><span class="chip"><b>截止日期</b> deadline</span>
+<span class="chip"><b>延期</b> extension</span><span class="chip"><b>课程表</b> schedule</span>
+<span class="chip"><b>选课</b> enroll in a course</span><span class="chip"><b>讲座</b> lecture</span>
+<span class="chip"><b>预约</b> appointment</span><span class="chip"><b>预订</b> reservation</span>
+<span class="chip"><b>航班</b> flight</span><span class="chip"><b>登机牌</b> boarding pass</span>
+<span class="chip"><b>行李</b> luggage</span><span class="chip"><b>保险</b> insurance</span>
+<span class="chip"><b>租金</b> rent</span><span class="chip"><b>押金</b> deposit</span>
+<span class="chip"><b>房东</b> landlord</span><span class="chip"><b>合租</b> share an apartment</span>
+<span class="chip"><b>面试</b> interview</span><span class="chip"><b>职位</b> position / vacancy</span>
+<span class="chip"><b>薪水</b> salary</span><span class="chip"><b>同事</b> colleague</span>
+<span class="chip"><b>经理</b> manager</span><span class="chip"><b>客户</b> client</span>
+<span class="chip"><b>会议</b> meeting</span><span class="chip"><b>议程</b> agenda</span>
+<span class="chip"><b>取消</b> cancel</span><span class="chip"><b>改期</b> reschedule</span>
+<span class="chip"><b>确认</b> confirm</span><span class="chip"><b>建议</b> recommend</span>
+</div></div></article>
+
+<article class="item" data-cat="listening" data-k="做题流程 预读选项 视听一致 边听边涂">
+<header><h3><span class="tag o">流程</span>听力三步做题法</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li><b>放音前</b>：利用 Directions 读选项，圈名词、动词、形容词，划掉含义绝对的选项（all / never / only）。</li>
+<li><b>听的过程</b>：抓五类信号词；听到关键词就选，一题卡住超过 5 秒立刻放掉。</li>
+<li><b>选答案</b>：正确答案常含你听到的实词或同义改写，相信"视听一致"，不要凭印象推理；<b>边听边涂卡</b>。</li>
+</ol>
+<p class="note">分值提醒：长对话 8 题 × 7.1；听力篇章 7 题 × 7.1；讲座 10 题 × 14.2 = 142 分，占听力 57%。六级不考短篇新闻。</p>
+</div></article>
+
+<article class="item ov" data-cat="listening" data-k="预读 反推问题 无题干 二选一 蒙题 保底 没听懂 委婉词 may tend to">
+<header><h3><span class="tag g">预读与救急</span>无题干看选项反推考点 + 没听懂时的保底选法</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>第一步：放音前看选项长相，10 秒反推这题问什么</b></p>
+<table>
+<tr><th>四个选项长这样</th><th>必考问题方向</th><th>听音重点盯哪里</th></tr>
+<tr><td>全是 <code>To do…</code> 不定式</td><td>问<b>目的 / 意图 / 建议</b></td><td>盯 <code>in order to / purpose / aim / suggest / advise</code></td></tr>
+<tr><td>全是<b>动词原形 / 行动短语</b></td><td>问<b>下一步做什么 / 建议对方干嘛</b></td><td>盯对话后半段<b>第二个说话人</b>给的建议句</td></tr>
+<tr><td>全是 <code>Because / Due to</code> 或原因表述</td><td>问<b>原因 / 起因</b></td><td>盯 <code>because / since / lead to / attribute to</code> 及转折后解释</td></tr>
+<tr><td>主语相同（<code>It / They…</code>）的完整判断句</td><td>问<b>核心主旨 / 研究结论</b></td><td>盯<b>开头前两句</b>和<b>结尾总结句</b></td></tr>
+<tr><td><b>两项意思相反，或高度相似仅差一词</b></td><td><span class="ev b">真题验证</span> <b>二选一定律</b></td><td>命题人常拿正确项改出反义陪跑项，答案高概率就在这两项里，死盯差异词！</td></tr>
+</table>
+<div class="evnote"><b>🚨 极限保底：整段真没听懂怎么蒙？（<span class="ev c">经验兜底</span> 仅完全漏听时救急，听懂永远以原文为准）</b><br>
+① <b>B/C 篇重"视听一致"，A 篇防"原词拼盘"</b>：篇章和讲座若没听懂，优先选包含你零散听到的<b>多个核心实词</b>的选项；长对话则警惕把男女双方零碎原词硬拼在一起的假选项，优先选语义概括项。<br>
+② <b>选委婉客观，排极端绝对</b>：含 <code>may / might / tend to / likely / partly / often</code> 的选项正确率显著高于含 <code>all / never / completely / solely / impossible</code> 的极端项。<br>
+③ <b>顺应科普积极常理</b>：讲座多为社科/自然科普，宣称某研究"毫无价值/彻底无解"或违背公认常理的消极极端项多为陪跑。</div>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="隐形否定 否定词 hardly rarely barely far from anything but reluctant skeptical overlook couldn't agree more">
+<header><h3><span class="tag o">防反刺客</span>听力"隐形否定词"清单（听漏一个，正反全错！）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">六级听力极少直白读 <code>not</code>——最爱用下面三类词暗藏否定或反转，耳朵没反应过来就会选成意思完全相反的坑：</p>
+<ul>
+<li><b>① 半否定与短语否定（＝几乎不 / 绝非）</b>：<code>hardly / scarcely / barely / rarely / seldom</code>（几乎不） · <code>far from</code>（远非） · <b><code>anything but</code>（绝不是！</b>注意 <code>nothing but</code> 才是"仅仅是"） · <code>by no means / in no way</code>（绝不） · <code>free from</code>（免于/没有） · <code>short of / lack of</code>（缺乏）</li>
+<li><b>② 自带否定色彩的动词 / 形容词</b>：<code>reluctant / unwilling</code>（不情愿） · <code>skeptical / doubtful</code>（怀疑的） · <code>overlook / neglect / ignore</code>（忽视＝没顾上） · <code>fail to do</code>（未能做） · <code>deny / reject / dismiss</code>（否认/驳回） · <code>refrain from / avoid</code>（克制不做/避免） · <code>obsolete / outdated</code>（过时的＝不再适用）</li>
+<li><b>③ 长对话高频"反话/语气词"</b>：<b><code>I couldn't agree more.</code>（我完全同意！</b>否定表最高级肯定） · <code>You can say that again!</code>（说得太对了） · <code>That's easier said than done.</code> / <code>I wish I could, but…</code> / <code>Well, I'm not so sure.</code>（委婉拒绝或反对）</li>
+</ul>
+</div></article>
+
+<article class="item" data-cat="listening" data-k="Section C 讲座 学术词 科普词 实验 研究 counter-intuitive correlation undermine认知 心理 经济 生态">
+<header><h3><span class="tag">142分核心</span>Section C 讲座专属 · 学术科普高频听音词库</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">原页 30 个场景词偏日常对话，这里专门补齐 <b>Section C 讲座（10 题 142 分）</b> 出现率最高的三组学术科普词：</p>
+<p><b>🔬 研究结论与实验词（听到后面紧跟核心答案！）</b></p>
+<div class="chips">
+<span class="chip"><b>调查/发现</b> survey / finding</span><span class="chip"><b>受试者</b> participants / subjects</span>
+<span class="chip"><b>假设</b> hypothesis</span><span class="chip"><b>现象</b> phenomenon</span>
+<span class="chip"><b>相关性</b> correlation</span><span class="chip"><b>机制</b> mechanism</span>
+<span class="chip"><b>反直觉的(高频!)</b> counter-intuitive</span><span class="chip"><b>传统普遍看法(后必转折!)</b> conventional wisdom / prevailing view</span>
+<span class="chip"><b>证实/揭示</b> demonstrate / reveal / confirm</span>
+</div>
+<p style="margin-top:10px"><b>📈 因果、推动与削弱词（抓准正反方向）</b></p>
+<div class="chips">
+<span class="chip"><b>引发</b> trigger / spark / induce</span><span class="chip"><b>推动/加速</b> boost / fuel / accelerate</span>
+<span class="chip"><b>源于/归因于</b> stem from / attribute to</span><span class="chip"><b>遏制/阻碍</b> curb / hinder / hamper</span>
+<span class="chip"><b>削弱/损害</b> undermine / erode / impair</span><span class="chip"><b>逆转</b> reverse</span>
+<span class="chip"><b>恶化</b> deteriorate</span><span class="chip"><b>抵消/弥补</b> offset / compensate for</span>
+</div>
+<p style="margin-top:10px"><b>🧠 讲座三大常考科普母题词（混个耳熟，听到不懵）</b></p>
+<div class="chips">
+<span class="chip"><b>认知的</b> cognitive</span><span class="chip"><b>偏见</b> bias</span>
+<span class="chip"><b>拖延</b> procrastination</span><span class="chip"><b>倦怠/疲劳</b> burnout / fatigue</span>
+<span class="chip"><b>共情</b> empathy</span><span class="chip"><b>激励/动机</b> incentive / motivation</span>
+<span class="chip"><b>通胀/衰退</b> inflation / recession</span><span class="chip"><b>自动化</b> automation</span>
+<span class="chip"><b>营收/预算</b> revenue / budget</span><span class="chip"><b>慢性病</b> chronic disease</span>
+<span class="chip"><b>免疫力</b> immunity</span><span class="chip"><b>肥胖/代谢</b> obesity / metabolism</span>
+<span class="chip"><b>生物多样性/栖息地</b> biodiversity / habitat</span>
+</div>
+</div></article>
+</section>
+
+<!-- 阅读 -->
+<section id="reading" data-cat="reading">
+<h2><span class="n">04</span>阅读 · 定位与同义替换</h2>
+<p class="lead">你已经 171 分，别推翻重来。只调整顺序和排除规则，把不该丢的分收回来。</p>
+
+<article class="item ov" data-cat="reading" data-k="速览 题型 占比 拿分技巧 阅读 35% 仔细阅读">
+<header><h3><span class="tag">速览</span>阅读 · 题型 / 占分 / 拿分技巧</h3><button class="copy">复制</button></header>
+<div class="body"><table>
+<tr><td><b>题型</b></td><td>选词填空 10 题（15 选 10）+ 长篇阅读匹配 10 题 + 仔细阅读 10 题</td></tr>
+<tr><td><b>占比</b></td><td>占总分 <b>35%</b>（248.5/710），40 分钟；仔细阅读单独占总分 <b>20%</b>（142/710）、占阅读 57%</td></tr>
+<tr><td><b>拿分技巧</b></td><td>① 先做仔细阅读（142 分），题文同序定位；② 正确答案＝同义替换，排除无中生有 / 偷换概念 / 因果倒置 / 绝对化；③ 选词填空限时 8 分钟、不空题</td></tr>
+</table></div></article>
+
+<article class="item ov" data-cat="reading" data-k="做题顺序 时间分配 40分钟 18 20 10 15 5 辩证">
+<header><h3><span class="tag">统筹</span>40 分钟怎么分 · 三套口径合一</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">顺序没有争议：<b>仔细阅读 → 长篇阅读 → 选词填空</b>（按分值从高到低）。网上流传至少三套时间口径，差异主要在选词填空，我取并集给建议：</p>
+<table>
+<tr><th>题型</th><th>口径 A</th><th>口径 B</th><th>口径 C</th><th>我的建议</th></tr>
+<tr><td>仔细阅读（142 分）</td><td>20 min</td><td>18~20</td><td>18~20</td><td><b>18~20，优先保证</b></td></tr>
+<tr><td>长篇阅读（71 分）</td><td>12 min</td><td>10~15</td><td>12~15</td><td><b>10~15，按自己速度</b></td></tr>
+<tr><td>选词填空（35.5 分）</td><td>8 min</td><td>约 5</td><td>3~5</td><td><b>3~8 弹性</b>，做不完涂满</td></tr>
+</table>
+<div class="evnote"><b>为什么区间这么宽：</b>选词填空从 3 到 8 分钟都有人推荐，取决于你标词性的速度。<span class="hl">关键是"一题超过 2 分钟就跳过"</span>，而不是卡死在某个总时长。做完后面的有可能反推前面的。<br><b>"允许放弃 2-3 个空"要正确理解：</b>放弃的是<b>纠结时间</b>，不是留空。空题永远 0 分，按词性蒙一个还有期望分——所以是"快速蒙完"，不是"空着"。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="仔细阅读 定位词 一级 二级 同义替换 三种形式 二选一 关键词">
+<header><h3><span class="tag g">细化</span>仔细阅读 · 定位词分级 + 二选一原则</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>核心：同义替换 &gt; 原词复现。</b>正确选项几乎不照搬原文，看到和原文一模一样的选项反而要警惕。</p>
+<p><b>定位词怎么选（分两级）：</b></p>
+<ul>
+<li><b>一级</b>：大写字母、人名、地名、数字年份——原文不会改写，定位最快。</li>
+<li><b>二级</b>：独特名词短语、限定性修饰词。</li>
+<li><span class="tag o">避坑</span> people / important / study 这类通篇反复出现的词<b>不能用来定位</b>。</li>
+</ul>
+<p><b>同义替换三种形式：</b></p>
+<ul>
+<li>词汇替换：important → significant / vital</li>
+<li>短语替换：take measures → adopt measures</li>
+<li>句式转换：主动 ↔ 被动；It is widely believed → Many people think</li>
+</ul>
+<div class="evnote"><b>二选一判断原则</b>：删掉两个选项的相同部分，看本质差异，<b>哪个能在原文找到明确证据就选哪个</b>。不要凭感觉、不要靠生活经验。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="仔细阅读 干扰项 偷换概念 无中生有 过度推理 绝对化 正反颠倒 40%">
+<header><h3><span class="tag o">必背</span>仔细阅读 · 五种干扰项长什么样</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>干扰类型</th><th>特征</th></tr>
+<tr><td><b>偷换概念</b></td><td>保留原文词汇，但换掉主语/对象/修饰词。约 40%，占比最高（经验估计）</td></tr>
+<tr><td><b>无中生有</b></td><td>原文完全没提，选项自己编的</td></tr>
+<tr><td><b>过度推理</b></td><td>原文说"可能"，选项说"一定"</td></tr>
+<tr><td><b>绝对化</b></td><td>含 must / never / all / only 的选项大概率错</td></tr>
+<tr><td><b>正反颠倒</b></td><td>和原文意思正好相反</td></tr>
+</table>
+<div class="evnote"><b>绝对化这条有例外</b>：如果原文同步出现绝对表述，那选项的 only / must 就成立。别一见绝对词就划掉——先看原文有没有同样绝对。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="长篇阅读 顺序不对应 定位词优先级 首句尾句 转折句 干扰段 考场自查">
+<header><h3><span class="tag g">细化</span>长篇匹配 · 顺序不对应，必须来回扫</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note"><b>和仔细阅读最大的区别：题干顺序和原文段落顺序完全不对应。</b>不能按题号顺着往下找，必须灵活来回扫读。</p>
+<p><b>定位词优先级</b>：数字/年份/专有名词 &gt; 核心名词短语 &gt; 因果标志词（account for / attribute to）&gt; 比较标志词 &gt; 表态词。</p>
+<p><b>三条规律：</b></p>
+<ul>
+<li><span class="ev c">经验</span> 约 80% 答案在段落<b>首句、尾句、转折句</b>（机构经验估计，非官方统计）。</li>
+<li><span class="ev b">真题验证</span> 一个段落可能对应两题，<b>匹配完别急着排除该段落</b>。官方大纲明确"有的段落可能对应两题，有的段落可能不对应任何一题"。</li>
+<li><span class="ev c">经验</span> 干扰段数量：机构常说"12~15 段中有 2~5 段不被选"。<b>官方大纲只规定文章约 1200 词、10 个句子，没规定段数</b>——段数当参考，别当成固定规则。</li>
+</ul>
+<div class="evnote"><b>考场自查</b>：如果 ≥3 道题都指向同一段落，大概率至少 2 道判断错了，优先重新核对语义。<br><b>绝对词例外</b>：题干出现 only / must / never / all 时，只有原文同步有绝对表述才成立。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="选词填空 词性后缀 名词 动词 形容词 副词 预判空格 中文意思">
+<header><h3><span class="tag g">细化</span>选词填空 · 后缀判词性 + 空格预判</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>第一步</b>（1 分钟）给 15 个选项标词性，靠后缀：</p>
+<table>
+<tr><th>后缀</th><th>词性</th><th>后缀</th><th>词性</th></tr>
+<tr><td>-tion / -ment</td><td>名词</td><td>-ize / -ate</td><td>动词</td></tr>
+<tr><td>-ful / -ive</td><td>形容词</td><td>-ly</td><td>副词</td></tr>
+</table>
+<p class="note">一词多性的都标出来。</p>
+<p><b>第二步</b>预判空格词性：</p>
+<ul>
+<li>a / an / the 后 → 名词</li>
+<li>to / 情态动词后 → 动词原形</li>
+<li>be 动词后 → adj / v-ing / v-ed</li>
+<li>名词前 → 形容词；主谓完整 → 副词</li>
+<li>and / or 前后词性一致</li>
+</ul>
+<p><b>第三步</b>同词性里看语义：逻辑关系（but / because）、感情色彩、固定搭配。</p>
+<div class="evnote"><b>一个实用顺序</b>：先快速标中文意思，再标词性。先理解句子要说什么，再看哪个词性能填进去，范围一下就小了。<br><b>第四步</b>通读检查：只有"互换后百分百更通顺"才改答案，别反复横跳。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="复盘 四步 二刷错题 定位原文 拆解干扰项 积累生词 长难句">
+<header><h3><span class="tag g">提分关键</span>真题复盘四步法 · 比刷题重要</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">技巧是"术"，复盘才是"道"。<b>认真复盘一套真题，胜过走马观花刷十套。</b></p>
+<ol>
+<li><b>二刷错题</b>：做完先别看解析，自己重做一遍错题，判断是定位错了还是没看懂。</li>
+<li><b>定位原文</b>：逐题找出答案在原文的出处并画出来，重点看<b>正确选项怎么对原文做同义替换</b>。</li>
+<li><b>拆解干扰项</b>：错误选项为什么错——偷换概念还是无中生有？搞清出题套路，下次才避得开。</li>
+<li><b>积累生词</b>：只记<b>题干、定位句、选项里的生词</b>，这些才是高频考点；别把整篇文章的生词都抄下来。</li>
+</ol>
+<div class="evnote">复盘时写的是"错因 + 那句原文"，不是"第几题错了"。你的错句本应该记这个。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="词汇 长难句 主干 定语从句 插入语 高频词 同义替换">
+<header><h3><span class="tag">基础</span>词汇与长难句 · 考场上怎么处理</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>词汇</b>：重点记真题里反复出现的高频词、核心话题词、常见同义替换词组——不是背单词书从 A 到 Z。</p>
+<p><b>长难句</b>：遇到读不懂的，先找<b>主干（主谓宾）</b>，忽略修饰成分（定语从句、插入语、状语），核心意思就出来了。</p>
+<div class="evnote">这跟翻译板块的"拆句、主干优先"是同一招，可以在两个题型上通用练。</div>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="同义替换 important significant demonstrate lead to 高频对照">
+<header><h3><span class="tag">必背</span>同义替换高频对照 20 组</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>题干常用</th><th>原文可能写成</th><th>题干常用</th><th>原文可能写成</th></tr>
+<tr><td>important</td><td>significant / vital / crucial</td><td>show</td><td>demonstrate / reveal / indicate</td></tr>
+<tr><td>cause</td><td>lead to / result in / give rise to</td><td>help</td><td>facilitate / assist / contribute to</td></tr>
+<tr><td>use</td><td>utilize / employ / adopt</td><td>enough</td><td>sufficient / adequate</td></tr>
+<tr><td>obvious</td><td>evident / apparent</td><td>choose</td><td>select / opt for</td></tr>
+<tr><td>problem</td><td>issue / challenge / obstacle</td><td>method</td><td>approach / means / strategy</td></tr>
+<tr><td>change</td><td>transform / alter / shift</td><td>good</td><td>favorable / beneficial</td></tr>
+<tr><td>bad</td><td>detrimental / adverse</td><td>think</td><td>argue / maintain / contend</td></tr>
+<tr><td>many</td><td>numerous / a host of</td><td>about</td><td>approximately / roughly</td></tr>
+<tr><td>now</td><td>currently / presently</td><td>because</td><td>due to / in that / since</td></tr>
+<tr><td>buy</td><td>purchase</td><td>job</td><td>occupation / profession</td></tr>
+</table>
+<p class="note">记住一条：<b>正确答案 = 原文的同义改写；原词照搬的选项往往是陷阱。</b></p>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="仔细阅读 定位 题文同序 态度题 步骤">
+<header><h3><span class="tag g">流程</span>仔细阅读（142 分）三步法</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li><b>只看题干，先不读选项</b>，圈 2~3 个定位词：专有名词 &gt; 数字时间 &gt; 复合词 &gt; 观点动词（argue / claim / suggest）。</li>
+<li><b>回原文定位精读</b>：按题文同序，一道题通常对应一段；精读定位句及其<b>前后 1~2 句</b>，答案基本就在这里。</li>
+<li><b>比对选项</b>，找同义改写，警惕偷换概念、无中生有、过度推理的干扰项；遇到态度题，找形容词和副词（fortunately / surprisingly / critical）。</li>
+</ol>
+<p class="note">时间：两篇共 18~20 分钟，每篇 9~10 分钟。一篇超过 12 分钟就先跳过，做完其他再回来。</p>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="匹配 长篇阅读 独特词 扫读 步骤">
+<header><h3><span class="tag g">流程</span>长篇阅读匹配（71 分）四步法</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li>一次性读完 10 个题干，圈<b>独特定位词</b>：大写、数字、复合词、生僻名词。</li>
+<li>先做定位词最独特的 3~4 题，不要从第一段按顺序读。</li>
+<li>扫读只看每段<b>首句、尾句和转折处</b>，找原词或同义复现。</li>
+<li>选过的段落划掉；剩下的用排除法，一段可对应两题。</li>
+</ol></div></article>
+
+<article class="item" data-cat="reading" data-k="选词填空 词性 步骤 不留空">
+<header><h3><span class="tag o">流程</span>选词填空（35.5 分）速做</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li>1 分钟标注 15 个选项词性：n. / v. / adj. / adv.</li>
+<li>看空格前后判断词性：冠词后是名词，be 动词后多是形容词或过去分词，主语后缺谓语。</li>
+<li>先填确定的，剩下按词性和语义猜一个，<b>绝不空题</b>。</li>
+</ol>
+<p class="note">给 3~8 分钟（看你标词性多快），到点就走，把时间留给仔细阅读和翻译。<b>允许快速蒙完 2~3 个空，但不能留空</b>——空题 0 分，蒙的还有期望分。一题卡超过 2 分钟立刻跳过。</p>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="错项 排除 无中生有 偷换概念 绝对化 因果倒置">
+<header><h3><span class="tag o">避坑</span>四类错误选项长什么样</h3><button class="copy">复制</button></header>
+<div class="body"><ol>
+<li><b>无中生有</b>：原文没提，但选项说得很有道理——文章没说就是错。</li>
+<li><b>偷换概念</b>：把 A 的特点安到 B 身上，主语或对象被换掉。</li>
+<li><b>因果倒置</b>：原文是 A 导致 B，选项说 B 导致 A。</li>
+<li><b>绝对化</b>：only / all / must / never / completely，原文是 may / some / often 时要警惕。</li>
+</ol></div></article>
+
+<article class="item ov" data-cat="reading" data-k="态度题 作者态度 skeptical critical cautious optimistic objective indifferent biased confused 陪跑词">
+<header><h3><span class="tag g">白捡14.2分</span>仔细阅读 · 态度题红黑榜（常考正确词 + 99% 必错陪跑词）</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">仔细阅读常考作者或学者态度（每题 14.2 分），很多人看懂了文章却死在不认识选项里的态度形容词。背熟这张表直接秒选：</p>
+<table>
+<tr><th>态度阵营</th><th>高频选项词（务必认清词义）</th></tr>
+<tr><td><b>🔴 负面 / 质疑 / 审慎</b><br><span class="note">六级最高频正确方向</span></td><td>怀疑质疑：<code>skeptical / dubious / doubtful</code> · 批判批评：<code>critical / disapproving</code> · 谨慎小心：<code>cautious / guarded / wary</code> · 忧虑担心：<code>apprehensive / concerned</code> · 悲观：<code>pessimistic / gloomy</code> · 讽刺：<code>ironic / sarcastic</code></td></tr>
+<tr><td><b>🟢 正面 / 支持 / 乐观</b></td><td>赞成支持：<code>favorable / approving / supportive</code> · 乐观有希望：<code>optimistic / hopeful / promising</code> · 热情：<code>enthusiastic</code> · 认同同情：<code>sympathetic</code></td></tr>
+<tr><td><b>🔵 客观 / 中立</b><br><span class="note">科普报道文常选</span></td><td>客观公正不偏不倚：<code>objective / neutral / impartial / detached / matter-of-fact</code></td></tr>
+<tr><td><b>⚫ 99% 必错陪跑词</b><br><span class="ev b">真题验证</span> <span class="note">看见基本直接排除！</span></td><td>① <b>漠不关心类</b>（作者专门写文章讨论，绝不可能漠不关心！）：<code>indifferent / unconcerned / apathetic</code><br>② <b>作者糊涂/偏见类</b>（学术议论文作者不会自认困惑或带偏见）：<code>confused / puzzled / ambiguous / biased / prejudiced / subjective</code><br>③ <b>纵容/过激类</b>：<code>indulgent / permissive</code>（纵容的） · <code>hostile / radical</code>（敌视/极端的，除非原文言辞极度激烈）</td></tr>
+</table>
+</div></article>
+
+<article class="item" data-cat="reading" data-k="高阶同义替换 熟词僻义 address compromise contain novel project account for subject to reservation yield dismiss">
+<header><h3><span class="tag">真题进阶</span>六级高阶同义替换 16 组 + 十二大"熟词僻义"刺客</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>Part 1 · 六级真题高频高阶替换（补齐基础表之上的拉分核心词）</b></p>
+<table>
+<tr><th>中文核心义</th><th>原文 / 选项常考高阶词 ↔ 同义替换</th><th>中文核心义</th><th>原文 / 选项常考高阶词 ↔ 同义替换</th></tr>
+<tr><td><b>削弱 / 损害</b></td><td><code>undermine / compromise / erode / impair</code> ↔ weaken / harm</td><td><b>源于 / 归因</b></td><td><code>stem from / derive from / attribute to</code> ↔ result from</td></tr>
+<tr><td><b>遏制 / 限制</b></td><td><code>curb / contain / restrain</code> ↔ limit / hold back</td><td><b>培养 / 助长</b></td><td><code>foster / cultivate / nurture / fuel</code> ↔ promote</td></tr>
+<tr><td><b>易受…伤害</b></td><td><code>vulnerable / susceptible / prone to</code> ↔ easily harmed</td><td><b>过时的</b></td><td><code>obsolete / outdated / outmoded</code> ↔ old-fashioned</td></tr>
+<tr><td><b>可行 / 务实</b></td><td><code>feasible / viable / pragmatic</code> ↔ practical / workable</td><td><b>急剧 / 显著</b></td><td><code>dramatic / drastic / substantial</code> ↔ sharp / huge</td></tr>
+<tr><td><b>不可或缺</b></td><td><code>indispensable / imperative</code> ↔ essential / vital</td><td><b>抵消 / 弥补</b></td><td><code>offset / compensate for</code> ↔ make up for / balance</td></tr>
+<tr><td><b>微妙 / 难懂</b></td><td><code>subtle / elusive / obscure</code> ↔ hard to notice / unclear</td><td><b>普遍 / 盛行</b></td><td><code>prevalent / pervasive / ubiquitous</code> ↔ widespread</td></tr>
+<tr><td><b>引发 / 招致</b></td><td><code>trigger / provoke / spark / incur</code> ↔ cause</td><td><b>质疑 / 挑战</b></td><td><code>call into question / cast doubt on</code> ↔ challenge</td></tr>
+<tr><td><b>与…一致</b></td><td><code>align with / coincide with</code> ↔ match / be consistent with</td><td><b>加剧 / 恶化</b></td><td><code>exacerbate / aggravate</code> ↔ worsen / intensify</td></tr>
+</table>
+<p style="margin-top:12px"><b>Part 2 · 十二大"熟词僻义"刺客（按初中意思读必翻车！）</b></p>
+<div class="chips">
+<span class="chip"><b>address</b> v. 解决、处理(问题)</span>
+<span class="chip"><b>compromise</b> v. 损害、危及(健康/安全)</span>
+<span class="chip"><b>contain</b> v. 遏制、控制(危机/情绪)</span>
+<span class="chip"><b>novel</b> adj. 新颖的、前所未有的</span>
+<span class="chip"><b>project</b> v. 预测、预计(projected)</span>
+<span class="chip"><b>account for</b> 占(比例)；解释(原因)</span>
+<span class="chip"><b>subject to</b> 易受…影响；服从于</span>
+<span class="chip"><b>reservation</b> 保留意见、疑虑(非仅预订)</span>
+<span class="chip"><b>yield</b> v. 产出(收益/结果)；屈服</span>
+<span class="chip"><b>critical</b> ①批判挑剔的 ②至关重要的</span>
+<span class="chip"><b>dismiss</b> v. 驳回；对…不屑一顾</span>
+<span class="chip"><b>check</b> v./n. 抑制(keep…in check)</span>
+</div>
+</div></article>
+
+<article class="item ov" data-cat="reading" data-k="选词填空 秒杀 ing ed 分词 副词 ly 蒙题 保底 3分钟">
+<header><h3><span class="tag o">3分钟抢分</span>选词填空 · 语法硬卡位口诀 + 最后 2 分钟保底蒙法</h3><button class="copy">复制</button></header>
+<div class="body">
+<p class="note">选词填空每题仅 3.55 分，留在最后做！时间只剩 3~5 分钟时，不靠通读全文，靠这四条语法卡位极速捞分：</p>
+<ol>
+<li><b><code>-ly</code> 副词最白给（必考 1~2 空，优先填！）</b>：句子主干已完整、夹在 <code>be/助动词 + ___ + 动词/形容词</code> 中间、或句首加逗号 <code>___ ,</code> → 直接从仅有的 2~3 个 <code>-ly</code> 副词里二选一！（<span class="tag o">避坑</span> <code>friendly / likely / costly / deadly</code> 是形容词不是副词！）</li>
+<li><b><code>-ing</code> vs <code>-ed</code> 分词秒判（必考 2~3 空）</b>：修饰名词时，表"主动/令人…"选 <code>-ing</code>（<code>growing concern / convincing evidence</code>），表"被动/感到…/已完成"选 <code>-ed</code>（<code>limited time / unexpected result</code>）；空格后紧跟 <code>by / with / to</code> 且前有 <code>be</code> 动词 → 90% 填 <code>-ed</code>。</li>
+<li><b>动词原形与三单硬淘汰</b>：<code>to / 情态动词(can/will/may) / do not</code> 后无脑锁定<b>动词原形</b>；第三人称单数主语后缺谓语 → 原形动词直接全淘汰，只看带 <code>-s</code> 或过去式 <code>-ed</code> 的词。</li>
+<li><b>剩最后 1~2 分钟的数学保底蒙法</b>：先把最好锁定的<b>副词空</b>和<b><code>to ___</code> 原形空</b>填完；若还剩 4~5 个空彻底没时间看，<b>全部涂同一个尚未用过的高频词性选项（如某个名词或动词）</b>——15 选 10 不重复，统一涂一个未用词大概率稳中 1 空保底拿分，绝不留空白！</li>
+</ol>
+</div></article>
+</section>
+
+<!-- 验证技巧 -->
+<section id="evidence" data-cat="evidence">
+<h2><span class="n">05</span>验证技巧 · 哪些是真的有用</h2>
+<p class="lead">把"前人验证"拆成三个等级，不把经验当铁律。<b>研究支持</b>＝有公开发表的实验或研究；<b>真题验证</b>＝历年真题规律与高分考生复盘反复出现；<b>经验共识</b>＝广泛流传但缺严格证据，个体差异大。</p>
+
+<article class="item" data-cat="evidence" data-k="证据 分级 边界 研究 真题 经验">
+<header><h3><span class="tag o">先读这个</span>证据等级说明</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><span class="ev a">研究支持</span> 有实验或系统性研究支持，可信度最高，但效果大小受基础水平影响。</p>
+<p><span class="ev b">真题验证</span> 从历年真题和大量考生复盘中归纳出的稳定规律，实用性强，但不是官方命题说明。</p>
+<p><span class="ev c">经验共识</span> 流传很广、很多人觉得有用，缺少严格证据。可以用，但别当成一定成立。</p>
+<div class="evnote">任何技巧都只是提高概率，不保证分数。两天时间有限，优先做"研究支持 + 真题验证"的项。</div>
+</div></article>
+
+<article class="item" data-cat="evidence" data-k="写作 语块 提纲 校对 字数 formulaic planning">
+<header><h3>写作 · 被验证有效的 4 个动作</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="evrow"><span class="ev a">研究支持</span> <b>背"半句级语块"，不背孤立单词</b><br>
+把 There is no denying that… / A good case in point is… / Only in this way can we… 当作整体存储和调用。二语写作研究把公式化语块视为流利度与语言质量的重要来源（如 Wray 的公式化语言研究）。<br>
+<div class="evnote">边界：背整篇范文生硬套用会降分；语块要小到能灵活填词。</div></div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>动笔前 3 分钟列提纲</b><br>
+用中文写下 2 个理由 + 1 个例子再动笔。写前计划普遍被发现能改善内容组织和结构复杂度。<br>
+<div class="evnote">边界：限时考试里计划控制在 3~5 分钟，过长会挤压成文时间；对语言准确度帮助有限。</div></div>
+<div class="evrow"><span class="ev b">真题验证</span> <b>字数写满 180~200 词，分 3 段</b><br>
+字数不足会直接影响内容完整性得分；三段式最便于阅卷人快速抓住结构。<br>
+<div class="evnote">边界：不是越长越好，跑题的长文更差。</div></div>
+<div class="evrow"><span class="ev b">真题验证</span> <b>最后 3 分钟做"专项校对"</b><br>
+只查主谓一致、时态、单复数、拼写，不要通读重写。这是考生复盘中性价比最高的收尾动作。</div>
+</div></article>
+
+<article class="item" data-cat="evidence" data-k="翻译 拆句 释义 补偿 对照 复盘 chunking compensation">
+<header><h3>翻译 · 被验证有效的 4 个动作</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="evrow"><span class="ev b">真题验证</span> <b>长句拆短，主干优先</b><br>
+中文重意合、英文重形合。先写"谁 + 做什么"，再加时间、地点、修饰。历年真题参考译文普遍采用拆分，而不是硬译长句。</div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>文化空缺词用释义或补偿</b><br>
+翻译研究中的 compensation / paraphrase 策略：遇到无对应词的中国文化概念，用简短解释替代。例如"科举"写成 a traditional Chinese examination system。<br>
+<div class="evnote">边界：释义要短，别解释成另一个段落，否则会改变信息重心。</div></div>
+<div class="evrow"><span class="ev b">真题验证</span> <b>译后对照参考译文，记"想说但没写出"的表达</b><br>
+整理成个人清单，第二天早上再过一遍。相比于再译一篇，这个动作更直接补上表达缺口。</div>
+<div class="evrow"><span class="ev c">经验共识</span> <b>不会就绕，绝不空句</b><br>
+空句一定不得分，简单词把意思说出来还能拿到大部分意思分。这是考生长期验证的保底策略，但属于经验层面。</div>
+</div></article>
+
+<article class="item" data-cat="evidence" data-k="听力 预读 精听 信号词 话语标记 笔记 视听一致">
+<header><h3>听力 · 被验证有效的 5 个动作</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="evrow"><span class="ev a">研究支持</span> <b>放音前预读选项</b><br>
+圈名词、动词、形容词，横向比较四个选项的差异。预读让听者带着预期去听，是听力策略培训中最稳定的有效项之一（听力学习策略研究的共识结论）。<br>
+<div class="evnote">边界：Directions 时间有限，读不完就读题干关键词，别为了读完错过放音。</div></div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>精听错题，而不是泛听新题</b><br>
+把错题对应的 1~2 分钟反复听到能跟上语速。重复听与听写类训练在二语听力中有实证支持，短期内比"多听一套"更有效。</div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>抓话语标记</b><br>
+however / because / for example / in fact 这类信号词会提示信息结构，对话语标记的研究显示它们能帮助理解与回忆。<br>
+<div class="evnote">边界：信号词是"高概率出题位置"，不是"一定出答案"。</div></div>
+<div class="evrow"><span class="ev b">真题验证</span> <b>讲座题优先</b><br>
+10 题 × 14.2 分 = 142 分，占听力 57%。同样的时间投在讲座题上，回报远高于听力篇章和长对话。</div>
+<div class="evrow"><span class="ev c">经验共识</span> <b>视听一致 + 卡住 5 秒就放掉</b><br>
+正确选项常含你听到的实词或同义改写；一题没跟上就立刻跟下一题。这是考生复盘的高频经验，但不是官方命题规则，别当成唯一依据。</div>
+</div></article>
+
+<article class="item" data-cat="evidence" data-k="阅读 题文同序 定位 同义替换 干扰项 先题后文 精读">
+<header><h3>阅读 · 被验证有效的 5 个动作</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="evrow"><span class="ev b">真题验证</span> <b>题文同序 + 定位词优先级</b><br>
+仔细阅读的题目顺序与段落顺序基本一致。定位词优先级：专有名词 &gt; 数字时间 &gt; 复合词 &gt; 观点动词。</div>
+<div class="evrow"><span class="ev b">真题验证</span> <b>同义替换是核心考点</b><br>
+正确答案通常是原文的同义改写，原词照搬的选项多为干扰项。这是六级阅读最稳定的命题规律之一。</div>
+<div class="evrow"><span class="ev b">真题验证</span> <b>排除四类干扰项</b><br>
+无中生有、偷换概念、因果倒置、绝对化（only / all / must / never）。做完先排除，再比对剩余选项。</div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>先看题再读文，但别完全跳过文章</b><br>
+任务导向的阅读能提升细节定位效率；但完全不读文章会丢主旨题和态度题。正确做法是"题 → 定位句 → 回看上下文"。</div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>错题精读 &gt; 盲目刷题</b><br>
+分析定位句和改写关系属于深加工，比单纯刷量更有效。配合"合上答案复述为什么选"（检索练习），效果更稳（Roediger &amp; Karpicke 2006 的测试效应）。<br>
+<div class="evnote">边界：精读耗时，两天里只对错题做，不要对全篇做。</div></div>
+</div></article>
+
+<article class="item" data-cat="evidence" data-k="通用 检索练习 间隔 交错 睡眠 测试效应 spaced retrieval">
+<header><h3>跨板块 · 有实验证据的 4 个学习策略</h3><button class="copy">复制</button></header>
+<div class="body">
+<div class="evrow"><span class="ev a">研究支持</span> <b>检索练习</b><br>
+合上资料自己默写框架、复述表达，比反复看更有效。测试效应（testing effect）是认知心理学中证据最扎实的策略之一（Roediger &amp; Karpicke, 2006）。<br>
+<div class="evnote">用法：背完一套框架，立刻合上网页默写一遍。</div></div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>间隔回顾</b><br>
+分散的多次短时复习优于一次长时间突击（Cepeda 等, 2006）。即使只有两天，也要把表达库分成"今晚 / 明早 / 考前"三次过。<br>
+<div class="evnote">边界：两天内的间隔效果有限，但零成本，值得做。</div></div>
+<div class="evrow"><span class="ev a">研究支持</span> <b>交错练习</b><br>
+把听力、阅读、写译穿插安排，比一整天只做一项更利于区分和保持。</div>
+<div class="evrow"><span class="ev c">经验共识</span> <b>考前不刷新题 + 保证睡眠</b><br>
+疲劳对听力状态影响明显，考前夜熬夜刷套题往往得不偿失。属经验判断，但代价很低，建议照做。</div>
+</div></article>
+</section>
+
+<!-- 速记 -->
+<section id="quick" data-cat="quick">
+<h2><span class="n">06</span>一页速记 · 打印出来带进考场</h2>
+<p class="lead">点右上角"只看速记页"再打印，就只输出这一页。</p>
+
+<article class="item" data-cat="quick" data-k="应急 没写完 没听清 时间不够 涂卡 意外 考场">
+<header><h3><span class="tag o">救场</span>考场应急预案 · 出意外时怎么做</h3><button class="copy">复制</button></header>
+<div class="body">
+<table>
+<tr><th>意外情况</th><th>立刻这么做</th></tr>
+<tr><td>作文写到一半没时间了</td><td>别追求完整论证，<b>立刻收尾写一句结尾</b>（The real question is not whether… but how… 直接套）。宁可短、结构缺，也不能没有结尾段——三段齐全比字数更重要。</td></tr>
+<tr><td>听力某题没听清</td><td>卡住 5 秒立刻放掉，盯下一题选项。<b>绝不影响下一题</b>。实在没抓住就按听到的零散实词选一个，绝不空。</td></tr>
+<tr><td>一整段讲座都没跟上</td><td>抓你听到的个别词（人名、数字、because/however 后的半句），选含这些词的选项。视听一致优先于推理。</td></tr>
+<tr><td>阅读时间不够</td><td>先保仔细阅读（每题 14.2 分），匹配题用定位词快速扫，<b>选词填空整体蒙一个词性填完</b>——它只有 35.5 分，不值得占用翻译时间。</td></tr>
+<tr><td>翻译遇到不会的词</td><td>用上位词或拼音+解释绕过去，比如"红包"写 red envelope (gift money)。<b>绝不空句</b>，写错也比空着强。</td></tr>
+<tr><td>涂卡来不及</td><td>听力必须边听边涂（听力后立刻收卡 1）。阅读翻译的卡 2 在交卷前一次性涂完，<b>最后 3 分钟停笔专门涂卡</b>，宁可少写两句也要涂满。</td></tr>
+<tr><td>发现答案涂错行</td><td>保持冷静，从错题那题开始逐题核对题号改正，不要整张重涂，避免越改越乱。</td></tr>
+</table>
+<div class="evnote">总原则：<b>任何情况下都不留空、不纠结、不崩心态</b>。六级采用常模参照计分，蒙对一题就有分，空题永远是 0。</div>
+</div></article>
+
+<article class="item" data-cat="quick" data-k="速记 一页纸 骨架 表达 信号词 时间轴">
+<header><h3><span class="tag g">打印</span>考前速记一页纸</h3><button class="copy">复制</button></header>
+<div class="body">
+<p><b>作文四句骨架（低撞车版）</b><br>
+① Rarely has a social topic drawn such divided reactions as ___. Some read it as progress, others see the costs piling up.<br>
+② The first thing worth noting is that ___. Consider ___, where ___.<br>
+③ Nor should we ignore ___. The catch is that ___, so a workable approach is to ___.<br>
+④ The real question is not whether we should ___, but how we can do it well.<br>
+字数 180~200，三段，全文只用 1~2 个亮点句，写不准就换简单句。<br>
+30 分钟流程：审题定题型 3 → 中文列 2 理由+1 例 2 → 写三段 22 → 专项检查 3。写不完先收尾，三段齐全比字数重要。</p>
+
+<p><b>翻译十个必写表达</b><br>
+随着…的发展 with the development of · 越来越 increasingly · 被认为是 be regarded as · 不仅…而且 not only…but also · 据说 It is said that · 因此 therefore · 有利于 be beneficial to · 传承 carry forward · 象征 symbolize · 追溯到 date back to · 使…成为… make … one of … · 发挥重要作用 play a vital role in · 产生深远影响 have a profound impact on<br>
+<b>易错</b>：近年来/自古以来+现在完成时，古代/朝代+过去时，客观事实+一般现在时（段内换时间词立刻切时态）｜however / therefore / moreover 前必须打句号，禁逗号连两句｜one of + 最高级 + 名词复数｜not only 句首要倒装。<br>
+<b>生词保命</b>：5 秒想不起立刻换！动词降级（促进→help…grow）｜器物述功能（a machine used to…）｜文化词嵌同位语（Zongzi, a kind of traditional Chinese food, 别塞完整句造双谓语），绝不裸写拼音、绝不空句。</p>
+
+<p><b>听力三节打法 + 信号词</b><br>
+A 长对话：盯第二个人，抓 But / Well / Actually｜B 篇章：题文同序，头两句 + 末两句 + 转折后出答案｜C 讲座（142 分重点）：开头 30 秒主旨、主体 first/another/finally、结尾 30 秒结论<br>
+信号词：因果 because / therefore · 转折 however / but / actually · 举例 for example / first · 定义 that is / which means<br>
+<b>防坑与救急</b>：警惕隐形否定（hardly / rarely / far from / anything but＝绝非 / reluctant / overlook）；两项相反或极似必居其一；没听懂选委婉词（may/tend to）+实词复现，排极端词。听到关键词就选，卡住 5 秒立刻放掉，边听边涂卡。</p>
+
+<p><b>阅读三条铁律</b><br>
+顺序：仔细阅读 18~20min → 匹配 10~15min → 选词填空 3~8min；正确答案 = 同义改写，原词照搬多陷阱；绝对化选项（only / all / never）先查原文是否也绝对，再决定排不排；选词填空先秒填 -ly 副词和 to do 原形，做不完统一涂未用词绝不留空。<br>
+<b>态度与僻义</b>：态度题直接排 indifferent / apathetic / biased / confused / indulgent；熟词僻义谨记 address(解决)、compromise(损害)、contain(遏制)、novel(新颖)、dismiss(驳回)、reservation(疑虑)。</p>
+
+<p><b>考场时间轴</b><br>
+写作 30 → 听力 30 → 收卡 5 → 仔细阅读 18~20 → 匹配 10~15 → 选词填空 3~8 → 翻译 30（净作答 130 分钟，考场共 145 分钟）</p>
+
+<p><b>三条底线</b><br>
+所有题都涂满，不留空；翻译写满不空句；23:30 前睡觉，不熬夜。</p>
+</div></article>
+</section>
+
+<div class="empty" id="empty">没有找到匹配的内容，换个关键词试试。</div>
+</div>
+
+<script>
+(function(){
+  var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('.item')),
+      secs=[].slice.call(document.querySelectorAll('section')),empty=document.getElementById('empty'),
+      filter='all';
+  function apply(){
+    var s=q.value.trim().toLowerCase(),shown=0;
+    items.forEach(function(it){
+      var catOK=(filter==='all'||it.dataset.cat===filter);
+      var text=(it.textContent+' '+(it.dataset.k||'')).toLowerCase();
+      var qOK=!s||text.indexOf(s)>-1;
+      var ok=catOK&&qOK;
+      it.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    secs.forEach(function(sec){
+      var vis=[].slice.call(sec.querySelectorAll('.item')).some(function(it){return it.style.display!=='none'});
+      sec.style.display=vis?'':'none';
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  q.addEventListener('input',apply);
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    filter=b.dataset.f;
+    [].slice.call(this.querySelectorAll('button')).forEach(function(x){x.classList.toggle('on',x===b)});
+    apply();
+  });
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var txt=b.parentNode.parentNode.querySelector('.body').innerText;
+      function done(){b.textContent='已复制';b.classList.add('done');setTimeout(function(){b.textContent='复制';b.classList.remove('done')},1500)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else{fallback()}
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');done()}catch(e){b.textContent='请手动复制'}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+  var mini=document.getElementById('mini');
+  mini.addEventListener('click',function(){
+    document.body.classList.toggle('minimal');
+    var on=document.body.classList.contains('minimal');
+    mini.textContent=on?'恢复全部':'只看速记页';
+    mini.classList.toggle('act',on);
+    filter='all';q.value='';
+    [].slice.call(document.querySelectorAll('#filters button')).forEach(function(x){x.classList.toggle('on',x.dataset.f==='all')});
+    apply();
+  });
+  document.getElementById('print').addEventListener('click',function(){window.print()});
+})();
+</script>
+</body>
+</html>

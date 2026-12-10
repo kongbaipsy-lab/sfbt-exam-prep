@@ -42,7 +42,15 @@ h2 .n{width:26px;height:26px;border-radius:8px;background:var(--a2);color:var(--
 .callout{border-left:3px solid var(--a);padding:10px 13px;border-radius:8px;font-size:13.5px}
 .evrow{margin:0 0 15px}.evrow:last-child{margin-bottom:0}
 .ov{border-left:4px solid var(--a)}.ov .body{background:#fafcff}
-code{background:#eef3ff;color:#2f5fc4;padding:1px 6px;border-radius:5px;font-size:13px;font-family:inherit}
+.item.core{border-left:4px solid #e11d48;border-color:#f3c6ce;box-shadow:0 6px 22px rgba(225,29,72,.075)}
+.item.core>header{background:linear-gradient(90deg,#fff4f6 0%,#fcfdff 60%)}
+.item.core>header h3::after{content:"🔥 必背重点";font-size:11px;padding:2px 8px;border-radius:99px;background:#ffe4e6;color:#be123c;font-weight:800}
+button#coreBtn{border-color:#fda4af;color:#be123c;background:#fff5f6}
+button#coreBtn:hover{border-color:#e11d48;color:#e11d48}
+button#coreBtn.act{background:#e11d48;border-color:#e11d48;color:#fff}
+.legend{background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 14px;margin:-6px 0 18px;font-size:12.5px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;box-shadow:var(--sh)}
+.legend .lb{font-weight:800;color:var(--ink)}
+code{background:#eef3ff;color:#2f5fc4;padding:1px 6px;border-radius:5px;font-size:13px;font-family:inherit;font-weight:600}
 .ov table{margin-top:0}.ov td{padding:6px 10px}
 .copy{font-size:12px;padding:5px 10px;flex:none}
 .copy.done{background:var(--g2);color:var(--g);border-color:var(--g)}
@@ -57,7 +65,15 @@ tr:last-child td{border-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .chip{background:#f5f7fb;border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:12.5px}
 .chip b{color:var(--a)}
-.hl{background:linear-gradient(transparent 60%,#ffe6a5 60%);font-weight:700}
+.chip.hot{background:#fff9eb;border-color:#f59e0b;box-shadow:0 1px 4px rgba(245,158,11,.12);font-weight:600}
+.chip.hot b{color:#b45309}.chip.hot b::before{content:"★ ";color:#ea580c}
+.chip.warn{background:#fff5f5;border-color:#fca5a5}
+.chip.warn b{color:#dc2626}.chip.warn b::before{content:"⚠ ";font-size:11px}
+.hl{background:linear-gradient(transparent 50%,#ffe082 50%);font-weight:700;color:#111;padding:0 2px;border-radius:2px}
+.key{background:#e8f0fe;color:#1d4ed8;font-weight:700;padding:1px 6px;border-radius:5px}
+.bad{background:#fee2e2;color:#b91c1c;font-weight:700;padding:1px 6px;border-radius:5px}
+.ok{background:#dcfce7;color:#15803d;font-weight:700;padding:1px 6px;border-radius:5px}
+.hot{color:#c2410c;font-weight:800}
 .note{font-size:12.5px;color:var(--soft);margin-top:9px}
 .essay{background:#fbfcff;border-left:3px solid var(--a);padding:12px 15px;margin:10px 0;font-size:14px;line-height:1.85}
 .essay .title{font-weight:800;color:var(--a);margin-bottom:4px}
@@ -95,11 +111,20 @@ body.minimal .toolbar .filters{display:none}
     <button data-f="evidence">验证技巧</button>
     <button data-f="quick">速记页</button>
   </div>
+  <button id="coreBtn">🔥 只看必背重点</button>
   <button id="mini">只看速记页</button>
   <button id="print">打印</button>
 </div></div>
 
 <div class="wrap">
+<div class="legend">
+  <span class="lb">👀 重点速识图例：</span>
+  <span><span style="background:#ffe4e6;color:#be123c;padding:2px 8px;border-radius:99px;font-weight:800;font-size:11.5px">🔥 必背重点</span> 第一优先级卡片（可点右上角一键筛选）</span>
+  <span><span class="hl">荧光黄</span> 万能铁律 / 范文可抄骨架</span>
+  <span><span class="chip hot" style="padding:2px 7px"><b>五星高频词</b></span> 优先背熟</span>
+  <span><span class="bad">红底警示</span> 致命扣分坑 / 必排错项</span>
+  <span><span class="ok">绿底动作</span> 高性价比抢分点</span>
+</div>
 
 <!-- 题型地图 -->
 <section id="map" data-cat="map">
@@ -111,24 +136,24 @@ body.minimal .toolbar .filters{display:none}
 <div class="body">
 <table>
 <tr><th>部分</th><th>时间</th><th>分值</th><th>题型</th><th>题量</th></tr>
-<tr><td>写作 Part I</td><td>30 min</td><td>106.5（15%）</td><td>短文写作</td><td>1 篇，150~200 词</td></tr>
-<tr><td>听力 Part II</td><td>30 min</td><td>248.5（35%）</td><td>长对话 / 听力篇章 / 讲座</td><td>25 题（8+7+10）</td></tr>
-<tr><td>阅读 Part III</td><td>40 min</td><td>248.5（35%）</td><td>选词填空 / 长篇匹配 / 仔细阅读</td><td>30 题（10+10+10）</td></tr>
+<tr><td>写作 Part I</td><td>30 min</td><td>106.5（15%）</td><td>短文写作</td><td>1 篇，<span class="hl">150~200 词</span></td></tr>
+<tr><td><b>听力 Part II</b></td><td>30 min</td><td><span class="key">248.5（35%）</span></td><td>长对话 / 听力篇章 / <b>讲座</b></td><td>25 题（8+7+<b>10</b>）</td></tr>
+<tr><td><b>阅读 Part III</b></td><td>40 min</td><td><span class="key">248.5（35%）</span></td><td>选词填空 / 长篇匹配 / <b>仔细阅读</b></td><td>30 题（10+10+<b>10</b>）</td></tr>
 <tr><td>翻译 Part IV</td><td>30 min</td><td>106.5（15%）</td><td>段落汉译英</td><td>1 段，180~200 汉字</td></tr>
 </table>
-<div class="evnote">实际流程：15:00–15:10 发卷，15:10–15:40 写作，15:40–16:10 听力，16:10–16:15 收答题卡 1，16:15–17:25 做阅读和翻译。阅读与翻译共 70 分钟，自己分配；作文和听力收答题卡 1，阅读和翻译在答题卡 2。</div>
+<div class="evnote">实际流程：15:00–15:10 发卷，15:10–15:40 写作，15:40–16:10 听力，<span class="bad">16:10–16:15 立刻收答题卡 1（听力必须边听边涂！）</span>，16:15–17:25 做阅读和翻译（共 70 分钟自己分配）。</div>
 </div></article>
 
-<article class="item ov" data-cat="map" data-k="占比 拿分技巧 四大板块 15% 35% 汇总">
+<article class="item ov core" data-cat="map" data-k="占比 拿分技巧 四大板块 15% 35% 汇总">
 <header><h3><span class="tag g">汇总</span>四个部分 · 占比 + 拿分技巧一张表</h3><button class="copy">复制</button></header>
 <div class="body"><table>
 <tr><th>部分</th><th>占总分</th><th>拿分技巧（只列最关键的）</th></tr>
-<tr><td>写作</td><td><b>15%</b></td><td>结构清楚 + 180~200 词；低撞车亮点句 1~2 个；最后 3 分钟专项校对</td></tr>
-<tr><td>听力</td><td><b>35%</b></td><td>预读选项 + 五类信号词；<b>讲座题 142 分优先</b>；边听边涂、卡住就放</td></tr>
-<tr><td>阅读</td><td><b>35%</b></td><td>仔细阅读 142 分优先；同义替换 + 排除四类干扰项；选词填空限时 8 分钟</td></tr>
-<tr><td>翻译</td><td><b>15%</b></td><td>长句拆短、主干优先；文化词释义、不空句；时态统一 + 译后对照</td></tr>
+<tr><td>写作</td><td><b>15%</b></td><td><span class="hl">三段式结构清楚 + 180~200 词</span>；低撞车亮点句 1~2 个；<span class="ok">最后 3 分钟专项校对语法</span></td></tr>
+<tr><td>听力</td><td><b>35%</b></td><td>预读选项反推考点 + 五类信号词；<span class="key">讲座题 142 分（20%）最优先</span>；<span class="bad">卡住 5 秒立刻放掉</span>、边听边涂</td></tr>
+<tr><td>阅读</td><td><b>35%</b></td><td><span class="key">仔细阅读 142 分（20%）最优先</span>；<span class="hl">正确答案＝同义替换</span>，排掉干扰项；<span class="bad">选词填空限时 3~8 分钟绝不留空</span></td></tr>
+<tr><td>翻译</td><td><b>15%</b></td><td><span class="hl">长句拆短、主干优先</span>；生词 5 秒止损用上位词/同位语绕行，<span class="bad">绝不空句</span>；<span class="ok">段内看时间词切时态</span></td></tr>
 </table>
-<div class="evnote">听力内部的讲座题、阅读内部的仔细阅读，各占总分 <b>20%</b>，是单题性价比最高的两块。</div>
+<div class="evnote">听力内部的<b>讲座题</b>、阅读内部的<b>仔细阅读</b>，各占总分 <span class="key">20%（各 142 分，合计 284 分！）</span>，是单题性价比最高的两块王牌。</div>
 </div></article>
 
 <article class="item" data-cat="map" data-k="写作 题型 现象 观点 谚语 应用文 提纲 图表">
@@ -268,12 +293,12 @@ body.minimal .toolbar .filters{display:none}
 <p class="note">按近年真题出现频率归纳，<b>不是押题</b>。每个只背开头和论证角度，中间用低撞车框架填空。</p>
 <table>
 <tr><th>高频主题</th><th>如果出现，可这样开头（低撞车）</th></tr>
-<tr><td>AI 与独立思考</td><td>Rarely has a tool drawn such divided reactions as AI. Few would dispute its efficiency, yet the question of independent thought remains open.</td></tr>
-<tr><td>社交媒体与关系</td><td>Ask ten people whether social media brings us closer and you will get ten different answers.</td></tr>
-<tr><td>青年职业准备</td><td>The debate over career preparation is less about degrees than about adaptability.</td></tr>
-<tr><td>教师 / 教育的影响</td><td>Behind the apparent simplicity of a teacher's role lies a lasting influence on how we think.</td></tr>
-<tr><td>环保低碳生活</td><td>Nor should we ignore the small choices that quietly shape our environment.</td></tr>
-<tr><td>文化传承</td><td>What tends to be missed in this discussion is that tradition survives only when the young take it up.</td></tr>
+<tr><td><span class="hot">★ AI 与独立思考</span></td><td><span class="hl">Rarely has a tool drawn such divided reactions as</span> AI. Few would dispute its efficiency, yet the question of independent thought remains open.</td></tr>
+<tr><td><span class="hot">★ 社交媒体与关系</span></td><td><span class="hl">Ask ten people whether</span> social media brings us closer <span class="hl">and you will get ten different answers.</span></td></tr>
+<tr><td><span class="hot">★ 青年职业准备</span></td><td><span class="hl">The debate over</span> career preparation <span class="hl">is less about</span> degrees <span class="hl">than about</span> adaptability.</td></tr>
+<tr><td>教师 / 教育的影响</td><td><span class="hl">Behind the apparent simplicity of</span> a teacher's role <span class="hl">lies</span> a lasting influence on how we think.</td></tr>
+<tr><td>环保低碳生活</td><td><span class="hl">Nor should we ignore</span> the small choices that quietly shape our environment.</td></tr>
+<tr><td><span class="hot">★ 文化传承</span></td><td><span class="hl">What tends to be missed in this discussion is that</span> tradition survives only when the young take it up.</td></tr>
 <tr><td>学业与实践平衡</td><td>The real question is not whether practice matters, but how much weight it should carry.</td></tr>
 <tr><td>健康生活方式</td><td>As the pace of life quickens, the value of a healthy routine is hard to overstate.</td></tr>
 </table>
@@ -296,18 +321,18 @@ body.minimal .toolbar .filters{display:none}
 <div class="evnote">人物 + 成就 + 数据（"被誉为…研发出…产量提高…"）是翻译最高频句式，务必背熟：known as / developed / can increase … by …</div>
 </div></article>
 
-<article class="item ov" data-cat="real" data-k="翻译预测 2026 景德镇 瓷器 人形机器人 长征精神 新质生产力 人工智能 AI短剧 非遗活化 数字文博 智慧农业 塔克拉玛干 治沙 茶马古道 家训 第一梯队 第二梯队">
+<article class="item ov core" data-cat="real" data-k="翻译预测 2026 景德镇 瓷器 人形机器人 长征精神 新质生产力 人工智能 AI短剧 非遗活化 数字文博 智慧农业 塔克拉玛干 治沙 茶马古道 家训 第一梯队 第二梯队">
 <header><h3><span class="tag p">2026 预测全收录</span>翻译预测 · 第一梯队（5 大必练）+ 第二梯队（6 大高概率）</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note">完整收录全网多源预测词（一词不删），同时修正了个别译法瑕疵并保留保底提示。<b>第一梯队优先背熟，第二梯队过眼混个眼熟</b>，考场真忘拼写就用「5 秒生词绕行法」兜底。</p>
-<p><b>🔥 第一梯队：多源共识，优先背</b></p>
+<p class="note">完整收录全网多源预测词（一词不删），同时修正了个别译法瑕疵并保留保底提示。<span class="hl">第一梯队优先背熟（黄底为跨题通用王牌词），第二梯队混眼熟</span>，考场真忘拼写就用「5 秒生词绕行法」兜底。</p>
+<p><span class="ok">🔥 第一梯队：多源共识，优先背熟</span></p>
 <table>
-<tr><th>预测主题</th><th>完整核心词汇（全保留 + 纠偏注释）</th></tr>
-<tr><td><b>1. 景德镇手工瓷业遗存</b><br><span class="note">10+ 来源 · 世遗热点（注：2026.7 申遗成功）</span></td><td>景德镇手工瓷业遗存 <code>Jingdezhen Handicraft Porcelain Industry Sites</code>（或 <code>the Jingdezhen Handmade Porcelain Industry Heritage</code>）· 世界遗产名录 <code>the World Heritage List</code> · 传统制瓷工艺 <code>traditional porcelain-making techniques</code> · 文化遗产 <code>cultural heritage</code> · 丝绸之路 <code>the Silk Road</code> · 文创产业 <code>cultural and creative industries</code> · 让古老文明焕发新生 <code>breathe new vitality into this ancient culture</code></td></tr>
-<tr><td><b>2. 人形机器人</b><br><span class="note">7 来源 · 科技最高频</span></td><td>人形机器人 <code>humanoid robot</code> · 养老护理 <code>elderly care</code> · 危险环境 <code>hazardous environments</code> · 运动控制 <code>motion control</code> · 感知智能 <code>perception intelligence</code> · 高倍电池 <code>high-capacity / high-rate battery</code> · 被寄望于 <code>be expected to</code></td></tr>
-<tr><td><b>3. 长征精神</b><br><span class="note">红色主题 · 胜利 90 周年</span></td><td>长征精神 <code>the Long March spirit</code> · 革命理想 <code>revolutionary ideals</code> · 信念 <code>convictions</code> · 艰苦奋斗 <code>endure hardships</code>（动词）/ <code>hard struggle</code>（名词）· 传承红色基因 <code>inherit the revolutionary bloodline / carry forward revolutionary traditions</code> · 振兴 <code>rejuvenation</code> · 民族复兴 <code>national rejuvenation</code></td></tr>
-<tr><td><b>4. 新质生产力</b><br><span class="note">政策热点</span></td><td>新质生产力 <code>new quality productive forces</code> · 高质量发展 <code>high-quality development</code> · 创新驱动 <code>innovation-driven</code> · 科技自立自强 <code>scientific and technological self-reliance</code> · 战略性新兴产业 <code>strategic emerging industries</code> · 数字经济 <code>digital economy</code></td></tr>
-<tr><td><b>5. 人工智能（含 AI 短剧/日常）</b></td><td>人工智能 <code>artificial intelligence</code> · AI 短剧 <code>AI short dramas</code> · 个性化推荐 <code>personalized recommendation</code> · 沉浸式体验 <code>immersive experience</code> · 颠覆传统行业 <code>disrupt traditional industries</code> · 算法 <code>algorithm</code> · 内容创作 <code>content creation</code></td></tr>
+<tr><th>预测主题</th><th>完整核心词汇（全保留 + 重点高亮）</th></tr>
+<tr><td><span class="hot">★ 1. 景德镇手工瓷业遗存</span><br><span class="note">10+ 来源 · 世遗热点（2026.7 申遗）</span></td><td>景德镇手工瓷业遗存 <code>Jingdezhen Handicraft Porcelain Industry Sites</code>（或 <code>the Jingdezhen Handmade Porcelain Industry Heritage</code>）· <span class="hl">世界遗产名录 <code>the World Heritage List</code></span> · <span class="hl">传统制瓷工艺 <code>traditional porcelain-making techniques</code></span> · 文化遗产 <code>cultural heritage</code> · 丝绸之路 <code>the Silk Road</code> · <span class="hl">文创产业 <code>cultural and creative industries</code></span> · <span class="hl">让古老文明焕发新生 <code>breathe new vitality into this ancient culture</code></span></td></tr>
+<tr><td><span class="hot">★ 2. 人形机器人</span><br><span class="note">7 来源 · 科技最高频</span></td><td><span class="hl">人形机器人 <code>humanoid robot</code></span> · <span class="hl">养老护理 <code>elderly care</code></span> · 危险环境 <code>hazardous environments</code> · 运动控制 <code>motion control</code> · 感知智能 <code>perception intelligence</code> · 高倍电池 <code>high-capacity / high-rate battery</code> · <span class="hl">被寄望于 <code>be expected to</code></span></td></tr>
+<tr><td><span class="hot">★ 3. 长征精神</span><br><span class="note">红色主题 · 胜利 90 周年</span></td><td><span class="hl">长征精神 <code>the Long March spirit</code></span> · 革命理想 <code>revolutionary ideals</code> · 信念 <code>convictions</code> · <span class="hl">艰苦奋斗 <code>endure hardships</code>（动）/ <code>hard struggle</code>（名）</span> · 传承红色基因 <code>inherit the revolutionary bloodline / carry forward revolutionary traditions</code> · 振兴 <code>rejuvenation</code> · <span class="hl">民族复兴 <code>national rejuvenation</code></span></td></tr>
+<tr><td><span class="hot">★ 4. 新质生产力</span><br><span class="note">政策热点</span></td><td><span class="hl">新质生产力 <code>new quality productive forces</code></span> · <span class="hl">高质量发展 <code>high-quality development</code></span> · <span class="hl">创新驱动 <code>innovation-driven</code></span> · 科技自立自强 <code>scientific and technological self-reliance</code> · 战略性新兴产业 <code>strategic emerging industries</code> · 数字经济 <code>digital economy</code></td></tr>
+<tr><td><span class="hot">★ 5. 人工智能（含 AI 短剧/日常）</span></td><td>人工智能 <code>artificial intelligence</code> · AI 短剧 <code>AI short dramas</code> · <span class="hl">个性化推荐 <code>personalized recommendation</code></span> · <span class="hl">沉浸式体验 <code>immersive experience</code></span> · <span class="hl">颠覆传统行业 <code>disrupt traditional industries</code></span> · 算法 <code>algorithm</code> · 内容创作 <code>content creation</code></td></tr>
 </table>
 <p style="margin-top:12px"><b>📌 第二梯队：高概率，混眼熟备用</b></p>
 <table>
@@ -416,11 +441,11 @@ body.minimal .toolbar .filters{display:none}
 <header><h3><span class="tag o">避坑</span>写作五个容易踩的坑</h3><button class="copy">复制</button></header>
 <div class="body">
 <ol>
-<li><b>不要全篇套模板</b>——阅卷老师一眼能看出来。框架用来搭骨架，具体内容用自己的话填。</li>
-<li><b>六级一般不用写标题</b>——写对不加分，写错反而扣。例外：通知类写 Notice、题目已给标题时要写。</li>
-<li><b>字数 150~200 词</b>——低于 150 会扣，超一点通常不扣（阅卷正负 20 词内可接受），但写太多出错概率也高。</li>
-<li><b>语法错误比词汇简单更致命</b>——主谓一致、时态、单复数这些基础一定检查。</li>
-<li><b>段落格式别混用</b>：缩进式（段前空两格、段间不空行）或齐头式（不空格、段间空一行），选一种用到底。</li>
+<li><span class="bad">不要全篇生套烂大街模板</span>——阅卷老师一眼能看出来。框架用来搭骨架，中间段具体内容结合题目填。</li>
+<li><span class="bad">六级一般不用自己写标题</span>——写对不加分，写错反而扣。例外：<span class="hl">通知类写 Notice、题目已给标题时必写</span>。</li>
+<li><span class="hl">字数严控 180~200 词（底线 150 词）</span>——<span class="bad">低于 150 必扣分</span>，超太多出错概率也高。</li>
+<li><span class="bad">低级语法错比词汇简单更致命</span>——<span class="ok">最后 3 分钟专门查主谓一致、时态、单复数、拼写</span>。</li>
+<li><b>段落格式别混用</b>：缩进式（段前空两格）或齐头式（不空格、段间空一行），选一种用到底。</li>
 </ol>
 </div></article>
 
@@ -491,27 +516,27 @@ body.minimal .toolbar .filters{display:none}
 <div class="evnote"><b>完全卡壳时</b>：别硬憋高级句。用中文想清楚这一句要说什么，翻成最简单的英文，<span class="hl">写对 > 写难</span>。字数不够就给其中一个理由再加一个因果链，比重复同一句话强。<br><b>写不完了</b>：立刻收尾写结尾句（The real question is not whether… but how…），三段齐全比字数够更重要。</div>
 </div></article>
 
-<article class="item" data-cat="writing" data-k="低撞车 框架 现象 利弊 高分 模板 Rarely">
+<article class="item core" data-cat="writing" data-k="低撞车 框架 现象 利弊 高分 模板 Rarely">
 <header><h3><span class="tag">必背</span>低撞车框架 A · 现象 / 利弊类</h3><button class="copy">复制</button></header>
 <div class="body">
-<div class="tpl"><div class="lab">第一段 · 引入 + 表态（倒装开头，撞车率低）</div>
-Rarely has a social topic drawn such divided reactions as <b>______</b>. Some read it as a sign of progress, while others see the costs quietly piling up. My own view is that its gains are real, but only if we keep the downsides in check.</div>
+<div class="tpl"><div class="lab">第一段 · 引入 + 表态（倒装开头，撞车率极低）</div>
+<span class="hl">Rarely has a social topic drawn such divided reactions as</span> <b>______</b>. Some read it as a sign of progress, while others see the costs quietly piling up. <span class="key">My own view is that its gains are real, but only if we keep the downsides in check.</span></div>
 <div class="tpl"><div class="lab">第二段 · 理由一 + 例证</div>
-The first thing worth noting is that <b>______</b>. This is not the kind of benefit that announces itself; it accumulates in small, practical ways. Consider <b>______</b>, where <b>______</b> — a detail that is easy to miss yet hard to deny.</div>
+<span class="hl">The first thing worth noting is that</span> <b>______</b>. This is not the kind of benefit that announces itself; it accumulates in small, practical ways. <span class="hl">Consider</span> <b>______</b>, <span class="hl">where</span> <b>______</b> — a detail that is easy to miss yet hard to deny.</div>
 <div class="tpl"><div class="lab">第三段 · 理由二 + 建议</div>
-Nor should we ignore <b>______</b>. The catch is that <b>______</b>, and pretending otherwise only makes the problem harder to handle. A more workable approach, then, is to <b>______</b> rather than to reject the trend outright.</div>
+<span class="hl">Nor should we ignore</span> <b>______</b>. The catch is that <b>______</b>, and pretending otherwise only makes the problem harder to handle. <span class="key">A more workable approach, then, is to</span> <b>______</b> <span class="key">rather than to reject the trend outright.</span></div>
 <p class="note">适用：网络学习、低碳生活、志愿服务、手机使用、工作压力、文化传承等社会现象题。<b>Rarely / Nor 两处倒装是全篇最抓眼的地方，写准了很加分。</b></p>
 </div></article>
 
-<article class="item" data-cat="writing" data-k="低撞车 框架 观点 谚语 高分 Ask ten people">
+<article class="item core" data-cat="writing" data-k="低撞车 框架 观点 谚语 高分 Ask ten people">
 <header><h3><span class="tag">必背</span>低撞车框架 B · 观点 / 谚语类</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="tpl"><div class="lab">第一段 · 设问引出 + 立场</div>
-Ask ten people about <b>______</b> and you will likely get ten different answers. That disagreement itself is telling: the issue is less about <b>______</b> than about <b>______</b>. I would argue that <b>______</b> still deserves the weight we give it.</div>
+<span class="hl">Ask ten people about</span> <b>______</b> <span class="hl">and you will likely get ten different answers.</span> That disagreement itself is telling: <span class="key">the issue is less about</span> <b>______</b> <span class="key">than about</span> <b>______</b>. I would argue that <b>______</b> still deserves the weight we give it.</div>
 <div class="tpl"><div class="lab">第二段 · 两层论证 + 例证</div>
-One reason is straightforward: <b>______</b>. What is often overlooked, however, is <b>______</b>. Once that is taken into account, the case for <b>______</b> becomes considerably stronger. <b>______</b> offers a telling illustration of this point.</div>
+One reason is straightforward: <b>______</b>. <span class="hl">What is often overlooked, however, is</span> <b>______</b>. Once that is taken into account, the case for <b>______</b> becomes considerably stronger. <b>______</b> <span class="hl">offers a telling illustration of this point.</span></div>
 <div class="tpl"><div class="lab">第三段 · 让步 + 升华</div>
-None of this means <b>______</b> is without limits. Still, when we weigh what it offers against what it asks of us, the balance tips in its favor. The real question, then, is not whether we should <b>______</b>, but how we can do it well.</div>
+None of this means <b>______</b> is without limits. Still, when we weigh what it offers against what it asks of us, <span class="key">the balance tips in its favor</span>. <span class="hl">The real question, then, is not whether we should</span> <b>______</b>, <span class="hl">but how we can do it well.</span></div>
 <p class="note">适用：坚持、合作、好奇心、责任感、失败的价值、谚语类题目。<b>less about… than about… 和 the balance tips in its favor 比 In conclusion 高级得多。</b></p>
 </div></article>
 
@@ -697,13 +722,13 @@ First, it is a good idea to read aloud for fifteen minutes every morning, which 
 I hope my advice will be useful. Looking forward to your progress.<br><br>
 Yours sincerely,<br>Wang Ming<div class="cn">约 122 词 · 把主题换成 exam anxiety / job interview 即可复用</div></div></div></article>
 
-<article class="item" data-cat="writing" data-k="范文 AI与独立思考 人工智能 创造力 双刃剑 预测 artificial intelligence independent thinking">
-<header><h3><span class="tag p">热点范文</span>AI and Independent Thinking（含语法精修 + 结构拆解）</h3><button class="copy">复制</button></header>
+<article class="item core" data-cat="writing" data-k="范文 AI与独立思考 人工智能 创造力 双刃剑 预测 artificial intelligence independent thinking">
+<header><h3><span class="tag p">热点范文</span>AI and Independent Thinking（黄底＝可抄骨架，蓝字＝夺分词块）</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="essay"><div class="title">AI and Independent Thinking</div>
-In the contemporary digital era, artificial intelligence has become an indispensable tool in college students' study and daily life, bringing unprecedented convenience to information searching, essay writing and problem-solving. However, it is of great necessity for us to maintain independent thinking while making full use of AI technologies.<br><br>
-AI can greatly improve learning efficiency by helping us collect materials, polish our writing and answer academic questions quickly. Nevertheless, over-reliance on AI will gradually weaken our critical thinking and analytical abilities, making us reluctant to think independently and causing us to lose the ability to explore knowledge on our own. What is worse, blind trust in AI's answers may lead to a lack of logical thinking and creative ideas.<br><br>
-Therefore, we should regard AI as a helpful assistant instead of a replacement for our mind. We need to verify information carefully, form our own viewpoints and think deeply before making judgments. In conclusion, AI is a double-edged sword. Only by balancing technology application and independent thinking can we become thoughtful learners and embrace a better academic future.
+<span class="hl">In the contemporary digital era,</span> artificial intelligence <span class="hl">has become an indispensable tool in</span> college students' study and daily life, <span class="hl">bringing unprecedented convenience to</span> information searching, essay writing and problem-solving. <span class="hl">However, it is of great necessity for us to</span> maintain independent thinking <span class="hl">while making full use of</span> AI technologies.<br><br>
+AI <span class="hl">can greatly improve</span> learning efficiency <span class="hl">by helping us</span> collect materials, polish our writing and answer academic questions quickly. <span class="hl">Nevertheless, over-reliance on</span> AI <span class="hl">will gradually weaken our</span> <span class="key">critical thinking and analytical abilities</span>, making us reluctant to think independently and causing us to lose the ability to explore knowledge on our own. <span class="hl">What is worse, blind trust in</span> AI's answers <span class="hl">may lead to a lack of</span> logical thinking and creative ideas.<br><br>
+<span class="hl">Therefore, we should regard</span> AI <span class="hl">as a helpful assistant instead of a replacement for</span> our mind. We need to verify information carefully, form our own viewpoints and think deeply before making judgments. In conclusion, AI is <span class="key">a double-edged sword</span>. <span class="hl">Only by balancing</span> technology application <span class="hl">and</span> independent thinking <span class="hl">can we become</span> thoughtful learners <span class="hl">and embrace a better</span> academic future.
 <div class="cn">约 184 词 · 科技/工具利弊万能范文 · 已修正网传原稿 3 处语法瑕疵（polish languages→polish our writing；lazy to think→reluctant/too lazy to think；书面语去缩写 What's→What is）</div></div>
 <p><b>📌 三段式骨架拆解（考到"AI与创造力 / AI与学习效率"只换第二段论据即可）：</b></p>
 <ul>
@@ -711,20 +736,20 @@ Therefore, we should regard AI as a helpful assistant instead of a replacement f
 <li><b>第二段（正反论证：先扬后抑）</b>：一句话肯定 AI 提效（让步）→ <code>Nevertheless</code> 转折批过度依赖削弱批判性思维（重点）→ <code>What is worse</code> 递进指出盲信导致缺乏逻辑与创新</li>
 <li><b>第三段（建议 + 倒装收束）</b>：把 AI 当助手而非替代品 → 核实信息、独立判断 → <code>Only by balancing… can we…</code> 倒装升华</li>
 </ul>
-<p style="margin-top:10px"><b>🔑 必背高分表达（全保留）</b></p>
+<p style="margin-top:10px"><b>🔑 必背高分表达（★ 为最高频必背）</b></p>
 <div class="chips">
-<span class="chip"><b>不可或缺的工具</b> indispensable tool</span>
-<span class="chip"><b>前所未有的便利</b> unprecedented convenience</span>
+<span class="chip hot"><b>不可或缺的工具</b> indispensable tool</span>
+<span class="chip hot"><b>前所未有的便利</b> unprecedented convenience</span>
 <span class="chip"><b>至关重要</b> it is of great necessity (或 vital) for us to…</span>
-<span class="chip"><b>过度依赖</b> over-reliance on…</span>
-<span class="chip"><b>批判性思维与分析能力</b> critical thinking and analytical abilities</span>
+<span class="chip hot"><b>过度依赖</b> over-reliance on…</span>
+<span class="chip hot"><b>批判性思维与分析能力</b> critical thinking and analytical abilities</span>
 <span class="chip"><b>盲目信任</b> blind trust in…</span>
 <span class="chip"><b>双刃剑</b> a double-edged sword</span>
-<span class="chip"><b>只有平衡…才能…</b> Only by balancing… can we…</span>
+<span class="chip hot"><b>只有平衡…才能…</b> Only by balancing… can we…</span>
 </div>
 </div></article>
 
-<article class="item ov" data-cat="writing" data-k="迁移 句型 模板 双刃剑 短视频 线上教育 社交媒体 终身学习 Only by balancing over-reliance">
+<article class="item ov core" data-cat="writing" data-k="迁移 句型 模板 双刃剑 短视频 线上教育 社交媒体 终身学习 Only by balancing over-reliance">
 <header><h3><span class="tag g">跨题迁移</span>"科技/工具双刃剑"逐句迁移表（短视频 / 社媒 / 网课通吃）</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">把上面 AI 范文拆成<b>可跨话题组装的 7 个积木句</b>。考到任何"新兴事物利弊 / 合理使用"题都能直接套：</p>
@@ -744,40 +769,40 @@ Therefore, we should regard AI as a helpful assistant instead of a replacement f
 </div></article>
 
 <article class="item" data-cat="writing" data-k="范文 终身学习 个人 社会 递进 职业准备 lifelong learning adaptability">
-<header><h3><span class="tag p">热点范文</span>The Significance of Lifelong Learning（个人→社会递进型）</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag p">热点范文</span>The Significance of Lifelong Learning（黄底＝个人→社会递进骨架）</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="essay"><div class="title">The Significance of Lifelong Learning</div>
-In today's rapidly evolving world, the concept of lifelong learning has become increasingly significant. It is no longer sufficient to rely solely on the education received during one's formal schooling years. The advancement of technology, the emergence of new industries, and the constant shift in global dynamics necessitate a continuous pursuit of knowledge and skills.<br><br>
-Lifelong learning fosters personal growth and adaptability. It enables individuals to stay updated with the latest trends and developments in their fields, making them more competitive in the job market. Moreover, it cultivates a mindset of curiosity and openness, encouraging individuals to explore new areas of interest and broaden their horizons.<br><br>
-On a societal level, lifelong learning contributes to a more innovative and resilient workforce. It prepares individuals to tackle complex challenges and drive progress in various sectors. Ultimately, the commitment to lifelong learning is a testament to the human spirit's capacity for continuous improvement and evolution.
+<span class="hl">In today's rapidly evolving world, the concept of</span> lifelong learning <span class="hl">has become increasingly significant. It is no longer sufficient to rely solely on</span> the education received during one's formal schooling years. The advancement of technology, the emergence of new industries, and the constant shift in global dynamics <span class="hl">necessitate a continuous pursuit of</span> knowledge and skills.<br><br>
+Lifelong learning <span class="hl">fosters personal growth and adaptability. It enables individuals to</span> <span class="key">stay updated with the latest trends</span> and developments in their fields, making them more competitive in the job market. <span class="hl">Moreover, it cultivates a mindset of</span> curiosity and openness, encouraging individuals to explore new areas of interest and <span class="key">broaden their horizons</span>.<br><br>
+<span class="hl">On a societal level,</span> lifelong learning <span class="hl">contributes to a more innovative and resilient workforce. It prepares individuals to</span> <span class="key">tackle complex challenges</span> and drive progress in various sectors. <span class="hl">Ultimately, the commitment to</span> lifelong learning <span class="hl">is a testament to</span> the human spirit's capacity for continuous improvement and evolution.
 <div class="cn">约 152 词 · "个人→社会"双层递进 · 可迁移至 career preparation / reading habits / innovation / self-improvement</div></div>
-<div class="evnote"><b>⚠️ 字数与反空洞补丁（必看）</b>：原稿仅 <b>152 词</b>，紧贴 150 词扣分红线，且全文偏抽象无具体案例。考场建议在第二段末尾<b>补一句具体微案例（+16 词 → 约 168 词更稳）</b>：<br><code>For instance, employees who actively master new digital tools can adapt smoothly when industries shift.</code></div>
+<div class="evnote"><span class="bad">⚠️ 字数与反空洞补丁（必看）</span>：原稿仅 <b>152 词</b>，紧贴 150 词扣分红线。考场建议在第二段末尾<span class="ok">补一句具体微案例（+16 词 → 约 168 词更稳）</span>：<br><code>For instance, employees who actively master new digital tools can adapt smoothly when industries shift.</code></div>
 <p><b>📌 三段式结构拆解（适合一切"品质/习惯/能力重要性"正面话题）：</b></p>
 <ul>
 <li><b>第一段（背景 + 观点）</b>：快速变化的时代 → 仅靠学校教育已不够 → 科技与产业剧变要求持续学习</li>
 <li><b>第二段（个人层面）</b>：提升成长与适应力 → 紧跟行业趋势保持职场竞争力 + 培养好奇心拓宽视野</li>
 <li><b>第三段（社会层面 + 升华）</b>：造就创新有韧性的劳动力以应对复杂挑战 → <code>Ultimately… is a testament to…</code> 升华至人类自我进化精神</li>
 </ul>
-<p style="margin-top:10px"><b>🔑 必背高分表达（全保留）</b></p>
+<p style="margin-top:10px"><b>🔑 必背高分表达（★ 为最高频必背）</b></p>
 <div class="chips">
-<span class="chip"><b>仅靠…已不够</b> It is no longer sufficient to rely solely on…</span>
+<span class="chip hot"><b>仅靠…已不够</b> It is no longer sufficient to rely solely on…</span>
 <span class="chip"><b>要求持续追求…</b> necessitate a continuous pursuit of…（单数主语加 s）</span>
-<span class="chip"><b>紧跟最新趋势</b> stay updated with the latest trends</span>
+<span class="chip hot"><b>紧跟最新趋势</b> stay updated with the latest trends</span>
 <span class="chip"><b>培养好奇开放心态</b> cultivate a mindset of curiosity and openness</span>
-<span class="chip"><b>拓宽视野</b> broaden one's horizons</span>
+<span class="chip hot"><b>拓宽视野</b> broaden one's horizons</span>
 <span class="chip"><b>创新有韧性的劳动力</b> a more innovative and resilient workforce</span>
-<span class="chip"><b>应对复杂挑战</b> tackle complex challenges</span>
+<span class="chip hot"><b>应对复杂挑战</b> tackle complex challenges</span>
 <span class="chip"><b>是…的证明</b> is a testament to…</span>
 </div>
 </div></article>
 
 <article class="item" data-cat="writing" data-k="范文 传统文化 文化传承 数字化 国潮 非遗 故宫文创 对策并列 Guochao China-chic">
-<header><h3><span class="tag p">热点范文</span>Traditional Culture in the Digital Age（双对策 + 具体案例型）</h3><button class="copy">复制</button></header>
+<header><h3><span class="tag p">热点范文</span>Traditional Culture in the Digital Age（黄底＝双对策+让步骨架）</h3><button class="copy">复制</button></header>
 <div class="body">
 <div class="essay"><div class="title">Traditional Culture in the Digital Age</div>
-With the rapid development of digital technology, traditional culture is facing both unprecedented opportunities and severe challenges. Some people worry that digitalization may dilute the essence of traditional culture, while others believe it is a powerful tool for its inheritance and innovation. From my perspective, traditional culture can thrive in the digital age only by combining solid inheritance with bold innovation.<br><br>
-First and foremost, digital platforms have greatly expanded the reach of traditional culture. Short videos, live streams and digital museums break geographical and temporal limits, allowing young people to access ancient art forms like calligraphy, opera and folk crafts easily. For example, many intangible cultural heritage inheritors now gain millions of followers by showcasing their skills online, making traditional culture far more accessible than before. Moreover, innovative integration of traditional elements into modern life injects new vitality into old culture. The rise of Guochao (China-chic) products, which combine traditional patterns with modern design, proves that tradition can be both fashionable and practical. Admittedly, we should avoid over-commercialization that may distort cultural values, but this does not negate the positive role of digitalization.<br><br>
-In conclusion, inheritance lays the foundation while innovation provides the impetus for cultural development. Only by embracing both can traditional culture endure and shine in the contemporary era.
+<span class="hl">With the rapid development of</span> digital technology, traditional culture <span class="hl">is facing both unprecedented opportunities and severe challenges.</span> Some people worry that digitalization may <span class="key">dilute the essence of</span> traditional culture, while others believe it is a powerful tool for its inheritance and innovation. <span class="hl">From my perspective,</span> traditional culture <span class="hl">can thrive in the digital age only by combining</span> solid inheritance <span class="hl">with</span> bold innovation.<br><br>
+<span class="hl">First and foremost,</span> digital platforms have greatly expanded the reach of traditional culture. Short videos, live streams and digital museums <span class="key">break geographical and temporal limits</span>, allowing young people to access ancient art forms like calligraphy, opera and folk crafts easily. <span class="hl">For example,</span> many <span class="key">intangible cultural heritage inheritors</span> now gain millions of followers by showcasing their skills online, making traditional culture far more accessible than before. <span class="hl">Moreover,</span> innovative integration of traditional elements into modern life <span class="key">injects new vitality into</span> old culture. The rise of <span class="key">Guochao (China-chic)</span> products, which combine traditional patterns with modern design, proves that tradition can be both fashionable and practical. <span class="hl">Admittedly, we should avoid</span> over-commercialization that may distort cultural values, <span class="hl">but this does not negate the positive role of</span> digitalization.<br><br>
+<span class="hl">In conclusion,</span> inheritance lays the foundation while innovation provides the impetus for cultural development. <span class="hl">Only by embracing both can</span> traditional culture endure and shine in the contemporary era.
 <div class="cn">约 208 词 · "问题 + 两个对策并列 + 让步" · 含非遗直播与国潮双案例（若考场写字慢，第二段两个例子二选一即可控制在 180 词黄金区间）</div></div>
 <p><b>📌 三段式结构拆解（文化类 / 社会治理类首选架构）：</b></p>
 <ul>
@@ -785,22 +810,22 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <li><b>第二段（两对策并列 + 让步防杠）</b>：① 数字平台打破时空限制（案例：非遗传承人直播涨粉百万）→ ② 传统元素融入现代生活（案例：国潮设计兼具时尚实用）→ <code>Admittedly</code> 让步提醒防过度商业化</li>
 <li><b>第三段（对仗总结 + 倒装收束）</b>：传承筑基、创新赋能 → <code>Only by embracing both can…</code> 倒装收尾</li>
 </ul>
-<p style="margin-top:10px"><b>🔑 必背高分表达（全保留）</b></p>
+<p style="margin-top:10px"><b>🔑 必背高分表达（★ 为最高频必背）</b></p>
 <div class="chips">
-<span class="chip"><b>机遇与严峻挑战并存</b> face both unprecedented opportunities and severe challenges</span>
+<span class="chip hot"><b>机遇与严峻挑战并存</b> face both unprecedented opportunities and severe challenges</span>
 <span class="chip"><b>稀释…的精髓</b> dilute the essence of…</span>
 <span class="chip"><b>在数字时代蓬勃发展</b> thrive in the digital age</span>
-<span class="chip"><b>打破时空限制</b> break geographical and temporal limits</span>
-<span class="chip"><b>非遗传承人</b> intangible cultural heritage inheritors</span>
-<span class="chip"><b>注入新活力</b> inject new vitality into…</span>
-<span class="chip"><b>国潮</b> Guochao (China-chic)</span>
+<span class="chip hot"><b>打破时空限制</b> break geographical and temporal limits</span>
+<span class="chip hot"><b>非遗传承人</b> intangible cultural heritage inheritors</span>
+<span class="chip hot"><b>注入新活力</b> inject new vitality into…</span>
+<span class="chip hot"><b>国潮</b> Guochao (China-chic)</span>
 <span class="chip"><b>过度商业化</b> over-commercialization</span>
 <span class="chip"><b>否定…的积极作用</b> negate the positive role of…</span>
-<span class="chip"><b>传承筑基，创新赋能</b> inheritance lays the foundation while innovation provides the impetus</span>
+<span class="chip hot"><b>传承筑基，创新赋能</b> inheritance lays the foundation while innovation provides the impetus</span>
 </div>
 </div></article>
 
-<article class="item ov" data-cat="writing" data-k="三篇范文 横向对比 骨架 对照 反模板 具体案例 故宫文创 议论文矩阵">
+<article class="item ov core" data-cat="writing" data-k="三篇范文 横向对比 骨架 对照 反模板 具体案例 故宫文创 议论文矩阵">
 <header><h3><span class="tag g">考场总控</span>三大预测范文骨架对照 + 反模板具体案例句</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">这三篇刚好覆盖六级议论文<b>三大核心逻辑</b>：<b>科技工具利弊（正反先扬后抑）</b>、<b>个人品质成长（个人→社会递进）</b>、<b>文化社会议题（双对策+让步）</b>。考场抽到任何题，先选匹配的一列搭骨架：</p>
@@ -850,31 +875,31 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="evnote">这些搭配跨题材通用， Chinese culture、科技、社会发展都套得上。和下面六大句式一起背，翻译基本骨架就有了。</div>
 </div></article>
 
-<article class="item ov" data-cat="translation" data-k="六大高频句式 真题例句 使成为 近年来 随着 不仅 之一 自古以来">
+<article class="item ov core" data-cat="translation" data-k="六大高频句式 真题例句 使成为 近年来 随着 不仅 之一 自古以来">
 <header><h3><span class="tag g">重点</span>六大高频句式 · 附真题例句</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">据培训机构对 33 篇真题的统计整理，<b>出现次数是机构统计、非官方数据</b>，用途是告诉你哪些句式最值得优先背。</p>
 <ol>
-<li><b>……成为……（统计约 10 套）</b>：<code>make … one of … / enable … to become …</code><br>
+<li><span class="hl">……成为……（统计约 10 套）</span>：<code>make … one of … / enable … to become …</code><br>
 真题：使中国成为世界上少数几个独立拥有全球卫星导航系统的国家之一。<br>
 → …making China one of the few countries in the world with an independent global satellite navigation system.<br>
 真题：杨利伟成为第一个飞入太空的中国宇航员。<br>
 → …enabling Yang Liwei to become the first Chinese astronaut sent into space.</li>
-<li><b>近年来……（约 8 套）</b>：<code>In recent years, 主句用现在完成时</code><br>
+<li><span class="hl">近年来……（约 8 套）</span>：<code>In recent years, 主句用现在完成时</code><br>
 真题：近年来，中国无人机产业蓬勃发展。<br>
-→ In recent years, China's drone industry has witnessed vigorous development.<br>
-<span class="tag o">易错</span> 是 <b>has witnessed</b>，不是 witnessed。原译文用 vigorous prosperity 搭配偏怪，改为 vigorous development 更地道。</li>
-<li><b>随着……（约 7 套）</b>：<code>With the development of + 名词, 主句</code> / <code>As + 句子, 主句</code><br>
+→ In recent years, China's drone industry <b>has witnessed</b> vigorous development.<br>
+<span class="bad">易错：是 has witnessed，禁写一般过去时 witnessed！</span></li>
+<li><span class="hl">随着……（约 7 套）</span>：<code>With the development of + 名词, 主句</code> / <code>As + 句子, 主句</code><br>
 例：With the development of the economy, people's lifestyles have changed a lot.</li>
-<li><b>不仅……而且……（约 5 套）</b>：基础 <code>not only … but also …</code>（前后接同类成分）；倒装 <code>Not only does it …, but it also …</code>；简洁 <code>… as well as …</code><br>
+<li><span class="hl">不仅……而且……（约 5 套）</span>：基础 <code>not only … but also …</code>（前后接同类成分）；倒装 <code>Not only does it …, but it also …</code>；简洁 <code>… as well as …</code><br>
 真题：卢沟桥不仅以其美学特征闻名于世，还被公认为石桥建筑史上的一座丰碑。<br>
 → Lugou Bridge is not only well-known for its aesthetic features but also recognized as a monument in the architectural history of stone bridges.<br>
-<span class="tag o">易错</span> not only 放句首时，be 动词或助动词要提到主语前。</li>
-<li><b>……是……之一（约 5 套）</b>：<code>主语 + be + one of the + 最高级 + 名词复数</code><br>
+<span class="bad">易错：not only 放句首时，be 动词或助动词必须提到主语前！</span></li>
+<li><span class="hl">……是……之一（约 5 套）</span>：<code>主语 + be + one of the + 最高级 + 名词复数</code><br>
 真题：……也是世界上规模最大的深水港之一。<br>
 → …and one of the largest deep-water ports in the world.<br>
-<span class="tag o">易错</span> one of 后名词<b>一定用复数</b>。</li>
-<li><b>自古以来……（约 4 套）</b>：<code>Since ancient times, 主句用现在完成时</code></li>
+<span class="bad">易错：one of 后面的名词一定加 -s 用复数！</span></li>
+<li><span class="hl">自古以来……（约 4 套）</span>：<code>Since ancient times, 主句用现在完成时</code></li>
 </ol>
 </div></article>
 
@@ -883,11 +908,11 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="body">
 <p>遇到中文长句或无主句，依次看这五类信号词对号入座（不用另背十条重复句型）：</p>
 <ol>
-<li><b>有"被 / 据 / 人们认为"？</b> → 被动句 <code>It is reported / believed / regarded as …</code><br>例：这条铁路被认为是奇迹。→ This railway is regarded as a wonder.</li>
-<li><b>"……的"定语超过四五个字？</b> → 定语从句 <code>名词 + , which / who / that + …</code><br>例：成都是一座以美食闻名的旅游城市。→ Chengdu, which is famous for its delicious food, is a tourist city.</li>
-<li><b>开头是"随着 / 位于 / 有着"？</b> → <code>with</code> 短语或过去分词 <code>Located in…</code><br>例：中国是一个有着五千年历史的国家。→ China is a country with a history of 5,000 years.</li>
-<li><b>中文说"某地有……"（无主存现句）？</b> → <code>There is / are + 名词 + 地点</code>（<span class="tag o">禁写</span> there have！）<br>例：中国有很多名胜古迹。→ There are many places of interest in China.</li>
-<li><b>开头是动作（"保护环境很重要"）？</b> → 形式主语 <code>It is + adj. + (for sb.) to do sth.</code>（<span class="tag o">禁写</span>动词原形直接作主语！）<br>例：保护环境很重要。→ It is important to protect the environment.</li>
+<li><b>有"被 / 据 / 人们认为"？</b> → <span class="hl">被动句</span> <code>It is reported / believed / regarded as …</code><br>例：这条铁路被认为是奇迹。→ This railway is regarded as a wonder.</li>
+<li><b>"……的"定语超过四五个字？</b> → <span class="hl">定语从句</span> <code>名词 + , which / who / that + …</code><br>例：成都是一座以美食闻名的旅游城市。→ Chengdu, which is famous for its delicious food, is a tourist city.</li>
+<li><b>开头是"随着 / 位于 / 有着"？</b> → <span class="hl"><code>with</code> 短语或过去分词 <code>Located in…</code></span><br>例：中国是一个有着五千年历史的国家。→ China is a country with a history of 5,000 years.</li>
+<li><b>中文说"某地有……"（无主存现句）？</b> → <code>There is / are + 名词 + 地点</code>（<span class="bad">严禁写 there have！</span>）<br>例：中国有很多名胜古迹。→ There are many places of interest in China.</li>
+<li><b>开头是动作（"保护环境很重要"）？</b> → 形式主语 <code>It is + adj. + (for sb.) to do sth.</code>（<span class="bad">严禁动词原形直接作主语！</span>）<br>例：保护环境很重要。→ It is important to protect the environment.</li>
 </ol>
 <div class="evnote"><b>按需触发（不主动炫技）：</b>仅当原文明确写"正是……使……"时套强调句 <code>It is … that …</code>；明确写"只有通过……才……"时套倒装 <code>Only through … can we …</code>。<b>切忌在汉译英里自己乱加 <code>without exaggeration</code> 这类原文没有的插入语！</b>五招都套不上就拆成两句简单句。</div>
 </div></article>
@@ -895,36 +920,36 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <article class="item" data-cat="translation" data-k="主题词汇 补充 儒家 道家 孔子 老子 四书五经 孝道 中庸之道 仁 礼 天人合一 昆曲 国画 皮影戏 象棋 瓷器 玉雕 风筝 灯笼 刺绣 四大发明 以人为本 和谐社会 中国梦 社会主义核心价值观 文化自信 名胜古迹 景区 旅行社 公共交通 素质教育 九年义务教育 应试教育 出国留学 一带一路 乡村振兴 碳中和 节能减排 人脸识别 脱贫攻坚">
 <header><h3><span class="tag">补充</span>主题词汇大全 · 六大分类完整补全</h3><button class="copy">复制</button></header>
 <div class="body">
-<p><b>🏛️ 思想哲学类</b></p>
+<p><b>🏛️ 思想哲学类（★ 为最高频优先背，其余混眼熟）</b></p>
 <div class="chips">
-<span class="chip"><b>儒家</b> Confucianism</span><span class="chip"><b>道家</b> Taoism</span>
-<span class="chip"><b>孔子</b> Confucius</span><span class="chip"><b>老子</b> Laozi</span>
-<span class="chip"><b>四书五经</b> Four Books and Five Classics</span><span class="chip"><b>孝道</b> filial piety</span>
+<span class="chip hot"><b>儒家</b> Confucianism</span><span class="chip"><b>道家</b> Taoism</span>
+<span class="chip hot"><b>孔子</b> Confucius</span><span class="chip"><b>老子</b> Laozi</span>
+<span class="chip"><b>四书五经</b> Four Books and Five Classics</span><span class="chip hot"><b>孝道</b> filial piety</span>
 <span class="chip"><b>中庸之道</b> the Doctrine of the Mean</span><span class="chip"><b>仁</b> benevolence</span>
-<span class="chip"><b>礼</b> propriety</span><span class="chip"><b>天人合一</b> harmony between man and nature</span>
+<span class="chip"><b>礼</b> propriety</span><span class="chip hot"><b>天人合一</b> harmony between man and nature</span>
 </div>
 <p style="margin-top:10px"><b>🎭 国粹艺术与民俗类（补全）</b></p>
 <div class="chips">
-<span class="chip"><b>昆曲</b> Kunqu Opera</span><span class="chip"><b>国画</b> traditional Chinese painting</span>
+<span class="chip"><b>昆曲</b> Kunqu Opera</span><span class="chip hot"><b>国画</b> traditional Chinese painting</span>
 <span class="chip"><b>皮影戏</b> shadow puppetry</span><span class="chip"><b>象棋</b> Chinese chess</span>
-<span class="chip"><b>瓷器</b> porcelain / china</span><span class="chip"><b>玉雕</b> jade carving</span>
-<span class="chip"><b>刺绣</b> embroidery</span><span class="chip"><b>风筝</b> kite</span>
-<span class="chip"><b>灯笼</b> lantern</span><span class="chip"><b>四大发明</b> the Four Great Inventions: compass, gunpowder, papermaking, printing</span>
+<span class="chip hot"><b>瓷器</b> porcelain / china</span><span class="chip"><b>玉雕</b> jade carving</span>
+<span class="chip hot"><b>刺绣</b> embroidery</span><span class="chip"><b>风筝</b> kite</span>
+<span class="chip"><b>灯笼</b> lantern</span><span class="chip hot"><b>四大发明</b> the Four Great Inventions: compass, gunpowder, papermaking, printing</span>
 <span class="chip"><b>端午节</b> Dragon Boat Festival</span><span class="chip"><b>元宵节</b> Lantern Festival</span>
 <span class="chip"><b>节日气氛</b> festive atmosphere</span>
 </div>
 <p style="margin-top:10px"><b>💡 思想理念类</b></p>
 <div class="chips">
-<span class="chip"><b>以人为本</b> people-oriented</span><span class="chip"><b>和谐社会</b> harmonious society</span>
+<span class="chip hot"><b>以人为本</b> people-oriented</span><span class="chip hot"><b>和谐社会</b> harmonious society</span>
 <span class="chip"><b>中国梦</b> the Chinese Dream</span><span class="chip"><b>社会主义核心价值观</b> core socialist values</span>
-<span class="chip"><b>文化自信</b> cultural confidence</span><span class="chip"><b>传统美德</b> traditional virtues</span>
+<span class="chip hot"><b>文化自信</b> cultural confidence</span><span class="chip hot"><b>传统美德</b> traditional virtues</span>
 </div>
 <p style="margin-top:10px"><b>🚄 旅游与交通类</b></p>
 <div class="chips">
-<span class="chip"><b>历史文化名城</b> historical and cultural city</span><span class="chip"><b>历史遗迹</b> historical sites</span>
-<span class="chip"><b>名胜古迹</b> places of interest</span><span class="chip"><b>古建筑</b> ancient architecture</span>
+<span class="chip"><b>历史文化名城</b> historical and cultural city</span><span class="chip hot"><b>历史遗迹</b> historical sites</span>
+<span class="chip hot"><b>名胜古迹</b> places of interest</span><span class="chip hot"><b>古建筑</b> ancient architecture</span>
 <span class="chip"><b>自然景观</b> natural landscape</span><span class="chip"><b>景区</b> scenic spot</span>
-<span class="chip"><b>旅游景点</b> tourist attraction</span><span class="chip"><b>公共交通</b> public transport</span>
+<span class="chip hot"><b>旅游景点</b> tourist attraction</span><span class="chip"><b>公共交通</b> public transport</span>
 <span class="chip"><b>旅行社</b> travel agency</span><span class="chip"><b>故宫</b> the Forbidden City</span>
 <span class="chip"><b>兵马俑</b> the Terracotta Warriors</span>
 </div>
@@ -932,20 +957,20 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="chips">
 <span class="chip"><b>素质教育</b> quality-oriented education (quality education)</span><span class="chip"><b>九年义务教育</b> nine-year compulsory education</span>
 <span class="chip"><b>应试教育</b> exam-oriented education</span><span class="chip"><b>高等教育</b> higher education</span>
-<span class="chip"><b>终身学习</b> lifelong learning</span><span class="chip"><b>出国留学</b> study abroad</span>
-<span class="chip"><b>一带一路</b> the Belt and Road Initiative</span><span class="chip"><b>乡村振兴战略</b> rural revitalization strategy</span>
-<span class="chip"><b>改革开放</b> reform and opening-up</span><span class="chip"><b>脱贫攻坚</b> poverty alleviation</span>
-<span class="chip"><b>基础设施</b> infrastructure</span><span class="chip"><b>人均收入</b> per capita income</span>
-<span class="chip"><b>电子商务</b> e-commerce</span><span class="chip"><b>人脸识别</b> facial recognition</span>
+<span class="chip hot"><b>终身学习</b> lifelong learning</span><span class="chip"><b>出国留学</b> study abroad</span>
+<span class="chip hot"><b>一带一路</b> the Belt and Road Initiative</span><span class="chip hot"><b>乡村振兴战略</b> rural revitalization strategy</span>
+<span class="chip hot"><b>改革开放</b> reform and opening-up</span><span class="chip hot"><b>脱贫攻坚</b> poverty alleviation</span>
+<span class="chip hot"><b>基础设施</b> infrastructure</span><span class="chip"><b>人均收入</b> per capita income</span>
+<span class="chip hot"><b>电子商务</b> e-commerce</span><span class="chip"><b>人脸识别</b> facial recognition</span>
 <span class="chip"><b>互联网普及</b> internet penetration</span>
 </div>
 <p style="margin-top:10px"><b>🌍 生态与环保类</b></p>
 <div class="chips">
-<span class="chip"><b>碳中和</b> carbon neutrality</span><span class="chip"><b>碳排放</b> carbon emission</span>
-<span class="chip"><b>生态文明</b> ecological civilization</span><span class="chip"><b>濒危物种</b> endangered species</span>
+<span class="chip hot"><b>碳中和</b> carbon neutrality</span><span class="chip"><b>碳排放</b> carbon emission</span>
+<span class="chip hot"><b>生态文明</b> ecological civilization</span><span class="chip"><b>濒危物种</b> endangered species</span>
 <span class="chip"><b>垃圾分类</b> garbage classification</span><span class="chip"><b>环保意识</b> environmental awareness</span>
-<span class="chip"><b>可再生能源</b> renewable energy</span><span class="chip"><b>节能减排</b> energy conservation and emission reduction</span>
-<span class="chip"><b>新能源汽车</b> new energy vehicles</span><span class="chip"><b>低碳生活</b> low-carbon lifestyle</span>
+<span class="chip hot"><b>可再生能源</b> renewable energy</span><span class="chip hot"><b>节能减排</b> energy conservation and emission reduction</span>
+<span class="chip hot"><b>新能源汽车</b> new energy vehicles</span><span class="chip"><b>低碳生活</b> low-carbon lifestyle</span>
 </div>
 </div></article>
 
@@ -954,7 +979,7 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="body"><div class="chips">
 <span class="chip"><b>传统文化</b> traditional culture</span>
 <span class="chip"><b>文化遗产</b> cultural heritage</span>
-<span class="chip"><b>非物质文化遗产</b> intangible cultural heritage</span>
+<span class="chip hot"><b>非物质文化遗产</b> intangible cultural heritage</span>
 <span class="chip"><b>儒家思想</b> Confucianism</span>
 <span class="chip"><b>中国书法</b> Chinese calligraphy</span>
 <span class="chip"><b>剪纸</b> paper-cutting</span>
@@ -962,29 +987,29 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <span class="chip"><b>中秋节</b> the Mid-Autumn Festival</span>
 <span class="chip"><b>端午节</b> the Dragon Boat Festival</span>
 <span class="chip"><b>赛龙舟</b> dragon boat racing</span>
-<span class="chip"><b>追溯到</b> date back to</span>
-<span class="chip"><b>代代相传</b> be passed down from generation to generation</span>
-<span class="chip"><b>象征</b> symbolize / stand for</span>
-<span class="chip"><b>体现</b> reflect / embody</span>
-<span class="chip"><b>闻名于世</b> be world-renowned</span>
+<span class="chip hot"><b>追溯到</b> date back to</span>
+<span class="chip hot"><b>代代相传</b> be passed down from generation to generation</span>
+<span class="chip hot"><b>象征</b> symbolize / stand for</span>
+<span class="chip hot"><b>体现</b> reflect / embody</span>
+<span class="chip hot"><b>闻名于世</b> be world-renowned</span>
 <span class="chip"><b>独特性</b> uniqueness</span>
 </div></div></article>
 
 <article class="item" data-cat="translation" data-k="社会 发展 城市化 生活水平 可持续 缩小差距">
 <header><h3><span class="tag">必背</span>主题表达库 · 社会发展</h3><button class="copy">复制</button></header>
 <div class="body"><div class="chips">
-<span class="chip"><b>随着…的发展</b> with the development of</span>
+<span class="chip hot"><b>随着…的发展</b> with the development of</span>
 <span class="chip"><b>城市化</b> urbanization</span>
-<span class="chip"><b>生活水平</b> living standards</span>
+<span class="chip hot"><b>生活水平</b> living standards</span>
 <span class="chip"><b>提高</b> improve / enhance</span>
-<span class="chip"><b>发挥重要作用</b> play a vital role in</span>
-<span class="chip"><b>有利于</b> be beneficial to</span>
+<span class="chip hot"><b>发挥重要作用</b> play a vital role in</span>
+<span class="chip hot"><b>有利于</b> be beneficial to</span>
 <span class="chip"><b>受到欢迎</b> be widely welcomed</span>
-<span class="chip"><b>日益普及</b> gain increasing popularity</span>
+<span class="chip hot"><b>日益普及</b> gain increasing popularity</span>
 <span class="chip"><b>缩小差距</b> narrow the gap</span>
-<span class="chip"><b>可持续发展</b> sustainable development</span>
+<span class="chip hot"><b>可持续发展</b> sustainable development</span>
 <span class="chip"><b>提高效率</b> improve efficiency</span>
-<span class="chip"><b>改善民生</b> improve people's livelihood</span>
+<span class="chip hot"><b>改善民生</b> improve people's livelihood</span>
 <span class="chip"><b>人口老龄化</b> the aging population</span>
 <span class="chip"><b>压力</b> pressure / stress</span>
 </div></div></article>
@@ -992,20 +1017,20 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <article class="item" data-cat="translation" data-k="教育 科技 人工智能 互联网 移动支付 知识 技能">
 <header><h3><span class="tag">必背</span>主题表达库 · 教育与科技</h3><button class="copy">复制</button></header>
 <div class="body"><div class="chips">
-<span class="chip"><b>获取知识</b> acquire knowledge</span>
+<span class="chip hot"><b>获取知识</b> acquire knowledge</span>
 <span class="chip"><b>接受高等教育</b> receive higher education</span>
 <span class="chip"><b>实用技能</b> practical skills</span>
-<span class="chip"><b>人工智能</b> artificial intelligence</span>
+<span class="chip hot"><b>人工智能</b> artificial intelligence</span>
 <span class="chip"><b>互联网</b> the Internet</span>
 <span class="chip"><b>移动支付</b> mobile payment</span>
-<span class="chip"><b>技术创新</b> technological innovation</span>
-<span class="chip"><b>跟上时代</b> keep pace with the times</span>
+<span class="chip hot"><b>技术创新</b> technological innovation</span>
+<span class="chip hot"><b>跟上时代</b> keep pace with the times</span>
 <span class="chip"><b>具备</b> be equipped with</span>
 <span class="chip"><b>极大地</b> greatly / significantly</span>
-<span class="chip"><b>使…成为可能</b> make it possible for sb to do sth</span>
+<span class="chip hot"><b>使…成为可能</b> make it possible for sb to do sth</span>
 <span class="chip"><b>依靠</b> rely on / depend on</span>
 <span class="chip"><b>方便</b> convenience</span>
-<span class="chip"><b>改变生活方式</b> transform the way we live</span>
+<span class="chip hot"><b>改变生活方式</b> transform the way we live</span>
 </div></div></article>
 
 <article class="item" data-cat="translation" data-k="万能句式 随着 越来越 不仅 据说 被认为 一方面 总之">
@@ -1048,27 +1073,27 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 </table>
 </div></article>
 
-<article class="item ov" data-cat="translation" data-k="时态 时间状语 现在完成时 过去时 一般现在时 连接词 衔接 因果 转折 递进 however therefore 标点">
+<article class="item ov core" data-cat="translation" data-k="时态 时间状语 现在完成时 过去时 一般现在时 连接词 衔接 因果 转折 递进 however therefore 标点">
 <header><h3><span class="tag o">基础设施</span>时间词 → 时态死规则 + 段落衔接四件套</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note">中文动词不变形，但英文<b>写错时态直接扣语言档次分</b>。拿到段落先圈时间词，<b>段内时间词一变，时态必须立刻跟着切！</b></p>
+<p class="note">中文动词不变形，但英文<span class="bad">写错时态直接扣语言档次分</span>。拿到段落先圈时间词，<span class="hl">段内时间词一变，时态必须立刻跟着切！</span></p>
 <table>
 <tr><th>中文时间信号</th><th>必用时态</th><th>正确例句</th></tr>
-<tr><td><b>近年来 / 自古以来 / 自…以来</b><br><span class="note">in recent years / since ancient times</span></td><td><b>现在完成时</b><br><code>have / has done</code></td><td>In recent years, China <b>has witnessed</b> rapid growth.</td></tr>
+<tr><td><b>近年来 / 自古以来 / 自…以来</b><br><span class="note">in recent years / since ancient times</span></td><td><span class="key">现在完成时</span><br><code>have / has done</code></td><td>In recent years, China <b>has witnessed</b> rapid growth.</td></tr>
 <tr><td><b>一直 / 持续（动作动词）</b></td><td><b>现在完成进行时</b><br><code>have / has been doing</code></td><td>The government <b>has been taking</b> active measures.（状态词仍用 has always been）</td></tr>
-<tr><td><b>在古代 / 曾经 / 具体朝代年份</b><br><span class="note">in ancient China / in the Tang Dynasty</span></td><td><b>一般过去时</b><br><code>did / was / were</code></td><td>In the past, people <b>used</b> simple tools. / Legend has it that Shennong <b>discovered</b> tea.（传说中的古事用过去时，别乱用 would do！）</td></tr>
-<tr><td><b>如今 / 目前 / 无时间词的客观事实</b><br><span class="note">nowadays / 地理方位 / 文化象征</span></td><td><b>一般现在时</b><br><code>do / does / is / are</code></td><td>Nowadays, more people <b>realize</b> the importance of health. / Tea <b>symbolizes</b> harmony.</td></tr>
+<tr><td><b>在古代 / 曾经 / 具体朝代年份</b><br><span class="note">in ancient China / in the Tang Dynasty</span></td><td><span class="key">一般过去时</span><br><code>did / was / were</code></td><td>In the past, people <b>used</b> simple tools. / Legend has it that Shennong <b>discovered</b> tea.（传说中的古事用过去时，别乱用 would do！）</td></tr>
+<tr><td><b>如今 / 目前 / 无时间词的客观事实</b><br><span class="note">nowadays / 地理方位 / 文化象征</span></td><td><span class="key">一般现在时</span><br><code>do / does / is / are</code></td><td>Nowadays, more people <b>realize</b> the importance of health. / Tea <b>symbolizes</b> harmony.</td></tr>
 <tr><td><b>将来 / 预计 / 一旦…就…</b></td><td><b>将来时 / 主将从现</b><br><code>will do</code></td><td>Once completed, the project <b>will benefit</b> millions of people.</td></tr>
 </table>
 <p style="margin-top:12px"><b>段落衔接四件套（只背这四类就够，严防标点连句错！）</b></p>
 <table>
-<tr><th>逻辑</th><th>连词（直接连两句，中间逗号）</th><th>介词（后只能接名词/doing）</th><th>副词（<span class="hl">前必须句号或分号</span>，后加逗号！）</th></tr>
+<tr><th>逻辑</th><th>连词（直接连两句，中间逗号）</th><th>介词（后只能接名词/doing）</th><th>副词（<span class="bad">前必须句号或分号</span>，后加逗号！）</th></tr>
 <tr><td><b>因果</b></td><td><code>because / since / as</code> + 句子</td><td><code>due to / thanks to</code> + 名词</td><td><code>. Therefore,</code> / <code>. As a result,</code></td></tr>
 <tr><td><b>转折/对比</b></td><td><code>while / whereas</code>（表对比，连两句）</td><td><code>despite</code> + 名词</td><td><code>. However,</code> / <code>. Nevertheless,</code></td></tr>
 <tr><td><b>递进</b></td><td><code>not only … but also …</code></td><td><code>besides / in addition to</code> + 名词</td><td><code>. Moreover,</code> / <code>. In addition,</code></td></tr>
 <tr><td><b>举例/条件</b></td><td colspan="3">举例：<code>such as</code> + 名词列举 ｜ <code>. For example,</code> + 完整句 　·　 条件：<code>if / unless / as long as</code> + 一般现在时从句</td></tr>
 </table>
-<div class="evnote"><b>考场最高频标点错</b>：写译里千万别写 <code>句子1, however, 句子2</code> 或 <code>句子1, therefore, 句子2</code>（两个完整句不能靠副词+逗号硬连）——<b>看见 however / therefore / moreover，前面一律打句号大写开头！</b></div>
+<div class="evnote"><span class="bad">考场最高频标点错</span>：写译里千万别写 <code>句子1, however, 句子2</code> 或 <code>句子1, therefore, 句子2</code>——<span class="hl">看见 however / therefore / moreover，前面一律打句号大写开头！</span></div>
 </div></article>
 
 <article class="item" data-cat="translation" data-k="步骤 方法 拆句 主干 检查">
@@ -1081,29 +1106,29 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <li><b>2 min 检查</b>：主谓齐全、时态统一、单复数、拼写、标点，确认没有空句。</li>
 </ol></div></article>
 
-<article class="item ov" data-cat="translation" data-k="绕生词 不会写 替换 降级 上位词 解释 功能描述 拆句 词性转换 5秒 三不 救场">
+<article class="item ov core" data-cat="translation" data-k="绕生词 不会写 替换 降级 上位词 解释 功能描述 拆句 词性转换 5秒 三不 救场">
 <header><h3><span class="tag o">救场必看</span>生词绕行手册 · 5 秒止损 + 六招替换</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note"><b>核心原则</b>：翻译按整篇档次给分（15 分制印象分），个别词不地道不致命，<b>空着半句不写才致命</b>（直接掉进 5 分档）。</p>
-<p><b>考场三步决策（单字绝不耗超 30 秒）：</b>① 停 <b>5 秒</b>回忆拼写 → ② 想不起立刻判词性、用下表替换 → ③ 觉得单薄就补半句短定语（如龙舟 <code>a long boat used in a traditional festival</code>）。</p>
+<p class="note"><b>核心原则</b>：翻译按整篇档次给分（15 分制印象分），个别词不地道不致命，<span class="bad">空着半句不写才致命（直接掉进 5 分档）</span>。</p>
+<p><b>考场三步决策（单字绝不耗超 30 秒）：</b>① <span class="hl">停 5 秒回忆拼写</span> → ② <span class="hl">想不起立刻判词性、用下表替换</span> → ③ 觉得单薄就补半句短定语（如龙舟 <code>a long boat used in a traditional festival</code>）。</p>
 <table>
-<tr><th>招式（适用场景）</th><th>怎么绕（宁简勿错，语法对 &gt; 用词难）</th></tr>
+<tr><th>招式（适用场景）</th><th>怎么绕（<span class="ok">宁简勿错，语法对 &gt; 用词难</span>）</th></tr>
 <tr><td><b>① 同义词降级</b><br><span class="note">动词 / 形容词首选，最快</span></td><td>促进 → <code>help … grow / promote</code> · 提升 → <code>improve / make sth. better</code>（注意宾语放中间）· 繁荣 → <code>grow rapidly / develop rapidly</code> · 获得 → <code>get / gain</code></td></tr>
 <tr><td><b>② 上位词替代</b><br><span class="note">具体名词卡壳</span></td><td>具体词不会就拿"大类别"顶上：刺绣 → <code>traditional art / handcraft</code> · 青铜器 → <code>ancient metal works</code></td></tr>
 <tr><td><b>③ 简短释义</b><br><span class="note">文化词 / 专有名词</span></td><td>答"它是什么"：科举 → <code>an examination system used to select officials in ancient China</code> · 苏绣 → <code>traditional silk art made by hand in Suzhou</code>（真忘了 embroidery 就别硬凑，用 silk art 绕！）</td></tr>
-<tr><td><b>④ 功能描述</b><br><span class="note">器物 / 工具类名词</span></td><td>套 <code>a + 上位词 + used to do / that …</code>：收割机 → <code>a machine used to collect crops</code> · 指南针 → <code>a tool used to tell directions</code></td></tr>
+<tr><td><b>④ 功能描述</b><br><span class="note">器物 / 工具类名词</span></td><td>套 <span class="hl"><code>a + 上位词 + used to do / that …</code></span>：收割机 → <code>a machine used to collect crops</code> · 指南针 → <code>a tool used to tell directions</code></td></tr>
 <tr><td><b>⑤ 拆句绕行</b><br><span class="note">长定语卡住整句</span></td><td>"历史悠久的手工技艺"憋不出整体名词短语 → 拆成两层直白小句：<code>This skill has a long history and is done by hand.</code></td></tr>
 <tr><td><b>⑥ 转换语态 / 词性</b><br><span class="note">主动动词想不出</span></td><td>"我们要重视教育"忘了 attach importance to → 换被动或形容词：<code>Education should be taken seriously / treated as very important.</code></td></tr>
 </table>
-<div class="evnote"><b>考场三不铁律</b>：① <b>不空着不写</b>（句子断一截＝未完成，最伤档次）；② <b>不只写裸拼音</b>（不加解释阅卷不认）；③ <b>不在一词上耗 3 分钟</b>（把后面检查单复数和时态的时间吃掉更亏）。</div>
+<div class="evnote"><b>考场三不铁律</b>：① <span class="bad">不空着不写</span>（句子断一截＝未完成，最伤档次）；② <span class="bad">不只写裸拼音</span>（不加解释阅卷不认）；③ <span class="bad">不在一词上耗 3 分钟</span>（把后面检查单复数和时态的时间吃掉更亏）。</div>
 </div></article>
 
-<article class="item" data-cat="translation" data-k="保命公式 拼音 同位语 文化词 粽子 脸谱 万能上位词 保底说法 10个">
+<article class="item core" data-cat="translation" data-k="保命公式 拼音 同位语 文化词 粽子 脸谱 万能上位词 保底说法 10个">
 <header><h3><span class="tag g">保底兜底</span>拼音保命公式（防双谓语版）+ 10 个万能上位词</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note">网传公式 <code>拼音 + is a kind of + …</code> 直接塞进句子中间会造成<b>一句两个谓语</b>的严重语法错！考场按位置分两种套：</p>
+<p class="note">网传公式 <code>拼音 + is a kind of + …</code> 直接塞进句子中间会造成<span class="bad">一句两个谓语的严重语法错</span>！考场按位置分两种套：</p>
 <div class="tpl"><div class="lab">公式 A · 句中同位语版（90% 考场场景用这个，不断句！）</div>
-… <b>拼音（首字母大写）</b>, a kind of <b>上位词</b> + (<b>made of / used to / worn in …</b>), …<br>
+<span class="hl">… <b>拼音（首字母大写）</b>, a kind of <b>上位词</b> + (<b>made of / used to / worn in …</b>), …</span><br>
 例（人们在端午节吃粽子）：People eat <b>Zongzi, a kind of traditional rice food wrapped in leaves,</b> during the festival.<br>
 例（演员脸上的脸谱代表不同性格）：<b>Lianpu, a kind of colorful mask worn in Peking Opera,</b> shows different characters.</div>
 <div class="tpl"><div class="lab">公式 B · 独立成句版（仅当原文单独介绍"XX 是什么"时用）</div>
@@ -1177,15 +1202,15 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="evnote"><b>踩坑提醒</b>：开头若出现精准日期（如 19xx 年 x 月），马上记下来——很可能会考"哪个事件发生在那一年"。</div>
 </div></article>
 
-<article class="item" data-cat="listening" data-k="Section C 讲座 三段结构 主旨 分论点 笔记 四栏 现象评论">
-<header><h3><span class="tag g">打法</span>Section C 讲座 · 占分最高，性价比最高</h3><button class="copy">复制</button></header>
+<article class="item core" data-cat="listening" data-k="Section C 讲座 三段结构 主旨 分论点 笔记 四栏 现象评论">
+<header><h3><span class="tag g">打法</span>Section C 讲座 · 占分最高（142分），性价比最高</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note">10 题 142 分，拿下它比 A + B 加起来还多。<b>好消息</b>：虽然篇幅最长，语速往往略慢、逻辑更完整，文本难度有时反而低于 A。</p>
+<p class="note"><span class="key">10 题 142 分（占总分 20%）</span>，拿下它比 A + B 加起来还多。<b>好消息</b>：虽然篇幅最长，语速往往略慢、逻辑更完整，文本难度有时反而低于 A。</p>
 <p><b>结构高度固定，记住三段：</b></p>
 <ol>
-<li><b>开头约 30 秒</b>：点主题，第 1 题多半是主旨题。</li>
-<li><b>主体 2~3 个分论点</b>：跟着 first / another point / finally 走。</li>
-<li><b>结尾约 30 秒</b>：给结论或态度，最后一题考这里。</li>
+<li><span class="hl">开头约 30 秒：点主题，第 1 题多半是主旨题。</span></li>
+<li><span class="hl">主体 2~3 个分论点：跟着 first / another point / finally 走。</span></li>
+<li><span class="hl">结尾约 30 秒：给结论或态度，最后一题考这里。</span></li>
 </ol>
 <p><b>笔记只记三样</b>：开头主旨一句、每个分论点两个关键词、结尾结论一个词。用符号不用字——分论点标 ①②③，因果用 →，态度写 good / bad。</p>
 <div class="chips">
@@ -1263,17 +1288,17 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="evnote">注意：这里说的"优先攻 C"是<b>备考时间分配</b>的建议。考场上三部分都要正常做，不能跳过 A/B——它们合计 106.5 分，弃之可惜。</div>
 </div></article>
 
-<article class="item" data-cat="listening" data-k="信号词 转折 因果 举例 定义 观点 主旨 however because">
+<article class="item core" data-cat="listening" data-k="信号词 转折 因果 举例 定义 观点 主旨 however because">
 <header><h3><span class="tag">必背</span>五类信号词（听到就提笔）</h3><button class="copy">复制</button></header>
 <div class="body">
 <table>
 <tr><th>类型</th><th>信号词</th><th>答题动作</th></tr>
-<tr><td>观点 / 主旨</td><td>the main idea is, today we will discuss, what I want to emphasize is, in short, to sum up, in conclusion</td><td>第一句和最后一句常出主旨题</td></tr>
-<tr><td>因果</td><td>because, since, as, therefore, thus, consequently, as a result, lead to, result in, due to, thanks to</td><td>原因和结果常成对出题</td></tr>
-<tr><td>转折 / 对比</td><td>but, however, yet, nevertheless, actually, in fact, on the contrary, by contrast, whereas, while, although</td><td>转折后面才是真正态度</td></tr>
-<tr><td>举例 / 列举</td><td>for example, for instance, such as, first, second, finally, for one thing, for another</td><td>例子服务于前面的观点</td></tr>
-<tr><td>定义 / 强调</td><td>that is, which means, in other words, namely, the key point is, most importantly, in particular, especially</td><td>后面常是答案原词</td></tr>
-<tr><td>建议 / 请求</td><td>why not, how about, you'd better, I suggest, it would be better to, remember to, don't forget</td><td>长对话高频考点</td></tr>
+<tr><td><b>观点 / 主旨</b></td><td><b>the main idea is, today we will discuss, what I want to emphasize is, in short, to sum up, in conclusion</b></td><td><span class="hl">第一句和最后一句常出主旨题</span></td></tr>
+<tr><td><b>因果</b></td><td><b>because, since, as, therefore, thus, consequently, as a result, lead to, result in, due to, thanks to</b></td><td><span class="hl">原因和结果常成对出题</span></td></tr>
+<tr><td><b>转折 / 对比</b></td><td><b>but, however, yet, nevertheless, actually, in fact, on the contrary, by contrast, whereas, while</b></td><td><span class="ok">转折后面才是真正态度与答案！</span></td></tr>
+<tr><td><b>举例 / 列举</b></td><td>for example, for instance, such as, first, second, finally, for one thing, for another</td><td><span class="hl">例子服务于前面的观点句</span></td></tr>
+<tr><td><b>定义 / 强调</b></td><td>that is, which means, in other words, namely, <b>the key point is, most importantly, especially</b></td><td><span class="ok">后面常紧跟答案原词</span></td></tr>
+<tr><td><b>建议 / 请求</b></td><td>why not, how about, you'd better, I suggest, it would be better to, remember to, don't forget</td><td>长对话高频考点</td></tr>
 </table>
 </div></article>
 
@@ -1307,7 +1332,7 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <p class="note">分值提醒：长对话 8 题 × 7.1；听力篇章 7 题 × 7.1；讲座 10 题 × 14.2 = 142 分，占听力 57%。六级不考短篇新闻。</p>
 </div></article>
 
-<article class="item ov" data-cat="listening" data-k="预读 反推问题 无题干 二选一 蒙题 保底 没听懂 委婉词 may tend to">
+<article class="item ov core" data-cat="listening" data-k="预读 反推问题 无题干 二选一 蒙题 保底 没听懂 委婉词 may tend to">
 <header><h3><span class="tag g">预读与救急</span>无题干看选项反推考点 + 没听懂时的保底选法</h3><button class="copy">复制</button></header>
 <div class="body">
 <p><b>第一步：放音前看选项长相，10 秒反推这题问什么</b></p>
@@ -1317,42 +1342,42 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <tr><td>全是<b>动词原形 / 行动短语</b></td><td>问<b>下一步做什么 / 建议对方干嘛</b></td><td>盯对话后半段<b>第二个说话人</b>给的建议句</td></tr>
 <tr><td>全是 <code>Because / Due to</code> 或原因表述</td><td>问<b>原因 / 起因</b></td><td>盯 <code>because / since / lead to / attribute to</code> 及转折后解释</td></tr>
 <tr><td>主语相同（<code>It / They…</code>）的完整判断句</td><td>问<b>核心主旨 / 研究结论</b></td><td>盯<b>开头前两句</b>和<b>结尾总结句</b></td></tr>
-<tr><td><b>两项意思相反，或高度相似仅差一词</b></td><td><span class="ev b">真题验证</span> <b>二选一定律</b></td><td>命题人常拿正确项改出反义陪跑项，答案高概率就在这两项里，死盯差异词！</td></tr>
+<tr><td><span class="hl">两项意思相反，或高度相似仅差一词</span></td><td><span class="ev b">真题验证</span> <span class="ok">二选一定律</span></td><td>命题人常拿正确项改出反义陪跑项，<span class="hl">答案高概率就在这两项里，死盯差异词！</span></td></tr>
 </table>
 <div class="evnote"><b>🚨 极限保底：整段真没听懂怎么蒙？（<span class="ev c">经验兜底</span> 仅完全漏听时救急，听懂永远以原文为准）</b><br>
-① <b>B/C 篇重"视听一致"，A 篇防"原词拼盘"</b>：篇章和讲座若没听懂，优先选包含你零散听到的<b>多个核心实词</b>的选项；长对话则警惕把男女双方零碎原词硬拼在一起的假选项，优先选语义概括项。<br>
-② <b>选委婉客观，排极端绝对</b>：含 <code>may / might / tend to / likely / partly / often</code> 的选项正确率显著高于含 <code>all / never / completely / solely / impossible</code> 的极端项。<br>
+① <span class="hl">B/C 篇重"视听一致"，A 篇防"原词拼盘"</span>：篇章和讲座若没听懂，优先选包含你零散听到的<b>多个核心实词</b>的选项；长对话则警惕把男女双方零碎原词硬拼在一起的假选项，优先选语义概括项。<br>
+② <span class="ok">选委婉客观</span>（含 <code>may / might / tend to / likely / partly / often</code>），<span class="bad">排极端绝对</span>（含 <code>all / never / completely / solely / impossible</code>）。<br>
 ③ <b>顺应科普积极常理</b>：讲座多为社科/自然科普，宣称某研究"毫无价值/彻底无解"或违背公认常理的消极极端项多为陪跑。</div>
 </div></article>
 
-<article class="item" data-cat="listening" data-k="隐形否定 否定词 hardly rarely barely far from anything but reluctant skeptical overlook couldn't agree more">
+<article class="item core" data-cat="listening" data-k="隐形否定 否定词 hardly rarely barely far from anything but reluctant skeptical overlook couldn't agree more">
 <header><h3><span class="tag o">防反刺客</span>听力"隐形否定词"清单（听漏一个，正反全错！）</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">六级听力极少直白读 <code>not</code>——最爱用下面三类词暗藏否定或反转，耳朵没反应过来就会选成意思完全相反的坑：</p>
 <ul>
-<li><b>① 半否定与短语否定（＝几乎不 / 绝非）</b>：<code>hardly / scarcely / barely / rarely / seldom</code>（几乎不） · <code>far from</code>（远非） · <b><code>anything but</code>（绝不是！</b>注意 <code>nothing but</code> 才是"仅仅是"） · <code>by no means / in no way</code>（绝不） · <code>free from</code>（免于/没有） · <code>short of / lack of</code>（缺乏）</li>
-<li><b>② 自带否定色彩的动词 / 形容词</b>：<code>reluctant / unwilling</code>（不情愿） · <code>skeptical / doubtful</code>（怀疑的） · <code>overlook / neglect / ignore</code>（忽视＝没顾上） · <code>fail to do</code>（未能做） · <code>deny / reject / dismiss</code>（否认/驳回） · <code>refrain from / avoid</code>（克制不做/避免） · <code>obsolete / outdated</code>（过时的＝不再适用）</li>
-<li><b>③ 长对话高频"反话/语气词"</b>：<b><code>I couldn't agree more.</code>（我完全同意！</b>否定表最高级肯定） · <code>You can say that again!</code>（说得太对了） · <code>That's easier said than done.</code> / <code>I wish I could, but…</code> / <code>Well, I'm not so sure.</code>（委婉拒绝或反对）</li>
+<li><b>① 半否定与短语否定（＝几乎不 / 绝非）</b>：<span class="bad">hardly / scarcely / barely / rarely / seldom</span>（几乎不） · <span class="bad">far from</span>（远非） · <span class="bad">anything but（绝不是！）</span>（注意 <code>nothing but</code> 才是"仅仅是"） · <span class="bad">by no means / in no way</span>（绝不） · <code>free from</code>（免于/没有） · <code>short of / lack of</code>（缺乏）</li>
+<li><b>② 自带否定色彩的动词 / 形容词</b>：<span class="bad">reluctant / unwilling</span>（不情愿） · <span class="bad">skeptical / doubtful</span>（怀疑的） · <span class="bad">overlook / neglect / ignore</span>（忽视＝没顾上） · <span class="bad">fail to do</span>（未能做） · <code>deny / reject / dismiss</code>（否认/驳回） · <code>refrain from / avoid</code>（克制不做/避免） · <code>obsolete / outdated</code>（过时的＝不再适用）</li>
+<li><b>③ 长对话高频"反话/语气词"</b>：<span class="ok">I couldn't agree more.（我完全同意！否定表最高级肯定）</span> · <span class="ok">You can say that again!（说得太对了）</span> · <span class="bad">That's easier said than done. / I wish I could, but…</span>（委婉拒绝或反对）</li>
 </ul>
 </div></article>
 
-<article class="item" data-cat="listening" data-k="Section C 讲座 学术词 科普词 实验 研究 counter-intuitive correlation undermine认知 心理 经济 生态">
+<article class="item core" data-cat="listening" data-k="Section C 讲座 学术词 科普词 实验 研究 counter-intuitive correlation undermine认知 心理 经济 生态">
 <header><h3><span class="tag">142分核心</span>Section C 讲座专属 · 学术科普高频听音词库</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">原页 30 个场景词偏日常对话，这里专门补齐 <b>Section C 讲座（10 题 142 分）</b> 出现率最高的三组学术科普词：</p>
 <p><b>🔬 研究结论与实验词（听到后面紧跟核心答案！）</b></p>
 <div class="chips">
-<span class="chip"><b>调查/发现</b> survey / finding</span><span class="chip"><b>受试者</b> participants / subjects</span>
+<span class="chip hot"><b>调查/发现</b> survey / finding</span><span class="chip hot"><b>受试者</b> participants / subjects</span>
 <span class="chip"><b>假设</b> hypothesis</span><span class="chip"><b>现象</b> phenomenon</span>
-<span class="chip"><b>相关性</b> correlation</span><span class="chip"><b>机制</b> mechanism</span>
-<span class="chip"><b>反直觉的(高频!)</b> counter-intuitive</span><span class="chip"><b>传统普遍看法(后必转折!)</b> conventional wisdom / prevailing view</span>
-<span class="chip"><b>证实/揭示</b> demonstrate / reveal / confirm</span>
+<span class="chip hot"><b>相关性</b> correlation</span><span class="chip"><b>机制</b> mechanism</span>
+<span class="chip hot"><b>反直觉的(高频!)</b> counter-intuitive</span><span class="chip hot"><b>传统普遍看法(后必转折!)</b> conventional wisdom / prevailing view</span>
+<span class="chip hot"><b>证实/揭示</b> demonstrate / reveal / confirm</span>
 </div>
 <p style="margin-top:10px"><b>📈 因果、推动与削弱词（抓准正反方向）</b></p>
 <div class="chips">
-<span class="chip"><b>引发</b> trigger / spark / induce</span><span class="chip"><b>推动/加速</b> boost / fuel / accelerate</span>
-<span class="chip"><b>源于/归因于</b> stem from / attribute to</span><span class="chip"><b>遏制/阻碍</b> curb / hinder / hamper</span>
-<span class="chip"><b>削弱/损害</b> undermine / erode / impair</span><span class="chip"><b>逆转</b> reverse</span>
+<span class="chip hot"><b>引发</b> trigger / spark / induce</span><span class="chip"><b>推动/加速</b> boost / fuel / accelerate</span>
+<span class="chip hot"><b>源于/归因于</b> stem from / attribute to</span><span class="chip hot"><b>遏制/阻碍</b> curb / hinder / hamper</span>
+<span class="chip hot"><b>削弱/损害</b> undermine / erode / impair</span><span class="chip"><b>逆转</b> reverse</span>
 <span class="chip"><b>恶化</b> deteriorate</span><span class="chip"><b>抵消/弥补</b> offset / compensate for</span>
 </div>
 <p style="margin-top:10px"><b>🧠 讲座三大常考科普母题词（混个耳熟，听到不懵）</b></p>
@@ -1381,15 +1406,15 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <tr><td><b>拿分技巧</b></td><td>① 先做仔细阅读（142 分），题文同序定位；② 正确答案＝同义替换，排除无中生有 / 偷换概念 / 因果倒置 / 绝对化；③ 选词填空限时 8 分钟、不空题</td></tr>
 </table></div></article>
 
-<article class="item ov" data-cat="reading" data-k="做题顺序 时间分配 40分钟 18 20 10 15 5 辩证">
+<article class="item ov core" data-cat="reading" data-k="做题顺序 时间分配 40分钟 18 20 10 15 5 辩证">
 <header><h3><span class="tag">统筹</span>40 分钟怎么分 · 三套口径合一</h3><button class="copy">复制</button></header>
 <div class="body">
-<p class="note">顺序没有争议：<b>仔细阅读 → 长篇阅读 → 选词填空</b>（按分值从高到低）。网上流传至少三套时间口径，差异主要在选词填空，我取并集给建议：</p>
+<p class="note">顺序没有争议：<span class="hl">仔细阅读 → 长篇阅读 → 选词填空（按分值从高到低）</span>。网上流传至少三套时间口径，差异主要在选词填空，我取并集给建议：</p>
 <table>
 <tr><th>题型</th><th>口径 A</th><th>口径 B</th><th>口径 C</th><th>我的建议</th></tr>
-<tr><td>仔细阅读（142 分）</td><td>20 min</td><td>18~20</td><td>18~20</td><td><b>18~20，优先保证</b></td></tr>
-<tr><td>长篇阅读（71 分）</td><td>12 min</td><td>10~15</td><td>12~15</td><td><b>10~15，按自己速度</b></td></tr>
-<tr><td>选词填空（35.5 分）</td><td>8 min</td><td>约 5</td><td>3~5</td><td><b>3~8 弹性</b>，做不完涂满</td></tr>
+<tr><td><b>仔细阅读（142 分）</b></td><td>20 min</td><td>18~20</td><td>18~20</td><td><span class="key">18~20 min，最优先保证！</span></td></tr>
+<tr><td><b>长篇阅读（71 分）</b></td><td>12 min</td><td>10~15</td><td>12~15</td><td><span class="ok">10~15 min，按自己速度</span></td></tr>
+<tr><td>选词填空（35.5 分）</td><td>8 min</td><td>约 5</td><td>3~5</td><td><b>3~8 min 弹性</b>，<span class="bad">做不完必涂满</span></td></tr>
 </table>
 <div class="evnote"><b>为什么区间这么宽：</b>选词填空从 3 到 8 分钟都有人推荐，取决于你标词性的速度。<span class="hl">关键是"一题超过 2 分钟就跳过"</span>，而不是卡死在某个总时长。做完后面的有可能反推前面的。<br><b>"允许放弃 2-3 个空"要正确理解：</b>放弃的是<b>纠结时间</b>，不是留空。空题永远 0 分，按词性蒙一个还有期望分——所以是"快速蒙完"，不是"空着"。</div>
 </div></article>
@@ -1413,16 +1438,16 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <div class="evnote"><b>二选一判断原则</b>：删掉两个选项的相同部分，看本质差异，<b>哪个能在原文找到明确证据就选哪个</b>。不要凭感觉、不要靠生活经验。</div>
 </div></article>
 
-<article class="item" data-cat="reading" data-k="仔细阅读 干扰项 偷换概念 无中生有 过度推理 绝对化 正反颠倒 40%">
+<article class="item core" data-cat="reading" data-k="仔细阅读 干扰项 偷换概念 无中生有 过度推理 绝对化 正反颠倒 40%">
 <header><h3><span class="tag o">必背</span>仔细阅读 · 五种干扰项长什么样</h3><button class="copy">复制</button></header>
 <div class="body">
 <table>
 <tr><th>干扰类型</th><th>特征</th></tr>
-<tr><td><b>偷换概念</b></td><td>保留原文词汇，但换掉主语/对象/修饰词。约 40%，占比最高（经验估计）</td></tr>
-<tr><td><b>无中生有</b></td><td>原文完全没提，选项自己编的</td></tr>
-<tr><td><b>过度推理</b></td><td>原文说"可能"，选项说"一定"</td></tr>
-<tr><td><b>绝对化</b></td><td>含 must / never / all / only 的选项大概率错</td></tr>
-<tr><td><b>正反颠倒</b></td><td>和原文意思正好相反</td></tr>
+<tr><td><span class="bad">偷换概念（占比约40%，头号杀手！）</span></td><td><span class="hl">保留原文词汇，但偷偷换掉主语 / 对象 / 修饰词</span></td></tr>
+<tr><td><span class="bad">无中生有</span></td><td>原文完全没提，选项自己编的（说得再有道理也是错）</td></tr>
+<tr><td><span class="bad">过度推理</span></td><td>原文说"可能（may）"，选项说"一定（will/must）"</td></tr>
+<tr><td><span class="bad">绝对化</span></td><td>含 <code>must / never / all / only</code> 的选项大概率错</td></tr>
+<tr><td><span class="bad">正反颠倒</span></td><td>和原文意思正好相反</td></tr>
 </table>
 <div class="evnote"><b>绝对化这条有例外</b>：如果原文同步出现绝对表述，那选项的 only / must 就成立。别一见绝对词就划掉——先看原文有没有同样绝对。</div>
 </div></article>
@@ -1541,60 +1566,60 @@ In conclusion, inheritance lays the foundation while innovation provides the imp
 <li><b>绝对化</b>：only / all / must / never / completely，原文是 may / some / often 时要警惕。</li>
 </ol></div></article>
 
-<article class="item ov" data-cat="reading" data-k="态度题 作者态度 skeptical critical cautious optimistic objective indifferent biased confused 陪跑词">
+<article class="item ov core" data-cat="reading" data-k="态度题 作者态度 skeptical critical cautious optimistic objective indifferent biased confused 陪跑词">
 <header><h3><span class="tag g">白捡14.2分</span>仔细阅读 · 态度题红黑榜（常考正确词 + 99% 必错陪跑词）</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">仔细阅读常考作者或学者态度（每题 14.2 分），很多人看懂了文章却死在不认识选项里的态度形容词。背熟这张表直接秒选：</p>
 <table>
 <tr><th>态度阵营</th><th>高频选项词（务必认清词义）</th></tr>
-<tr><td><b>🔴 负面 / 质疑 / 审慎</b><br><span class="note">六级最高频正确方向</span></td><td>怀疑质疑：<code>skeptical / dubious / doubtful</code> · 批判批评：<code>critical / disapproving</code> · 谨慎小心：<code>cautious / guarded / wary</code> · 忧虑担心：<code>apprehensive / concerned</code> · 悲观：<code>pessimistic / gloomy</code> · 讽刺：<code>ironic / sarcastic</code></td></tr>
-<tr><td><b>🟢 正面 / 支持 / 乐观</b></td><td>赞成支持：<code>favorable / approving / supportive</code> · 乐观有希望：<code>optimistic / hopeful / promising</code> · 热情：<code>enthusiastic</code> · 认同同情：<code>sympathetic</code></td></tr>
-<tr><td><b>🔵 客观 / 中立</b><br><span class="note">科普报道文常选</span></td><td>客观公正不偏不倚：<code>objective / neutral / impartial / detached / matter-of-fact</code></td></tr>
-<tr><td><b>⚫ 99% 必错陪跑词</b><br><span class="ev b">真题验证</span> <span class="note">看见基本直接排除！</span></td><td>① <b>漠不关心类</b>（作者专门写文章讨论，绝不可能漠不关心！）：<code>indifferent / unconcerned / apathetic</code><br>② <b>作者糊涂/偏见类</b>（学术议论文作者不会自认困惑或带偏见）：<code>confused / puzzled / ambiguous / biased / prejudiced / subjective</code><br>③ <b>纵容/过激类</b>：<code>indulgent / permissive</code>（纵容的） · <code>hostile / radical</code>（敌视/极端的，除非原文言辞极度激烈）</td></tr>
+<tr><td><b>🔴 负面 / 质疑 / 审慎</b><br><span class="hl">六级最高频正确方向</span></td><td>怀疑质疑：<span class="key">skeptical / dubious / doubtful</span> · 批判批评：<span class="key">critical / disapproving</span> · 谨慎小心：<span class="key">cautious / guarded / wary</span> · 忧虑担心：<code>apprehensive / concerned</code> · 悲观：<code>pessimistic / gloomy</code> · 讽刺：<code>ironic / sarcastic</code></td></tr>
+<tr><td><b>🟢 正面 / 支持 / 乐观</b></td><td>赞成支持：<span class="ok">favorable / approving / supportive</span> · 乐观有希望：<span class="ok">optimistic / hopeful / promising</span> · 热情：<code>enthusiastic</code> · 认同同情：<code>sympathetic</code></td></tr>
+<tr><td><b>🔵 客观 / 中立</b><br><span class="note">科普报道文常选</span></td><td>客观公正不偏不倚：<span class="key">objective / neutral / impartial / detached</span> / <code>matter-of-fact</code></td></tr>
+<tr><td><b>⚫ 99% 必错陪跑词</b><br><span class="ev b">真题验证</span> <span class="bad">看见基本直接排除！</span></td><td>① <b>漠不关心类</b>（作者专门写文章讨论，绝不可能漠不关心！）：<span class="bad">indifferent / unconcerned / apathetic</span><br>② <b>作者糊涂/偏见类</b>（学术议论文作者不会自认困惑或带偏见）：<span class="bad">confused / puzzled / ambiguous / biased / prejudiced / subjective</span><br>③ <b>纵容/过激类</b>：<span class="bad">indulgent / permissive</span>（纵容的） · <span class="bad">hostile / radical</span>（敌视/极端的，除非原文言辞极度激烈）</td></tr>
 </table>
 </div></article>
 
-<article class="item" data-cat="reading" data-k="高阶同义替换 熟词僻义 address compromise contain novel project account for subject to reservation yield dismiss">
+<article class="item core" data-cat="reading" data-k="高阶同义替换 熟词僻义 address compromise contain novel project account for subject to reservation yield dismiss">
 <header><h3><span class="tag">真题进阶</span>六级高阶同义替换 16 组 + 十二大"熟词僻义"刺客</h3><button class="copy">复制</button></header>
 <div class="body">
 <p><b>Part 1 · 六级真题高频高阶替换（补齐基础表之上的拉分核心词）</b></p>
 <table>
 <tr><th>中文核心义</th><th>原文 / 选项常考高阶词 ↔ 同义替换</th><th>中文核心义</th><th>原文 / 选项常考高阶词 ↔ 同义替换</th></tr>
-<tr><td><b>削弱 / 损害</b></td><td><code>undermine / compromise / erode / impair</code> ↔ weaken / harm</td><td><b>源于 / 归因</b></td><td><code>stem from / derive from / attribute to</code> ↔ result from</td></tr>
-<tr><td><b>遏制 / 限制</b></td><td><code>curb / contain / restrain</code> ↔ limit / hold back</td><td><b>培养 / 助长</b></td><td><code>foster / cultivate / nurture / fuel</code> ↔ promote</td></tr>
-<tr><td><b>易受…伤害</b></td><td><code>vulnerable / susceptible / prone to</code> ↔ easily harmed</td><td><b>过时的</b></td><td><code>obsolete / outdated / outmoded</code> ↔ old-fashioned</td></tr>
+<tr><td><span class="hot">★ 削弱/损害</span></td><td><code>undermine / compromise / erode / impair</code> ↔ weaken / harm</td><td><span class="hot">★ 源于/归因</span></td><td><code>stem from / derive from / attribute to</code> ↔ result from</td></tr>
+<tr><td><span class="hot">★ 遏制/限制</span></td><td><code>curb / contain / restrain</code> ↔ limit / hold back</td><td><span class="hot">★ 培养/助长</span></td><td><code>foster / cultivate / nurture / fuel</code> ↔ promote</td></tr>
+<tr><td><span class="hot">★ 易受伤害</span></td><td><code>vulnerable / susceptible / prone to</code> ↔ easily harmed</td><td><b>过时的</b></td><td><code>obsolete / outdated / outmoded</code> ↔ old-fashioned</td></tr>
 <tr><td><b>可行 / 务实</b></td><td><code>feasible / viable / pragmatic</code> ↔ practical / workable</td><td><b>急剧 / 显著</b></td><td><code>dramatic / drastic / substantial</code> ↔ sharp / huge</td></tr>
-<tr><td><b>不可或缺</b></td><td><code>indispensable / imperative</code> ↔ essential / vital</td><td><b>抵消 / 弥补</b></td><td><code>offset / compensate for</code> ↔ make up for / balance</td></tr>
-<tr><td><b>微妙 / 难懂</b></td><td><code>subtle / elusive / obscure</code> ↔ hard to notice / unclear</td><td><b>普遍 / 盛行</b></td><td><code>prevalent / pervasive / ubiquitous</code> ↔ widespread</td></tr>
-<tr><td><b>引发 / 招致</b></td><td><code>trigger / provoke / spark / incur</code> ↔ cause</td><td><b>质疑 / 挑战</b></td><td><code>call into question / cast doubt on</code> ↔ challenge</td></tr>
+<tr><td><span class="hot">★ 不可或缺</span></td><td><code>indispensable / imperative</code> ↔ essential / vital</td><td><b>抵消 / 弥补</b></td><td><code>offset / compensate for</code> ↔ make up for / balance</td></tr>
+<tr><td><b>微妙 / 难懂</b></td><td><code>subtle / elusive / obscure</code> ↔ hard to notice / unclear</td><td><span class="hot">★ 普遍/盛行</span></td><td><code>prevalent / pervasive / ubiquitous</code> ↔ widespread</td></tr>
+<tr><td><b>引发 / 招致</b></td><td><code>trigger / provoke / spark / incur</code> ↔ cause</td><td><span class="hot">★ 质疑/挑战</span></td><td><code>call into question / cast doubt on</code> ↔ challenge</td></tr>
 <tr><td><b>与…一致</b></td><td><code>align with / coincide with</code> ↔ match / be consistent with</td><td><b>加剧 / 恶化</b></td><td><code>exacerbate / aggravate</code> ↔ worsen / intensify</td></tr>
 </table>
-<p style="margin-top:12px"><b>Part 2 · 十二大"熟词僻义"刺客（按初中意思读必翻车！）</b></p>
+<p style="margin-top:12px"><b>Part 2 · 十二大"熟词僻义"刺客（<span class="bad">按初中意思读必翻车！</span>）</b></p>
 <div class="chips">
-<span class="chip"><b>address</b> v. 解决、处理(问题)</span>
-<span class="chip"><b>compromise</b> v. 损害、危及(健康/安全)</span>
-<span class="chip"><b>contain</b> v. 遏制、控制(危机/情绪)</span>
-<span class="chip"><b>novel</b> adj. 新颖的、前所未有的</span>
-<span class="chip"><b>project</b> v. 预测、预计(projected)</span>
-<span class="chip"><b>account for</b> 占(比例)；解释(原因)</span>
-<span class="chip"><b>subject to</b> 易受…影响；服从于</span>
-<span class="chip"><b>reservation</b> 保留意见、疑虑(非仅预订)</span>
-<span class="chip"><b>yield</b> v. 产出(收益/结果)；屈服</span>
-<span class="chip"><b>critical</b> ①批判挑剔的 ②至关重要的</span>
-<span class="chip"><b>dismiss</b> v. 驳回；对…不屑一顾</span>
-<span class="chip"><b>check</b> v./n. 抑制(keep…in check)</span>
+<span class="chip warn"><b>address</b> v. 解决、处理(问题)</span>
+<span class="chip warn"><b>compromise</b> v. 损害、危及(健康/安全)</span>
+<span class="chip warn"><b>contain</b> v. 遏制、控制(危机/情绪)</span>
+<span class="chip warn"><b>novel</b> adj. 新颖的、前所未有的</span>
+<span class="chip warn"><b>project</b> v. 预测、预计(projected)</span>
+<span class="chip warn"><b>account for</b> 占(比例)；解释(原因)</span>
+<span class="chip warn"><b>subject to</b> 易受…影响；服从于</span>
+<span class="chip warn"><b>reservation</b> 保留意见、疑虑(非仅预订)</span>
+<span class="chip warn"><b>yield</b> v. 产出(收益/结果)；屈服</span>
+<span class="chip warn"><b>critical</b> ①批判挑剔的 ②至关重要的</span>
+<span class="chip warn"><b>dismiss</b> v. 驳回；对…不屑一顾</span>
+<span class="chip warn"><b>check</b> v./n. 抑制(keep…in check)</span>
 </div>
 </div></article>
 
-<article class="item ov" data-cat="reading" data-k="选词填空 秒杀 ing ed 分词 副词 ly 蒙题 保底 3分钟">
+<article class="item ov core" data-cat="reading" data-k="选词填空 秒杀 ing ed 分词 副词 ly 蒙题 保底 3分钟">
 <header><h3><span class="tag o">3分钟抢分</span>选词填空 · 语法硬卡位口诀 + 最后 2 分钟保底蒙法</h3><button class="copy">复制</button></header>
 <div class="body">
 <p class="note">选词填空每题仅 3.55 分，留在最后做！时间只剩 3~5 分钟时，不靠通读全文，靠这四条语法卡位极速捞分：</p>
 <ol>
-<li><b><code>-ly</code> 副词最白给（必考 1~2 空，优先填！）</b>：句子主干已完整、夹在 <code>be/助动词 + ___ + 动词/形容词</code> 中间、或句首加逗号 <code>___ ,</code> → 直接从仅有的 2~3 个 <code>-ly</code> 副词里二选一！（<span class="tag o">避坑</span> <code>friendly / likely / costly / deadly</code> 是形容词不是副词！）</li>
-<li><b><code>-ing</code> vs <code>-ed</code> 分词秒判（必考 2~3 空）</b>：修饰名词时，表"主动/令人…"选 <code>-ing</code>（<code>growing concern / convincing evidence</code>），表"被动/感到…/已完成"选 <code>-ed</code>（<code>limited time / unexpected result</code>）；空格后紧跟 <code>by / with / to</code> 且前有 <code>be</code> 动词 → 90% 填 <code>-ed</code>。</li>
+<li><span class="ok"><code>-ly</code> 副词最白给（必考 1~2 空，最先填！）</span>：句子主干已完整、夹在 <code>be/助动词 + ___ + 动词/形容词</code> 中间、或句首加逗号 <code>___ ,</code> → 直接从仅有的 2~3 个 <code>-ly</code> 副词里二选一！（<span class="bad">避坑：friendly / likely / costly / deadly 是形容词！</span>）</li>
+<li><span class="hl"><code>-ing</code> vs <code>-ed</code> 分词秒判（必考 2~3 空）</span>：修饰名词时，表"主动/令人…"选 <code>-ing</code>（<code>growing concern / convincing evidence</code>），表"被动/感到…/已完成"选 <code>-ed</code>（<code>limited time / unexpected result</code>）；空格后紧跟 <code>by / with / to</code> 且前有 <code>be</code> 动词 → 90% 填 <code>-ed</code>。</li>
 <li><b>动词原形与三单硬淘汰</b>：<code>to / 情态动词(can/will/may) / do not</code> 后无脑锁定<b>动词原形</b>；第三人称单数主语后缺谓语 → 原形动词直接全淘汰，只看带 <code>-s</code> 或过去式 <code>-ed</code> 的词。</li>
-<li><b>剩最后 1~2 分钟的数学保底蒙法</b>：先把最好锁定的<b>副词空</b>和<b><code>to ___</code> 原形空</b>填完；若还剩 4~5 个空彻底没时间看，<b>全部涂同一个尚未用过的高频词性选项（如某个名词或动词）</b>——15 选 10 不重复，统一涂一个未用词大概率稳中 1 空保底拿分，绝不留空白！</li>
+<li><span class="hl">剩最后 1~2 分钟的数学保底蒙法</span>：先把最好锁定的<b>副词空</b>和<b><code>to ___</code> 原形空</b>填完；若还剩 4~5 个空彻底没时间看，<span class="ok">全部涂同一个尚未用过的高频词性选项（如某个名词或动词）</span>——15 选 10 不重复，统一涂一个未用词大概率稳中 1 空保底拿分，<span class="bad">绝不留空白</span>！</li>
 </ol>
 </div></article>
 </section>
@@ -1713,36 +1738,34 @@ however / because / for example / in fact 这类信号词会提示信息结构�
 <div class="evnote">总原则：<b>任何情况下都不留空、不纠结、不崩心态</b>。六级采用常模参照计分，蒙对一题就有分，空题永远是 0。</div>
 </div></article>
 
-<article class="item" data-cat="quick" data-k="速记 一页纸 骨架 表达 信号词 时间轴">
+<article class="item core" data-cat="quick" data-k="速记 一页纸 骨架 表达 信号词 时间轴">
 <header><h3><span class="tag g">打印</span>考前速记一页纸</h3><button class="copy">复制</button></header>
 <div class="body">
-<p><b>作文四句骨架（低撞车版）</b><br>
-① Rarely has a social topic drawn such divided reactions as ___. Some read it as progress, others see the costs piling up.<br>
-② The first thing worth noting is that ___. Consider ___, where ___.<br>
-③ Nor should we ignore ___. The catch is that ___, so a workable approach is to ___.<br>
-④ The real question is not whether we should ___, but how we can do it well.<br>
-字数 180~200，三段，全文只用 1~2 个亮点句，写不准就换简单句。<br>
-30 分钟流程：审题定题型 3 → 中文列 2 理由+1 例 2 → 写三段 22 → 专项检查 3。写不完先收尾，三段齐全比字数重要。</p>
+<p><span class="key">① 作文四句骨架（低撞车版）</span><br>
+① <span class="hl">Rarely has a social topic drawn such divided reactions as ___.</span> Some read it as progress, others see the costs piling up.<br>
+② <span class="hl">The first thing worth noting is that ___. Consider ___, where ___.</span><br>
+③ <span class="hl">Nor should we ignore ___.</span> The catch is that ___, so a workable approach is to ___.<br>
+④ <span class="hl">The real question is not whether we should ___, but how we can do it well.</span><br>
+字数 <b>180~200</b>，三段，全文只用 1~2 个亮点句，写不准就换简单句。<br>
+30 分钟流程：审题定题型 3 → 中文列 2 理由+1 例 2 → 写三段 22 → <span class="ok">专项检查 3</span>。<span class="bad">写不完立刻收尾，三段齐全比字数重要。</span></p>
 
-<p><b>翻译十个必写表达</b><br>
-随着…的发展 with the development of · 越来越 increasingly · 被认为是 be regarded as · 不仅…而且 not only…but also · 据说 It is said that · 因此 therefore · 有利于 be beneficial to · 传承 carry forward · 象征 symbolize · 追溯到 date back to · 使…成为… make … one of … · 发挥重要作用 play a vital role in · 产生深远影响 have a profound impact on<br>
-<b>易错</b>：近年来/自古以来+现在完成时，古代/朝代+过去时，客观事实+一般现在时（段内换时间词立刻切时态）｜however / therefore / moreover 前必须打句号，禁逗号连两句｜one of + 最高级 + 名词复数｜not only 句首要倒装。<br>
-<b>生词保命</b>：5 秒想不起立刻换！动词降级（促进→help…grow）｜器物述功能（a machine used to…）｜文化词嵌同位语（Zongzi, a kind of traditional Chinese food, 别塞完整句造双谓语），绝不裸写拼音、绝不空句。</p>
+<p><span class="key">② 翻译必写表达 &amp; 救命规则</span><br>
+随着…的发展 <code>with the development of</code> · 越来越 <code>increasingly</code> · 被认为是 <code>be regarded as</code> · 不仅…而且 <code>not only…but also</code> · 据说 <code>It is said that</code> · 因此 <code>. Therefore,</code> · 有利于 <code>be beneficial to</code> · 传承 <code>carry forward</code> · 象征 <code>symbolize</code> · 追溯到 <code>date back to</code> · 使…成为… <code>make … one of …</code> · 发挥重要作用 <code>play a vital role in</code> · 产生深远影响 <code>have a profound impact on</code><br>
+<span class="bad">致命易错</span>：近年来/自古以来+<b>现在完成时</b>，古代/朝代+<b>过去时</b>，客观事实+<b>一般现在时</b>（<span class="hl">段内换时间词立刻切时态</span>）｜<span class="bad">however / therefore / moreover 前必须打句号</span>，禁逗号连两句｜<code>one of + 最高级 + 名词复数</code>｜<code>not only</code> 句首要倒装。<br>
+<span class="ok">生词 5 秒保命</span>：5 秒想不起立刻换！动词降级（促进→<code>help…grow</code>）｜器物述功能（<code>a machine used to…</code>）｜文化词嵌同位语（<span class="hl"><code>Zongzi, a kind of traditional Chinese food,</code></span> 别塞完整句造双谓语），<span class="bad">绝不裸写拼音、绝不空句</span>。</p>
 
-<p><b>听力三节打法 + 信号词</b><br>
-A 长对话：盯第二个人，抓 But / Well / Actually｜B 篇章：题文同序，头两句 + 末两句 + 转折后出答案｜C 讲座（142 分重点）：开头 30 秒主旨、主体 first/another/finally、结尾 30 秒结论<br>
-信号词：因果 because / therefore · 转折 however / but / actually · 举例 for example / first · 定义 that is / which means<br>
-<b>防坑与救急</b>：警惕隐形否定（hardly / rarely / far from / anything but＝绝非 / reluctant / overlook）；两项相反或极似必居其一；没听懂选委婉词（may/tend to）+实词复现，排极端词。听到关键词就选，卡住 5 秒立刻放掉，边听边涂卡。</p>
+<p><span class="key">③ 听力三节打法（142 分讲座最优先）</span><br>
+A 长对话：盯第二个人，抓 <code>But / Well / Actually</code>｜B 篇章：题文同序，头两句 + 末两句 + 转折后出答案｜<span class="hl">C 讲座（142 分王牌）：开头 30 秒主旨、主体 first/another/finally、结尾 30 秒结论</span><br>
+信号词：因果 <code>because / therefore</code> · 转折 <code>however / but / actually</code> · 举例 <code>for example / first</code> · 定义 <code>that is / which means</code><br>
+<span class="bad">防反刺客</span>：警惕隐形否定（<span class="bad">hardly / rarely / far from / anything but＝绝非 / reluctant / overlook</span>）；<span class="ok">两项相反或极似必居其一</span>；没听懂选委婉词（<code>may/tend to</code>）+实词复现。<span class="bad">卡住 5 秒立刻放掉，边听边涂卡！</span></p>
 
-<p><b>阅读三条铁律</b><br>
-顺序：仔细阅读 18~20min → 匹配 10~15min → 选词填空 3~8min；正确答案 = 同义改写，原词照搬多陷阱；绝对化选项（only / all / never）先查原文是否也绝对，再决定排不排；选词填空先秒填 -ly 副词和 to do 原形，做不完统一涂未用词绝不留空。<br>
-<b>态度与僻义</b>：态度题直接排 indifferent / apathetic / biased / confused / indulgent；熟词僻义谨记 address(解决)、compromise(损害)、contain(遏制)、novel(新颖)、dismiss(驳回)、reservation(疑虑)。</p>
+<p><span class="key">④ 阅读三条铁律（142 分仔细阅读最优先）</span><br>
+顺序：<span class="hl">仔细阅读 18~20min → 匹配 10~15min → 选词填空 3~8min</span>；<span class="ok">正确答案 = 同义改写</span>，原词照搬多陷阱；选词填空先秒填 <code>-ly</code> 副词和 <code>to do</code> 原形，做不完统一涂未用词绝不留空。<br>
+<span class="bad">态度与僻义避坑</span>：态度题直接排 <span class="bad">indifferent / apathetic / biased / confused / indulgent</span>；熟词僻义谨记 <span class="hl">address(解决)、compromise(损害)、contain(遏制)、novel(新颖)、dismiss(驳回)、reservation(疑虑)</span>。</p>
 
-<p><b>考场时间轴</b><br>
-写作 30 → 听力 30 → 收卡 5 → 仔细阅读 18~20 → 匹配 10~15 → 选词填空 3~8 → 翻译 30（净作答 130 分钟，考场共 145 分钟）</p>
-
-<p><b>三条底线</b><br>
-所有题都涂满，不留空；翻译写满不空句；23:30 前睡觉，不熬夜。</p>
+<p><span class="key">⑤ 考场时间轴 &amp; 三条底线</span><br>
+写作 30 → 听力 30 → <span class="bad">收卡1（5min）</span> → 仔细阅读 18~20 → 匹配 10~15 → 选词填空 3~8 → 翻译 30<br>
+底线：<span class="hl">所有选择题涂满不留空；翻译写满不空句；考前夜 23:30 前睡觉不熬夜。</span></p>
 </div></article>
 </section>
 
@@ -1753,14 +1776,15 @@ A 长对话：盯第二个人，抓 But / Well / Actually｜B 篇章：题文同
 (function(){
   var q=document.getElementById('q'),items=[].slice.call(document.querySelectorAll('.item')),
       secs=[].slice.call(document.querySelectorAll('section')),empty=document.getElementById('empty'),
-      filter='all';
+      filter='all',onlyCore=false;
   function apply(){
     var s=q.value.trim().toLowerCase(),shown=0;
     items.forEach(function(it){
       var catOK=(filter==='all'||it.dataset.cat===filter);
+      var coreOK=(!onlyCore||it.classList.contains('core'));
       var text=(it.textContent+' '+(it.dataset.k||'')).toLowerCase();
       var qOK=!s||text.indexOf(s)>-1;
-      var ok=catOK&&qOK;
+      var ok=catOK&&coreOK&&qOK;
       it.style.display=ok?'':'none';
       if(ok)shown++;
     });
@@ -1771,6 +1795,18 @@ A 长对话：盯第二个人，抓 But / Well / Actually｜B 篇章：题文同
     empty.style.display=shown?'none':'block';
   }
   q.addEventListener('input',apply);
+  var coreBtn=document.getElementById('coreBtn');
+  coreBtn.addEventListener('click',function(){
+    if(document.body.classList.contains('minimal')){
+      document.body.classList.remove('minimal');
+      mini.textContent='只看速记页';
+      mini.classList.remove('act');
+    }
+    onlyCore=!onlyCore;
+    coreBtn.classList.toggle('act',onlyCore);
+    coreBtn.textContent=onlyCore?'恢复全部卡片':'🔥 只看必背重点';
+    apply();
+  });
   document.getElementById('filters').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     filter=b.dataset.f;
@@ -1792,6 +1828,7 @@ A 长对话：盯第二个人，抓 But / Well / Actually｜B 篇章：题文同
   });
   var mini=document.getElementById('mini');
   mini.addEventListener('click',function(){
+    if(onlyCore){onlyCore=false;coreBtn.classList.remove('act');coreBtn.textContent='🔥 只看必背重点'}
     document.body.classList.toggle('minimal');
     var on=document.body.classList.contains('minimal');
     mini.textContent=on?'恢复全部':'只看速记页';
